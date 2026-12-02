@@ -18,6 +18,7 @@ package org.finos.legend.engine.plan.execution.stores.elasticsearch.v7.http;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.UncheckedIOException;
 import java.net.URI;
@@ -88,7 +89,7 @@ public class ElasticsearchV7RequestToHttpRequestVisitor extends AbstractRequestB
         try
         {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            PrintWriter writer = new PrintWriter(out, true);
+            PrintWriter writer = new PrintWriter(new OutputStreamWriter(out, StandardCharsets.UTF_8), true);
 
             boolean parseAsProtocol = true;
             for (Object operation : val.operations)
@@ -270,7 +271,7 @@ public class ElasticsearchV7RequestToHttpRequestVisitor extends AbstractRequestB
         @Override
         public String toString()
         {
-            return new String(this.content);
+            return new String(this.content, StandardCharsets.UTF_8);
         }
     }
 }
