@@ -31,6 +31,8 @@ import org.finos.legend.pure.runtime.java.extension.external.shared.conversion.C
 import org.finos.legend.pure.runtime.java.extension.external.shared.conversion.PropertySerialization;
 import org.finos.legend.pure.runtime.java.extension.functions.shared.cipher.AESCipherUtil;
 
+import java.nio.charset.StandardCharsets;
+
 public abstract class JsonPropertySerialization<T> extends PropertySerialization<T, Object>
 {
     static final Object CYCLE_DETECTED = new Object();
@@ -102,7 +104,7 @@ public abstract class JsonPropertySerialization<T> extends PropertySerialization
         {
             try
             {
-                return new String(AESCipherUtil.encrypt(jsonSerializationContext.getEncryptionKey(), serialized.toString().getBytes()));
+                return new String(AESCipherUtil.encrypt(jsonSerializationContext.getEncryptionKey(), serialized.toString().getBytes(StandardCharsets.UTF_8)), StandardCharsets.UTF_8);
             }
             catch (Exception e)
             {
@@ -118,7 +120,7 @@ public abstract class JsonPropertySerialization<T> extends PropertySerialization
         {
             try
             {
-                return new String(AESCipherUtil.decrypt(jsonSerializationContext.getDecryptionKey(), serialized.toString().getBytes()));
+                return new String(AESCipherUtil.decrypt(jsonSerializationContext.getDecryptionKey(), serialized.toString().getBytes(StandardCharsets.UTF_8)), StandardCharsets.UTF_8);
             }
             catch (Exception e)
             {

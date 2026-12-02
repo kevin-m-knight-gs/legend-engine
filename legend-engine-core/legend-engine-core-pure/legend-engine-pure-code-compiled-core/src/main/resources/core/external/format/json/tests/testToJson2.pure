@@ -396,6 +396,20 @@ function <<test.Test>> meta::json::tests::toJson::testSerializationAndEncryption
    assertNotEquals($plainTextJson, $encryptedJson);
 }
 
+function <<test.Test>> meta::json::tests::toJson::testSerializationAndDecryptionOfNonAsciiText(): Boolean[1]
+{
+   let key = 'LRGfO/McfKxaOfQJJT4NLw==';
+   let text = '\u00e9\ud800\udc00';
+   let cipherConfig = ^JSONSerializationConfig(typeKeyName='_TYPE', encryptionKey = $key, encryptionStereotypes = cipher.p_stereotypes->filter(s|$s.value->in('Cipher')));
+   let encryptedJson = ^ClassWithCipherProperties(stringType = $text, integerType = 42, floatType = 3.14, booleanType = false)->toJsonBeta($cipherConfig);
+   let encryptedText = $encryptedJson->parseJSON()->cast(@JSONObject).keyValuePairs->filter(kv|$kv.key.value == 'stringType')->toOne().value->cast(@JSONString).value;
+   assertEquals($text, meta::pure::functions::cipher::decrypt($encryptedText, $key));
+
+   let c = ^ClassWithDecipherProperties(stringType = meta::pure::functions::cipher::encrypt($text, $key), anotherStringType = 'bar');
+   let decipherConfig = ^JSONSerializationConfig(typeKeyName='_TYPE', decryptionKey = $key, decryptionStereotypes = cipher.p_stereotypes->filter(s|$s.value->in('Decipher')));
+   assertEquals('{"stringType":"' + $text + '","anotherStringType":"bar"}', $c->toJsonBeta($decipherConfig));
+}
+
 function <<test.Test>> meta::json::tests::toJson::testSerializationAndDecryption(): Boolean[1]
 {
    let key = 'LRGfO/McfKxaOfQJJT4NLw==';
