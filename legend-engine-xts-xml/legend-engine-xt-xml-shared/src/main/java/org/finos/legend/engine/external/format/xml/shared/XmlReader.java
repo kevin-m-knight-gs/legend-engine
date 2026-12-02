@@ -37,6 +37,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.Function;
@@ -738,12 +739,12 @@ public class XmlReader
 
     public static XmlReader newReader(InputStream stream)
     {
-        return newReader(new InputStreamReader(stream), (String) null);
+        return newReader(new InputStreamReader(stream, StandardCharsets.UTF_8), (String) null);
     }
 
     public static XmlReader newReader(InputStream stream, String id)
     {
-        return newReader(new InputStreamReader(stream), id);
+        return newReader(new InputStreamReader(stream, StandardCharsets.UTF_8), id);
     }
 
     public static XmlReader newReader(Reader reader)
