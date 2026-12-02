@@ -20,6 +20,7 @@ import org.finos.legend.engine.shared.core.url.UrlFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 public abstract class UrlTest
 {
@@ -30,7 +31,7 @@ public abstract class UrlTest
             URL url = UrlFactory.create(urlString);
             try (InputStream stream = url.openStream())
             {
-                return IOUtils.toString(stream);
+                return IOUtils.toString(stream, StandardCharsets.UTF_8);
             }
         }
         catch (IOException e)

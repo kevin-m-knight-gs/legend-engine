@@ -22,6 +22,7 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.net.URLDecoder;
 import java.net.URLStreamHandler;
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 public class DataProtocolHandler extends URLStreamHandler implements UrlProtocolHandler
@@ -85,7 +86,7 @@ public class DataProtocolHandler extends URLStreamHandler implements UrlProtocol
 
             data = base64
                     ? Base64.getDecoder().decode(path.substring(pos))
-                    : URLDecoder.decode(path.substring(pos), "UTF-8").getBytes();
+                    : URLDecoder.decode(path.substring(pos), "UTF-8").getBytes(StandardCharsets.UTF_8);
             connected = true;
         }
 

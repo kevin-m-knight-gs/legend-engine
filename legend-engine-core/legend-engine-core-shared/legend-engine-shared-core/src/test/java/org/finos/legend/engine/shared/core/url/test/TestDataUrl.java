@@ -48,4 +48,12 @@ public class TestDataUrl extends UrlTest
     {
         Assert.assertEquals("{\"test\":\"a?b\"}", readUrl("data:application/json,{\"test\":\"a?b\"}"));
     }
+
+    @Test
+    public void testNonAsciiText()
+    {
+        String nonAscii = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+        Assert.assertEquals(nonAscii, readUrl("data:text/plain,%C3%A9%F0%90%80%80"));
+        Assert.assertEquals(nonAscii, readUrl("data:text/plain;base64,w6nwkICA"));
+    }
 }
