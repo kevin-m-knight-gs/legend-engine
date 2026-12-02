@@ -18,6 +18,7 @@ import org.finos.legend.engine.protocol.snowflake.snowflakeApp.deployment.Snowfl
 import org.junit.Test;
 import org.mockito.Mockito;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -87,6 +88,32 @@ public class TestSnowflakeAppDeploymentManager
             content.createStatement = "CREATE OR REPLACE SECURE FUNCTION %S.F()";
             content.grantStatement = "GRANT USAGE ON FUNCTION %S.F() to role PUBLIC;";
             assertEquals(Arrays.asList("CREATE OR REPLACE SECURE FUNCTION CLIMATE_DB.F()", "GRANT USAGE ON FUNCTION CLIMATE_DB.F() to role PUBLIC;"), manager.generateStatements("climate_db", content));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
+    }
+
+    @Test
+    public void appNameInLocationWithTurkishDefaultLocale() throws Exception
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            SnowflakeAppDeploymentManager manager = new SnowflakeAppDeploymentManager();
+            Field deployStub = SnowflakeAppDeploymentManager.class.getDeclaredField("deployStub");
+            deployStub.setAccessible(true);
+            deployStub.set(manager, "/schemas/MY_SCHEMA/user-function/%S()");
+            Method enrich = SnowflakeAppDeploymentManager.class.getDeclaredMethod("enrichDeploymentLocation", String.class, String.class);
+            enrich.setAccessible(true);
+            assertEquals("https://app/schemas/MY_SCHEMA/user-function/CLIMATE_APP()", enrich.invoke(manager, "https://app", "climate_app"));
         }
         finally
         {

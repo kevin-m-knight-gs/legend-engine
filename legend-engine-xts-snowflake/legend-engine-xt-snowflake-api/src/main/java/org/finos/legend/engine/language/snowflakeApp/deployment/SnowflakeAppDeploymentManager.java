@@ -69,7 +69,7 @@ public class SnowflakeAppDeploymentManager implements DeploymentManager<Snowflak
         {
             return deploymentLocation;
         }
-        return deploymentLocation + String.format(deployStub, appName);
+        return deploymentLocation + String.format(Locale.ROOT, deployStub, appName);
     }
 
     /**
