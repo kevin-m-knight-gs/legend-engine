@@ -53,7 +53,7 @@ public class NameType extends PGType<String>
     public int writeAsBinary(ByteBuf buffer, String value)
     {
         byte[] bytes = new byte[TYPE_LEN];
-        buffer.writeBytes(value.getBytes());
+        buffer.writeBytes(value.getBytes(StandardCharsets.UTF_8));
         bytes[value.length()] = 0;
         return TYPE_LEN;
     }
