@@ -33,6 +33,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -282,7 +283,7 @@ public final class SqlE2ERunner
                 }
                 for (TestCaseLoader.TableDef table : file.schema.tables)
                 {
-                    nextTables.add(table.name.toLowerCase());
+                    nextTables.add(table.name.toLowerCase(Locale.ROOT));
                 }
             }
             if (file.tests != null)
@@ -453,7 +454,7 @@ public final class SqlE2ERunner
         TestCaseLoader.TestCase tc = entry.testCase;
         ParityPath parityPath = ParityPath.fromLabel(path);
         String expectedStatus = parityPath.expectedStatus(tc);
-        boolean hasOrderBy = tc.sql != null && tc.sql.toUpperCase().contains("ORDER BY");
+        boolean hasOrderBy = tc.sql != null && tc.sql.toUpperCase(Locale.ROOT).contains("ORDER BY");
 
         if (tc.skip != null)
         {
@@ -623,7 +624,7 @@ public final class SqlE2ERunner
             rewriteError = String.valueOf(e.getMessage());
         }
 
-        boolean hasOrderBy = sql.toUpperCase().contains("ORDER BY");
+        boolean hasOrderBy = sql.toUpperCase(Locale.ROOT).contains("ORDER BY");
         return new AdhocPrep(path, hasOrderBy, rewrittenSql, rewriteError, reference, referenceError);
     }
 

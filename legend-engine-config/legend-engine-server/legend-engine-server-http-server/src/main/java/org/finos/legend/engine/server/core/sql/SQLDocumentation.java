@@ -31,6 +31,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 @Tag(name = "SQL Documentation")
 @Path("sql-docs")
@@ -128,7 +129,7 @@ public class SQLDocumentation
     private static String mediaTypeFor(String path)
     {
         int dot = path.lastIndexOf('.');
-        String extension = dot >= 0 ? path.substring(dot + 1).toLowerCase() : "";
+        String extension = dot >= 0 ? path.substring(dot + 1).toLowerCase(Locale.ROOT) : "";
         switch (extension)
         {
             case "html":

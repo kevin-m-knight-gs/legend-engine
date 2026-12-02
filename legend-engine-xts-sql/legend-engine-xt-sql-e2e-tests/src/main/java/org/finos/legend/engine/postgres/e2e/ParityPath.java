@@ -14,6 +14,7 @@
 
 package org.finos.legend.engine.postgres.e2e;
 
+import java.util.Locale;
 import java.util.function.Function;
 
 public enum ParityPath
@@ -40,7 +41,7 @@ public enum ParityPath
 
     public String reportKey()
     {
-        return this.label.toLowerCase();
+        return this.label.toLowerCase(Locale.ROOT);
     }
 
     public String functionPathFor(String tableName)

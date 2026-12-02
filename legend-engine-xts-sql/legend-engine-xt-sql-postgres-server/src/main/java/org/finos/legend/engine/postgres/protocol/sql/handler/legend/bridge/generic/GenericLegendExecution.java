@@ -55,6 +55,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 public class GenericLegendExecution implements LegendExecution
@@ -324,7 +325,7 @@ public class GenericLegendExecution implements LegendExecution
     {
         if (parameter.startsWith("--compute="))
         {
-            state.compute = Compute.valueOf(parameter.substring("--compute=".length()).toUpperCase());
+            state.compute = Compute.valueOf(parameter.substring("--compute=".length()).toUpperCase(Locale.ROOT));
         }
         else if (parameter.startsWith("--environment="))
         {

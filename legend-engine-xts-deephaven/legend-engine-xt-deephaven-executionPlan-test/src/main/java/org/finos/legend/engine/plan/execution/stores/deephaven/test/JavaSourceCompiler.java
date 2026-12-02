@@ -29,6 +29,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
 
@@ -72,7 +73,7 @@ public class JavaSourceCompiler
             }
         }
 
-        Path jarPath = outputDir.resolve(className.toLowerCase() + ".jar");
+        Path jarPath = outputDir.resolve(className.toLowerCase(Locale.ROOT) + ".jar");
         try (JarOutputStream jos = new JarOutputStream(Files.newOutputStream(jarPath.toFile().toPath())))
         {
             addFilesToJar(classOutputDir.toFile(), classOutputDir.toFile(), jos);
