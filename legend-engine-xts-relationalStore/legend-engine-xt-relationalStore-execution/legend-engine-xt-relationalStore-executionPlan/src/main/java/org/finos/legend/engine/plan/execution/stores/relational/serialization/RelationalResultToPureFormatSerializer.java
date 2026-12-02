@@ -25,22 +25,23 @@ import org.finos.legend.engine.protocol.pure.v1.model.executionPlan.result.TDSCo
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 
 public class RelationalResultToPureFormatSerializer extends Serializer
 {
-    public static final byte[] object_start = "{".getBytes();
-    public static final byte[] b_Columns = "\"columns\":".getBytes();
-    public static final byte[] b_rows = "\"rows\":".getBytes();
-    public static final byte[] b_name = "\"name\":".getBytes();
-    public static final byte[] b_type = "\"type\":".getBytes();
-    public static final byte[] b_comma = ",".getBytes();
-    public static final byte[] b_colon = ":".getBytes();
-    public static final byte[] b_array_close = "]".getBytes();
-    public static final byte[] b_array_open = "[".getBytes();
-    public static final byte[] b_values = "\"values\":".getBytes();
-    public static final byte[] object_end = "}".getBytes();
+    public static final byte[] object_start = "{".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_Columns = "\"columns\":".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_rows = "\"rows\":".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_name = "\"name\":".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_type = "\"type\":".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_comma = ",".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_colon = ":".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_array_close = "]".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_array_open = "[".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] b_values = "\"values\":".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] object_end = "}".getBytes(StandardCharsets.UTF_8);
 
     protected final ObjectMapper objectMapper = ExecutionResultObjectMapperFactory.getNewObjectMapper();
     private final byte[] start_token;

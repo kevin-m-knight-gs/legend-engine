@@ -28,6 +28,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.reflect.Method;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Set;
 import javax.tools.DiagnosticCollector;
@@ -123,7 +124,7 @@ public class CompileAndExecuteJava
 
         private MemoryFileManager(JavaCompiler compiler)
         {
-            this(compiler.getStandardFileManager(null, null, null));
+            this(compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8));
         }
 
         @Override

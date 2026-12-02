@@ -24,6 +24,7 @@ import org.finos.legend.engine.plan.execution.stores.relational.result.Relationa
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,8 +34,8 @@ import java.util.stream.IntStream;
 // The output is similar to CSV, except guaranteed compatibility with test assert generation
 public class StringTDSSerializer extends Serializer
 {
-    private static final byte[] b_comma = ",".getBytes();
-    private static final byte[] b_eol = "\n".getBytes();
+    private static final byte[] b_comma = ",".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] b_eol = "\n".getBytes(StandardCharsets.UTF_8);
     private final RelationalResult relationalResult;
 
     public StringTDSSerializer(RelationalResult relationalResult)
@@ -115,6 +116,6 @@ public class StringTDSSerializer extends Serializer
         {
             return;
         }
-        outputStream.write(object.toString().getBytes());
+        outputStream.write(object.toString().getBytes(StandardCharsets.UTF_8));
     }
 }

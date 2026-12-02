@@ -23,6 +23,7 @@ import org.finos.legend.engine.shared.core.operational.prometheus.MetricsHandler
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -51,7 +52,7 @@ public class EngineJavaCompiler
         this.parent = parent;
         this.javaVersion = (javaVersion != null) ? javaVersion : ((parent != null) ? parent.javaVersion : JavaVersion.JAVA_7);
         this.filterControl = new FilterControl(filter);
-        this.memoryFileManager = new MemoryFileManager((parent == null) ? this.compiler.getStandardFileManager(null, null, null) : parent.memoryFileManager, this.filterControl);
+        this.memoryFileManager = new MemoryFileManager((parent == null) ? this.compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8) : parent.memoryFileManager, this.filterControl);
         this.memoryClassLoader = newClassLoader();
     }
 

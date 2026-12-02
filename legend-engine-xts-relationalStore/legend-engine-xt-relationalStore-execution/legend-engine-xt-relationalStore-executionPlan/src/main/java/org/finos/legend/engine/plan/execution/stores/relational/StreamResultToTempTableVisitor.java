@@ -46,6 +46,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PipedInputStream;
 import java.io.PipedOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -234,9 +235,9 @@ public class StreamResultToTempTableVisitor implements RelationalDatabaseCommand
 
     private void streamResultToNewTarget(ResultSet source, Connection targetConnection, String targetTableName, int batchSize)
     {
-        byte[] b_leftParan = "(".getBytes();
-        byte[] b_rightParan = ")".getBytes();
-        byte[] b_comma = ",".getBytes();
+        byte[] b_leftParan = "(".getBytes(StandardCharsets.UTF_8);
+        byte[] b_rightParan = ")".getBytes(StandardCharsets.UTF_8);
+        byte[] b_comma = ",".getBytes(StandardCharsets.UTF_8);
 
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         final String insertPrefix = "INSERT INTO " + targetTableName + " VALUES  ";
@@ -254,7 +255,7 @@ public class StreamResultToTempTableVisitor implements RelationalDatabaseCommand
                         bos.write(b_leftParan);
                         for (int c = 1; c <= columnCount; c++)
                         {
-                            bos.write(parseObjectForInsert(source.getObject(c)).getBytes());
+                            bos.write(parseObjectForInsert(source.getObject(c)).getBytes(StandardCharsets.UTF_8));
                             if (c < columnCount)
                             {
                                 bos.write(b_comma);
@@ -276,12 +277,12 @@ public class StreamResultToTempTableVisitor implements RelationalDatabaseCommand
                             finalInsert = true;
                         }
                     }
-                    statement.execute(insertPrefix + bos.toString());
+                    statement.execute(insertPrefix + new String(bos.toByteArray(), StandardCharsets.UTF_8));
                     bos.reset();
                 }
                 if (finalInsert)
                 {
-                    statement.execute(insertPrefix + bos.toString());
+                    statement.execute(insertPrefix + new String(bos.toByteArray(), StandardCharsets.UTF_8));
                 }
             }
             bos.close();

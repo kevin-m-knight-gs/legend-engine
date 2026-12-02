@@ -129,7 +129,7 @@ public class PlanGenerator
                 }
                 catch (Exception e)
                 {
-                    debugInfo = bs.toString();
+                    debugInfo = new String(bs.toByteArray(), StandardCharsets.UTF_8);
                     throw new RuntimeException(e.getMessage() + "-- Debug details before exception: " + debugInfo + "--", e);
                 }
                 finally

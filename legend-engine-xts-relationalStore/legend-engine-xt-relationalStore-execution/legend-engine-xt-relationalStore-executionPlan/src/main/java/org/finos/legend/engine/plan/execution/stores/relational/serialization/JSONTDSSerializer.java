@@ -26,19 +26,20 @@ import org.finos.legend.engine.plan.execution.stores.relational.result.Relationa
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 
 public class JSONTDSSerializer extends Serializer
 {
-    private static final byte[] object_start = "{".getBytes();
-    private static final byte[] b_Columns = "\"columns\":".getBytes();
-    private static final byte[] b_rows = "\"rows\":[".getBytes();
-    private static final byte[] b_comma = ",".getBytes();
-    private static final byte[] b_array_close = "]".getBytes();
-    private static final byte[] b_array_open = "[".getBytes();
-    private static final byte[] b_values = "\"values\":".getBytes();
-    private static final byte[] object_end = "}".getBytes();
+    private static final byte[] object_start = "{".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] b_Columns = "\"columns\":".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] b_rows = "\"rows\":[".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] b_comma = ",".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] b_array_close = "]".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] b_array_open = "[".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] b_values = "\"values\":".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] object_end = "}".getBytes(StandardCharsets.UTF_8);
 
     private final ObjectMapper objectMapper = ExecutionResultObjectMapperFactory.getNewObjectMapper();
     private final Boolean wrapRowsWithValues;

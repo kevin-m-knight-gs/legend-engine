@@ -17,7 +17,8 @@ package org.finos.legend.engine.perf;
 import static org.finos.legend.pure.generated.core_relational_java_platform_binding_legendJavaPlatformBinding_relationalLegendJavaPlatformBindingExtension.Root_meta_relational_executionPlan_platformBinding_legendJava_relationalExtensionsWithLegendJavaPlatformBinding__Extension_MANY_;
 
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
@@ -321,7 +322,7 @@ public class PipelineBench
     private void writeCsv(List<Map<String, Object>> rows) throws Exception
     {
         boolean fresh = !new File(this.config.csv).exists();
-        try (PrintWriter writer = new PrintWriter(new FileWriter(this.config.csv, true)))
+        try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(new FileOutputStream(this.config.csv, true), StandardCharsets.UTF_8)))
         {
             if (fresh)
             {

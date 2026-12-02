@@ -25,6 +25,7 @@ import org.finos.legend.engine.shared.core.vault.Vault;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -132,7 +133,7 @@ public class TrinoDatasourceSpecificationRuntime extends DataSourceSpecification
     {
         try (FileOutputStream fos = new FileOutputStream(tempKeystoreFile))
         {
-            fos.write(Base64.decodeBase64(sslTrustStoreValue.getBytes()));
+            fos.write(Base64.decodeBase64(sslTrustStoreValue.getBytes(StandardCharsets.UTF_8)));
         }
         catch (IOException e)
         {

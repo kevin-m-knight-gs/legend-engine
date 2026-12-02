@@ -25,6 +25,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -59,7 +60,7 @@ public class AESCipherUtil
         byteBuffer.put(iv);
         byteBuffer.put(cipherText);
         byte[] cipherMessage = byteBuffer.array();
-        return Base64.encodeBase64String(cipherMessage).getBytes();
+        return Base64.encodeBase64String(cipherMessage).getBytes(StandardCharsets.UTF_8);
     }
 
     public static byte[] decrypt(String keyString, byte[] encrypted) throws NoSuchPaddingException, NoSuchAlgorithmException, InvalidAlgorithmParameterException, InvalidKeyException, BadPaddingException, IllegalBlockSizeException

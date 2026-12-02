@@ -14,6 +14,8 @@
 
 package org.finos.legend.engine.server.core.pct;
 
+import java.io.UncheckedIOException;
+import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.Collections;
 import java.util.Objects;
@@ -240,7 +242,7 @@ public class PCT_to_SimpleHTML
             testResultCountByAdapter.put(a, testResultCount);
             String color = successfulTestCount == 0 ? "#C70039" : successfulTestCount != totalTestCount ? "#FFA500" : "#00C72B";
 
-            return (reverse ? "<a href='/api/pct/reversePCTdocumentation?file=" + URLEncoder.encode(z.functionDefinition.sourceId) + "&reverseFunction=" + URLEncoder.encode(((AdapterReverse) a.adapter).reversesFunction) + "' target='_blank'>" : "") +
+            return (reverse ? "<a href='/api/pct/reversePCTdocumentation?file=" + urlEncode(z.functionDefinition.sourceId) + "&reverseFunction=" + urlEncode(((AdapterReverse) a.adapter).reversesFunction) + "' target='_blank'>" : "") +
                     "          <div style='color:" + color + ";" + (reverse ? "text-decoration: underline;" : "") + "' class='hover-text'>" + successfulTestCount + "/" + totalTestCount + "<div class='tooltip-text' id='top'>" + testDetail(tests) + "</div></div>" +
                     (reverse ? "</a>" : "");
         }
@@ -375,5 +377,17 @@ public class PCT_to_SimpleHTML
     {
         String commitId = DeploymentStateAndVersions.sdlc.commitId;
         return (commitId != null && !commitId.isEmpty()) ? commitId : "master";
+    }
+
+    private static String urlEncode(String string)
+    {
+        try
+        {
+            return URLEncoder.encode(string, "UTF-8");
+        }
+        catch (UnsupportedEncodingException e)
+        {
+            throw new UncheckedIOException(e);
+        }
     }
 }

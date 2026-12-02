@@ -17,6 +17,7 @@ package org.finos.legend.engine.plan.execution.result.object;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Stream;
 import org.eclipse.collections.impl.Counter;
@@ -27,12 +28,12 @@ public class StreamingObjectResultJSONSerializer extends Serializer
 {
     private final ObjectMapper objectMapper = ExecutionResultObjectMapperFactory.getNewObjectMapper();
     private final StreamingObjectResult streamingObjectResult;
-    private final byte[] b_builder = "{\"builder\": ".getBytes();
-    private final byte[] b_activities = ", \"activities\": [".getBytes();
-    private final byte[] b_objects = "], \"objects\" : [".getBytes();
-    private final byte[] b_comma = ",".getBytes();
-    private final byte[] b_end = "]".getBytes();
-    private final byte[] b_endResult = "}".getBytes();
+    private final byte[] b_builder = "{\"builder\": ".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_activities = ", \"activities\": [".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_objects = "], \"objects\" : [".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_comma = ",".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_end = "]".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_endResult = "}".getBytes(StandardCharsets.UTF_8);
 
     public StreamingObjectResultJSONSerializer(StreamingObjectResult streamingObjectResult)
     {
