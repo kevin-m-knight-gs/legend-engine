@@ -16,6 +16,7 @@ package org.finos.legend.engine.plan.execution.stores.relational.connection.ds.s
 
 import org.finos.legend.engine.plan.execution.stores.relational.H2LocalServer;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -37,7 +38,7 @@ public class LocalH2DataSourceSpecificationKey extends StaticDataSourceSpecifica
         super(LOCAL_HOST, H2LocalServer.getInstance().getPort(), LOCAL_H2_DB_NAME);
         this.testDataSetupSqls = testDataSetupSqls;
         this.port = H2LocalServer.getInstance().getPort();
-        byte[] bytes = this.testDataSetupSqls.stream().collect(Collectors.joining(";")).getBytes();
+        byte[] bytes = this.testDataSetupSqls.stream().collect(Collectors.joining(";")).getBytes(StandardCharsets.UTF_8);
         crc32.update(bytes, 0, bytes.length);
         this.setupCheckSum = crc32.getValue();
     }

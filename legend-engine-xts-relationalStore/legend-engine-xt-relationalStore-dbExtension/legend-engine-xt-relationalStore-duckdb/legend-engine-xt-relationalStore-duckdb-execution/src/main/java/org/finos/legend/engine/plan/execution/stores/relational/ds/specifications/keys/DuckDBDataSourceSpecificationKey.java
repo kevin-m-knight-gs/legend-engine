@@ -16,6 +16,7 @@ package org.finos.legend.engine.plan.execution.stores.relational.ds.specificatio
 
 import org.finos.legend.engine.plan.execution.stores.relational.connection.ds.DataSourceSpecificationKey;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -38,7 +39,7 @@ public class DuckDBDataSourceSpecificationKey implements DataSourceSpecification
         this.path = path;
         this.testDataSetupSqls = testDataSetupSqls != null ? testDataSetupSqls : Collections.emptyList();
         Checksum crc32 = new CRC32();
-        byte[] bytes = String.join(";", this.testDataSetupSqls).getBytes();
+        byte[] bytes = String.join(";", this.testDataSetupSqls).getBytes(StandardCharsets.UTF_8);
         crc32.update(bytes, 0, bytes.length);
         this.setupCheckSum = crc32.getValue();
     }
