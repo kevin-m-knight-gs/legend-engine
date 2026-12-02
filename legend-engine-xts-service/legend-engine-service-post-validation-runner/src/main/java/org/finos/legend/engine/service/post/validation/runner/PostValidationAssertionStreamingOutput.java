@@ -17,6 +17,7 @@
 package org.finos.legend.engine.service.post.validation.runner;
 
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 import org.finos.legend.engine.plan.execution.result.StreamingResult;
 import org.finos.legend.engine.plan.execution.result.object.StreamingObjectResult;
@@ -36,10 +37,10 @@ public class PostValidationAssertionStreamingOutput implements StreamingOutput
     private final String assertionMessage;
     private final StreamingResult result;
     private final SerializationFormat format;
-    private final byte[] b_id = "{\"id\": \"".getBytes();
-    private final byte[] b_message = "\", \"message\": \"".getBytes();
-    private final byte[] b_violations = "\", \"violations\": ".getBytes();
-    private final byte[] b_endResult = "}".getBytes();
+    private final byte[] b_id = "{\"id\": \"".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_message = "\", \"message\": \"".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_violations = "\", \"violations\": ".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_endResult = "}".getBytes(StandardCharsets.UTF_8);
 
     public PostValidationAssertionStreamingOutput(String assertionId, String assertionMessage, StreamingResult result, SerializationFormat format)
     {
@@ -55,9 +56,9 @@ public class PostValidationAssertionStreamingOutput implements StreamingOutput
         try
         {
             stream.write(b_id);
-            stream.write(assertionId.getBytes());
+            stream.write(assertionId.getBytes(StandardCharsets.UTF_8));
             stream.write(b_message);
-            stream.write(assertionMessage.getBytes());
+            stream.write(assertionMessage.getBytes(StandardCharsets.UTF_8));
             stream.write(b_violations);
 
             if (result instanceof RelationalResult)

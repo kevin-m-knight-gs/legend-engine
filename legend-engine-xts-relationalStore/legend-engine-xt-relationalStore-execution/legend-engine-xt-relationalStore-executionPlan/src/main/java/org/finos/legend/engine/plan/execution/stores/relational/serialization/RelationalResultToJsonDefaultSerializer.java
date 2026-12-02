@@ -35,6 +35,7 @@ import org.finos.legend.engine.shared.core.ObjectMapperFactory;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -43,16 +44,16 @@ public class RelationalResultToJsonDefaultSerializer extends Serializer
     private final ObjectMapper objectMapper = ExecutionResultObjectMapperFactory.getNewObjectMapper();
     private final Function<Object, String> purePrimitiveToJsonConverter = ExecutionResultObjectMapperFactory.getPurePrimitiveToJsonConverter();
     private final RelationalResult relationalResult;
-    private final byte[] b_builder = "{\"builder\": ".getBytes();
-    private final byte[] b_generation = ", \"generationInfo\": ".getBytes();
-    private final byte[] b_activities = ", \"activities\": [".getBytes();
-    private final byte[] b_result = "], \"result\" : {".getBytes();
-    private final byte[] b_sqlColumns = "\"columns\" : [".getBytes();
-    private final byte[] b_rows = "], \"rows\" : [".getBytes();
-    private final byte[] b_comma = ",".getBytes();
-    private final byte[] b_values = "{\"values\": [".getBytes();
-    private final byte[] b_end = "]}".getBytes();
-    private final byte[] b_endResult = "}".getBytes();
+    private final byte[] b_builder = "{\"builder\": ".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_generation = ", \"generationInfo\": ".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_activities = ", \"activities\": [".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_result = "], \"result\" : {".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_sqlColumns = "\"columns\" : [".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_rows = "], \"rows\" : [".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_comma = ",".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_values = "{\"values\": [".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_end = "]}".getBytes(StandardCharsets.UTF_8);
+    private final byte[] b_endResult = "}".getBytes(StandardCharsets.UTF_8);
     private final ValueTransformer transformer = new ValueTransformer();
 
     public RelationalResultToJsonDefaultSerializer(RelationalResult relationalResult)
@@ -131,10 +132,10 @@ public class RelationalResultToJsonDefaultSerializer extends Serializer
         {
             Object value = relationalResult.getValue(i);
 
-            outputStream.write((transformer.transformWrappedRelationalValueForJSON(value, relationalResult.getTransformers().get(i - 1).andThen(purePrimitiveToJsonConverter))).getBytes());
+            outputStream.write((transformer.transformWrappedRelationalValueForJSON(value, relationalResult.getTransformers().get(i - 1).andThen(purePrimitiveToJsonConverter))).getBytes(StandardCharsets.UTF_8));
             outputStream.write(b_comma);
         }
-        outputStream.write((transformer.transformWrappedRelationalValueForJSON(relationalResult.getValue(relationalResult.columnCount), relationalResult.getTransformers().get(relationalResult.columnCount - 1).andThen(purePrimitiveToJsonConverter))).getBytes());
+        outputStream.write((transformer.transformWrappedRelationalValueForJSON(relationalResult.getValue(relationalResult.columnCount), relationalResult.getTransformers().get(relationalResult.columnCount - 1).andThen(purePrimitiveToJsonConverter))).getBytes(StandardCharsets.UTF_8));
         outputStream.write(b_end);
     }
 

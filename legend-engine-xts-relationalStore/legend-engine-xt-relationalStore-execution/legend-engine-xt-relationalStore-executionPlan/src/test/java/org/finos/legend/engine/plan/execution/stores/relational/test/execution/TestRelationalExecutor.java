@@ -360,6 +360,14 @@ public class TestRelationalExecutor extends AlloyTestServer
         Assert.assertEquals(NON_ASCII, transformedCsvResult.flush(new RelationalResultToCSVSerializerWithTransformersApplied(transformedCsvResult)).split(",")[3]);
     }
 
+    @Test
+    public void testNonAsciiTextInDefaultJsonFormat() throws IOException
+    {
+        RelationalResult result = executeNonAsciiPlan();
+        String json = result.flush(new RelationalResultToJsonDefaultSerializer(result));
+        Assert.assertEquals(json, NON_ASCII, objectMapper.readTree(json).get("result").get("rows").get(0).get("values").get(3).asText());
+    }
+
     private RelationalResult executeNonAsciiPlan() throws IOException
     {
         String plan = getTemplatePlanWithNoTz()

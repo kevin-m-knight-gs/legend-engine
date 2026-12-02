@@ -57,6 +57,7 @@ import org.slf4j.Logger;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
@@ -150,23 +151,23 @@ public class SeedDataGeneration
         try
         {
             RelationBuilder relationBuilder = (RelationBuilder) relationalResult.getResultBuilder();
-            stream.write("{\"table\":{".getBytes());
-            stream.write("\"_type\":\"table\",".getBytes());
-            stream.write(("\"table\":\"" + relationBuilder.relationName + "\",").getBytes());
-            stream.write(("\"schema\":\"" + relationBuilder.schemaName + "\",").getBytes());
-            stream.write(("\"database\":\"" + relationBuilder.database + "\"").getBytes());
-            stream.write("}".getBytes());
-            stream.write(",\"rowIdentifiers\":[".getBytes());
+            stream.write("{\"table\":{".getBytes(StandardCharsets.UTF_8));
+            stream.write("\"_type\":\"table\",".getBytes(StandardCharsets.UTF_8));
+            stream.write(("\"table\":\"" + relationBuilder.relationName + "\",").getBytes(StandardCharsets.UTF_8));
+            stream.write(("\"schema\":\"" + relationBuilder.schemaName + "\",").getBytes(StandardCharsets.UTF_8));
+            stream.write(("\"database\":\"" + relationBuilder.database + "\"").getBytes(StandardCharsets.UTF_8));
+            stream.write("}".getBytes(StandardCharsets.UTF_8));
+            stream.write(",\"rowIdentifiers\":[".getBytes(StandardCharsets.UTF_8));
             if (relationalResult.resultSet.next())
             {
                 objectMapper.writeValue(stream, getRowIdentifierFromNextRow(relationalResult));
             }
             while (relationalResult.resultSet.next())
             {
-                stream.write(",".getBytes());
+                stream.write(",".getBytes(StandardCharsets.UTF_8));
                 objectMapper.writeValue(stream, getRowIdentifierFromNextRow(relationalResult));
             }
-            stream.write("]}".getBytes());
+            stream.write("]}".getBytes(StandardCharsets.UTF_8));
         }
         catch (Exception e)
         {
