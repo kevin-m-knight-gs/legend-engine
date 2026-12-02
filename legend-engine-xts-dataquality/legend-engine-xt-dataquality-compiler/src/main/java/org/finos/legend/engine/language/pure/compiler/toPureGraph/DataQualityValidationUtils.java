@@ -35,6 +35,7 @@ import org.finos.legend.pure.m3.execution.ExecutionSupport;
 import org.finos.legend.pure.m3.navigation.ProcessorSupport;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import static org.eclipse.collections.impl.utility.Iterate.isEmpty;
@@ -71,7 +72,7 @@ public class DataQualityValidationUtils
         MutableSet<String> duplicates = Sets.mutable.empty();
         for (String value : values)
         {
-            String key = value.toLowerCase();
+            String key = value.toLowerCase(Locale.ROOT);
             if (!seenLowerCased.add(key))
             {
                 duplicates.add(value);

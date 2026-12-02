@@ -17,6 +17,8 @@ package org.finos.legend.engine.language.pure.compiler.toPureGraph;
 import org.finos.legend.engine.language.pure.compiler.test.TestCompilationFromGrammar;
 import org.junit.Test;
 
+import java.util.Locale;
+
 public class TestDataQualityCompilationFromGrammar extends TestCompilationFromGrammar.TestCompilationFromGrammarTestSuite
 {
     @Override
@@ -953,4 +955,33 @@ public class TestDataQualityCompilationFromGrammar extends TestCompilationFromGr
             "  defaultExecutionContext: 'default';\n" +
             "}\n";
 
+    @Test
+    public void testRelationComparison_keysThatDifferByCaseWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            TestCompilationFromGrammar.TestCompilationFromGrammarTestSuite.test(COMPILATION_PREREQUISITE_CODE +
+                    "###DataQualityValidation\n" +
+                    "DataQualityRelationComparison meta::dataquality::TestRelationComparison\n" +
+                    "{\n" +
+                    "    source: #>{meta::dataquality::db.personTable}#->select(~[FIRSTNAME, LASTNAME])->from(meta::dataquality::DataQualityRuntime);\n" +
+                    "    target: #>{meta::dataquality::db.personTable}#->select(~[FIRSTNAME, LASTNAME])->from(meta::dataquality::DataQualityRuntime);\n" +
+                    "    keys: ['FIRSTNAME', 'firstname'];\n" +
+                    "    strategy: MD5Hash;\n" +
+                    "}\n",
+                    "COMPILATION error at [104:1-110:1]: Duplicate keys column(s) found: [firstname]"
+            );
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
+    }
 }
