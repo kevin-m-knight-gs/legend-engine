@@ -18,6 +18,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.tuple.Tuples;
 
+import java.util.Locale;
+
 public class SQLResultColumn
 {
     public String label;
@@ -62,7 +64,7 @@ public class SQLResultColumn
         {
             return Tuples.pair(this.label, "String"); //TODO: This should not be null. Change after all relational types are available
         }
-        String type = this.dataType.toUpperCase();
+        String type = this.dataType.toUpperCase(Locale.ROOT);
         if (type.startsWith("VARCHAR") || type.startsWith("CHAR"))
         {
             return Tuples.pair(this.label, "String");

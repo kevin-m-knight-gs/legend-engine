@@ -27,6 +27,7 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -363,11 +364,11 @@ public class SchemaExportation
         }
         if (metaData.storesUpperCaseIdentifiers())
         {
-            return pattern.toUpperCase();
+            return pattern.toUpperCase(Locale.ROOT);
         }
         if (metaData.storesLowerCaseIdentifiers())
         {
-            return pattern.toLowerCase();
+            return pattern.toLowerCase(Locale.ROOT);
         }
 
         return pattern;

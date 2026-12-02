@@ -23,6 +23,7 @@ import org.finos.legend.engine.plan.execution.stores.relational.connection.ds.sp
 import org.finos.legend.engine.shared.core.operational.Assert;
 import org.finos.legend.engine.shared.core.operational.errorManagement.EngineException;
 
+import java.util.Locale;
 import java.util.Properties;
 
 public class DatabricksManager extends DatabaseManager
@@ -47,7 +48,7 @@ public class DatabricksManager extends DatabaseManager
 
         String transportMode = "http";
         int useSSL = 1;
-        switch (protocol.toLowerCase().trim())
+        switch (protocol.toLowerCase(Locale.ROOT).trim())
         {
             case "http":
                 useSSL = 0;

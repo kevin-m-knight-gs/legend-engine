@@ -123,6 +123,7 @@ import org.finos.legend.pure.m4.coreinstance.primitive.date.PureDate;
 
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -850,7 +851,7 @@ public class HelperRelationalBuilder
                     Object declared = ((org.finos.legend.pure.m3.coreinstance.meta.relational.metamodel.Literal) params.get(2))._value();
                     if (declared instanceof String)
                     {
-                        String type = ((String) declared).toUpperCase();
+                        String type = ((String) declared).toUpperCase(Locale.ROOT);
                         if (type.endsWith("[]"))
                         {
                             return buildDataType(type.substring(0, type.length() - 2), context, sourceInformation);
@@ -1031,7 +1032,7 @@ public class HelperRelationalBuilder
         // wildcard. A [*] path always returns a collection, so it has to carry the [] suffix -
         // and the leaf extraction is then given the element type inside it.
         String declared = (String) declaredType;
-        if (!declared.toUpperCase().endsWith("[]"))
+        if (!declared.toUpperCase(Locale.ROOT).endsWith("[]"))
         {
             throw new EngineException("A path containing " + PATH_WILDCARD + " returns a collection, so its type must carry the array suffix: '" + declared + "[]' rather than '" + declared + "'", si, EngineErrorType.COMPILATION);
         }

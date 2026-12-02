@@ -19,6 +19,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import javax.sql.DataSource;
@@ -80,7 +81,7 @@ public class SchemaManager
                 for (int i = 0; i < row.size(); i++)
                 {
                     Object val = row.get(i);
-                    String colType = table.columns.get(i).type.toUpperCase();
+                    String colType = table.columns.get(i).type.toUpperCase(Locale.ROOT);
                     if (val == null)
                     {
                         ps.setNull(i + 1, java.sql.Types.NULL);
@@ -120,7 +121,7 @@ public class SchemaManager
                         pgObj.setValue(val.toString());
                         ps.setObject(i + 1, pgObj);
                     }
-                    else if (colType.contains("[]") || colType.toUpperCase().startsWith("ARRAY"))
+                    else if (colType.contains("[]") || colType.toUpperCase(Locale.ROOT).startsWith("ARRAY"))
                     {
                         // Expect val to be a list (from YAML) or a Postgres array literal string
                         if (val instanceof List)

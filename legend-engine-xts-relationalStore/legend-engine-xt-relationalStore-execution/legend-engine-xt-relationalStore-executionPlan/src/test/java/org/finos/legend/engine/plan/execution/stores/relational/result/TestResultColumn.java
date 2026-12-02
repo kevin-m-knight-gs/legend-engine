@@ -14,6 +14,7 @@
 
 package org.finos.legend.engine.plan.execution.stores.relational.result;
 
+import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.store.relational.model.result.SQLResultColumn;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -258,6 +259,26 @@ public class TestResultColumn
                 }
             }
             return read;
+        }
+    }
+
+    @Test
+    public void testLowerCaseColumnTypeWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            Assert.assertEquals("Integer", new SQLResultColumn("A", "integer").labelTypePair().getTwo());
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
         }
     }
 }

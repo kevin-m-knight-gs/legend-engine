@@ -36,6 +36,7 @@ import java.io.Writer;
 import java.lang.reflect.Method;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -81,7 +82,7 @@ public class StreamingTempTableResultCSVSerializer extends CsvSerializer
 
             final List<TempTableColumnMetaData> columns = this.tempTableStreamingResult.tempTableColumnMetaData;
             columnLabels = columns.stream().map(col -> col.column.label).collect(Collectors.toList());
-            columnTypes = columns.stream().map(col -> col.column.dataType.toUpperCase()).collect(Collectors.toList());
+            columnTypes = columns.stream().map(col -> col.column.dataType.toUpperCase(Locale.ROOT)).collect(Collectors.toList());
 
             final Iterator<?> streamIterator = inputStream.iterator();
 

@@ -216,7 +216,7 @@ public class ResultColumn
         {
             return Tuples.pair(this.label, "String"); //TODO: This should not be null. Change after all relational types are available
         }
-        String type = this.dataType.toUpperCase();
+        String type = this.dataType.toUpperCase(Locale.ROOT);
         if (type.startsWith("VARCHAR") || type.startsWith("CHAR"))
         {
             return Tuples.pair(this.label, "String");

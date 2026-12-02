@@ -42,6 +42,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 public class TestRelationalCompilationFromGrammar extends TestCompilationFromGrammar.TestCompilationFromGrammarTestSuite
 {
@@ -4939,5 +4940,31 @@ public class TestRelationalCompilationFromGrammar extends TestCompilationFromGra
                 "    N: array_size(array_filter(T.NAME, d | extractFromSemiStructured($d, 'headcount', 'INTEGER')))\n" +
                 "  )\n" +
                 ")\n", "COMPILATION error at [13:19-97]: An array lambda operates on semi-structured data, but column 'NAME' is not declared SEMISTRUCTURED");
+    }
+
+    @Test
+    public void testArrayFilterLambdaOverLowerCaseTypeWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            test(ARRAY_LAMBDA_STORE +
+                    "  View V\n" +
+                    "  (\n" +
+                    "    ID: T.ID PRIMARY KEY,\n" +
+                    "    N: array_size(array_filter(extractFromSemiStructured(T.DOC, 'divisions', 'semistructured[]'), d | extractFromSemiStructured($d, 'headcount', 'INTEGER')))\n" +
+                    "  )\n" +
+                    ")\n");
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

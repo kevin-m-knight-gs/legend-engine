@@ -91,6 +91,7 @@ import org.finos.legend.engine.shared.core.operational.errorManagement.EngineExc
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
@@ -271,7 +272,7 @@ public class RelationalParseTreeWalker
         RelationalDataType val;
         try
         {
-            val = RelationalDataType.valueOf(dataType.toUpperCase());
+            val = RelationalDataType.valueOf(dataType.toUpperCase(Locale.ROOT));
         }
         catch (Exception e)
         {

@@ -18,6 +18,8 @@ import org.finos.legend.engine.language.pure.compiler.test.TestToPureGrammarRoun
 import org.finos.legend.engine.shared.core.api.grammar.RenderStyle;
 import org.junit.Test;
 
+import java.util.Locale;
+
 public class TestRelationalGrammarRoundtrip extends TestToPureGrammarRoundtrip
 {
     @Test
@@ -1212,5 +1214,48 @@ public class TestRelationalGrammarRoundtrip extends TestToPureGrammarRoundtrip
                         "  )\n" +
                         ")"
         );
+    }
+
+    @Test
+    public void testLowerCaseColumnDataTypesWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            testFormat("###Relational\n" +
+                    "Database sample::test\n" +
+                    "(\n" +
+                    "  Table table\n" +
+                    "  (\n" +
+                    "    prop1 NUMERIC(32, 23),\n" +
+                    "    prop2 INTEGER,\n" +
+                    "    prop3 BIGINT,\n" +
+                    "    prop4 TIMESTAMP,\n" +
+                    "    prop5 BIT\n" +
+                    "  )\n" +
+                    ")\n",
+                    "###Relational\n" +
+                    "Database sample::test\n" +
+                    "(\n" +
+                    "  Table table\n" +
+                    "  (\n" +
+                    "    prop1 numeric(32, 23),\n" +
+                    "    prop2 integer,\n" +
+                    "    prop3 bigint,\n" +
+                    "    prop4 timestamp,\n" +
+                    "    prop5 bit\n" +
+                    "  )\n" +
+                    ")\n");
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }
