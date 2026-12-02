@@ -46,6 +46,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
 import java.util.Map;
 import java.util.Optional;
@@ -243,7 +244,7 @@ public class PureSession
         JSONObject mainObject = null;
         try
         {
-            mainObject = (JSONObject) new JSONParser().parse(new InputStreamReader(request.getInputStream()));
+            mainObject = (JSONObject) new JSONParser().parse(new InputStreamReader(request.getInputStream(), StandardCharsets.UTF_8));
             JSONArray openFiles = (JSONArray) mainObject.get("openFiles");
             if ((null != openFiles) && !openFiles.isEmpty())
             {

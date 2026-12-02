@@ -17,6 +17,7 @@ package org.finos.legend.engine.ide.api.debug;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
@@ -58,7 +59,7 @@ public class Debugging
                 return Response.ok(getText("Not on debug state!")).build();
             }
 
-            JSONObject mainObject = (JSONObject) new JSONParser().parse(new InputStreamReader(request.getInputStream()));
+            JSONObject mainObject = (JSONObject) new JSONParser().parse(new InputStreamReader(request.getInputStream(), StandardCharsets.UTF_8));
             JSONObject extraParams = (JSONObject) mainObject.get("extraParams");
             List<String> args = (List<String>) extraParams.get("args");
 
