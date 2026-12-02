@@ -331,7 +331,7 @@ function <<access.private>> meta::relational::executionPlan::platformBinding::le
          '    for (int i = 1; i <= columnCount; i++)\n'+
          '    {\n'+
          '        String columnLabel = resultSetMetaData.getColumnLabel(i);\n'+
-         '        columnNames.add(columnLabel.startsWith("\\"") && columnLabel.endsWith("\\"") ? columnLabel.substring(1, columnLabel.length() - 1).toUpperCase() : columnLabel.toUpperCase());\n'+
+         '        columnNames.add(columnLabel.startsWith("\\"") && columnLabel.endsWith("\\"") ? columnLabel.substring(1, columnLabel.length() - 1).toUpperCase(java.util.Locale.ROOT) : columnLabel.toUpperCase(java.util.Locale.ROOT));\n'+
          '        this.columnTypes.add(resultSetMetaData.getColumnType(i));\n'+
          '    }\n\n'+
 
@@ -1283,12 +1283,12 @@ function meta::relational::executionPlan::platformBinding::legendJava::classResu
       '        referenceBuilder.append("' + format('%010d', length($sets.id->joinStrings(';'))) + ':");\n'+
       '        referenceBuilder.append("' + $sets.id->joinStrings(';') + ':");\n\n'+
       '        String setId = this.' + $conventions->getterName(setIdPropertyName()) + '();\n'+
-      '        referenceBuilder.append(String.format("%010d", setId.length()));\n'+
+      '        referenceBuilder.append(String.format(java.util.Locale.ROOT, "%010d", setId.length()));\n'+
       '        referenceBuilder.append(":");\n'+
       '        referenceBuilder.append(setId);\n'+
       '        referenceBuilder.append(":");\n\n'+
       '        String databaseConnectionString = ' + $implClass->typeToString() + '.' + $conventions->fieldName(databaseConnectionPropertyName()) + ';\n'+
-      '        referenceBuilder.append(String.format("%010d", databaseConnectionString.length()));\n'+
+      '        referenceBuilder.append(String.format(java.util.Locale.ROOT, "%010d", databaseConnectionString.length()));\n'+
       '        referenceBuilder.append(":");\n'+
       '        referenceBuilder.append(databaseConnectionString);\n'+
       '        referenceBuilder.append(":");\n\n'+
@@ -1303,7 +1303,7 @@ function meta::relational::executionPlan::platformBinding::legendJava::classResu
          });
       })->joinStrings('\n')+'\n'+
       '        String pkMapString = objectMapper$.writeValueAsString(pkMap);\n'+
-      '        referenceBuilder.append(String.format("%010d", pkMapString.length()));\n'+
+      '        referenceBuilder.append(String.format(java.util.Locale.ROOT, "%010d", pkMapString.length()));\n'+
       '        referenceBuilder.append(":");\n'+
       '        referenceBuilder.append(pkMapString);\n\n'+
       '        this.' + $referenceIdentifier + ' = "ASOR:" + org.apache.commons.codec.binary.Base64.encodeBase64URLSafeString(referenceBuilder.toString().getBytes());\n'+

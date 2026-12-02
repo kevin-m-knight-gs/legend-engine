@@ -43,6 +43,9 @@ import jakarta.ws.rs.core.StreamingOutput;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.Locale;
 import java.util.Objects;
 
 import static org.finos.legend.pure.generated.core_relational_java_platform_binding_legendJavaPlatformBinding_relationalLegendJavaPlatformBindingExtension.Root_meta_relational_executionPlan_platformBinding_legendJava_relationalExtensionsWithLegendJavaPlatformBinding__Extension_MANY_;
@@ -166,5 +169,29 @@ public class TestLegendServicePostValidationRunner
         String result = responseAsString(test("legend-test-services-with-validation-multi-execution.json", "meta::validation::test::DemoServiceWithParamsMultiExecution", "noFirstNamesWithLetterT", SerializationFormat.PURE_TDSOBJECT));
 
         Assert.assertEquals("{\"id\": \"noFirstNamesWithLetterT\", \"message\": \"Expected no first names to begin with the letter T\", \"violations\": [{\"firstName\":\"Tom\",\"lastName\":\"Wilson\",\"age\":24}]}", result);
+    }
+
+    @Test
+    public void testObjectReferenceWithArabicDefaultLocale() throws Exception
+    {
+        // This locale writes numbers with Arabic-Indic digits
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"));
+        try
+        {
+            String result = responseAsString(test("legend-test-object-services-with-validation.json", "meta::validation::test::DemoFailingService", "noFirstNamesWithLetterT", SerializationFormat.DEFAULT));
+            String reference = new ObjectMapper().readTree(result).get("violations").get("objects").get(0).get("alloyStoreObjectReference$").asText();
+            Assert.assertTrue(reference, reference.startsWith("ASOR:"));
+            String decoded = new String(Base64.getUrlDecoder().decode(reference.substring("ASOR:".length())), StandardCharsets.UTF_8);
+            Assert.assertTrue(decoded, decoded.matches("(?s)[ -~]*"));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

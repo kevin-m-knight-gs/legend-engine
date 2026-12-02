@@ -20,6 +20,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.eclipse.collections.impl.factory.Maps;
 import org.finos.legend.engine.plan.execution.result.json.JsonStreamToPureFormatSerializer;
 import org.finos.legend.engine.plan.execution.result.json.JsonStreamingResult;
+import org.finos.legend.engine.plan.execution.result.object.StreamingObjectResult;
+import org.finos.legend.engine.plan.execution.result.object.StreamingObjectResultJSONSerializer;
 import org.finos.legend.engine.plan.execution.stores.relational.connection.AlloyTestServer;
 import org.finos.legend.engine.protocol.pure.v1.model.executionPlan.SingleExecutionPlan;
 import org.finos.legend.engine.shared.core.identity.Identity;
@@ -29,6 +31,7 @@ import org.junit.Test;
 
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Locale;
 import java.util.stream.Stream;
 
 public class TestRelationalGraphFetchExecutionDataTypes extends AlloyTestServer
@@ -236,6 +239,11 @@ public class TestRelationalGraphFetchExecutionDataTypes extends AlloyTestServer
 
     private JsonStreamingResult getJsonStreamingResultForAllDataTypes(String storeModel)
     {
+        return executePlanForAllDataTypes(buildPlanForAllDataTypes(storeModel));
+    }
+
+    private SingleExecutionPlan buildPlanForAllDataTypes(String storeModel)
+    {
         String fetchFunction = "###Pure\n" +
                 "function test::fetch(): Any[*]\n" +
                 "{\n" +
@@ -284,7 +292,11 @@ public class TestRelationalGraphFetchExecutionDataTypes extends AlloyTestServer
                 "   }#)\n" +
                 "}";
 
-        SingleExecutionPlan plan = buildPlan(LOGICAL_MODEL + storeModel + MAPPING + RUNTIME + fetchFunction);
+        return buildPlan(LOGICAL_MODEL + storeModel + MAPPING + RUNTIME + fetchFunction);
+    }
+
+    private JsonStreamingResult executePlanForAllDataTypes(SingleExecutionPlan plan)
+    {
         return (JsonStreamingResult) this.planExecutor.execute(plan, Maps.mutable.empty(), (String) null, Identity.getAnonymousIdentity());
     }
 
@@ -295,5 +307,59 @@ public class TestRelationalGraphFetchExecutionDataTypes extends AlloyTestServer
         s.execute("Create Table dataTable(pk INT NOT NULL,ti TINYINT NULL,si SMALLINT NULL,int INT NULL,bi BIGINT NULL,vc VARCHAR(200) NULL,c CHAR(1) NULL,date DATE NULL,ts TIMESTAMP NULL,f FLOAT NULL,d DOUBLE NULL,bit BIT NULL,dec DECIMAL(38,15) NULL, r REAL NULL, n NUMERIC(38,15) NULL, PRIMARY KEY(pk));");
         s.execute("insert into dataTable (pk, ti, si, int, bi, vc, c, date, ts, f, d, bit, dec, r, n) values (0, 1, 2, 3, 1000, 'Something', 'c', '2003-07-19', '2003-07-19 00:00:00', 1.1, 2.2, 1, 123456789.123456789012345, 987654321.098765432154321, 987654321.098765432154321)");
         s.execute("insert into dataTable (pk, ti, si, int, bi, vc, c, date, ts, f, d, bit, dec, r, n) values (1, null, null, null, null, null, null, null, null, null, null, null, null, null, null)");
+    }
+
+    @Test
+    public void testGraphFetchExecutionWithTurkishDefaultLocale()
+    {
+        SingleExecutionPlan plan = buildPlanForAllDataTypes(STORE_MODEL);
+        JsonStreamingResult expected = executePlanForAllDataTypes(plan);
+        String expectedString = expected.flush(new JsonStreamToPureFormatSerializer(expected));
+
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            JsonStreamingResult actual = executePlanForAllDataTypes(plan);
+            Assert.assertEquals(expectedString, actual.flush(new JsonStreamToPureFormatSerializer(actual)));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
+    }
+
+    @Test
+    public void testObjectExecutionWithTurkishDefaultLocale()
+    {
+        SingleExecutionPlan plan = buildPlan(LOGICAL_MODEL + STORE_MODEL + MAPPING + RUNTIME +
+                "###Pure\n" +
+                "function test::fetch(): Any[*]\n" +
+                "{\n" +
+                "  |test::DataTypesClass.all()\n" +
+                "}");
+
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            StreamingObjectResult<?> result = (StreamingObjectResult<?>) this.planExecutor.execute(plan, Maps.mutable.empty(), (String) null, Identity.getAnonymousIdentity());
+            String string = result.flush(new StreamingObjectResultJSONSerializer(result));
+            Assert.assertTrue(string, string.contains("\"bigInt\":1000"));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

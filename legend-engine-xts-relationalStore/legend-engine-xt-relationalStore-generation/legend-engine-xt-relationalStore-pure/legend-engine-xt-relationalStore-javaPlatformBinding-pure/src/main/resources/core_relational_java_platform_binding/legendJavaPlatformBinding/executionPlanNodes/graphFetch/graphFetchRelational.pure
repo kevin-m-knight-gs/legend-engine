@@ -370,8 +370,8 @@ function <<access.private>> meta::relational::executionPlan::platformBinding::le
                         $columnNamesVar->j_invoke(
                            'add',
                            $columnLabelVar->j_invoke('startsWith', [j_string('"')], javaBoolean())->j_and($columnLabelVar->j_invoke('endsWith', [j_string('"')], javaBoolean()))->j_conditional(
-                              $columnLabelVar->j_invoke('substring', [j_int(1), $columnLabelVar->j_invoke('length', [], javaInt())->j_minus(j_int(1))], javaString())->j_invoke('toUpperCase', [], javaString()),
-                              $columnLabelVar->j_invoke('toUpperCase', [], javaString())
+                              $columnLabelVar->j_invoke('substring', [j_int(1), $columnLabelVar->j_invoke('length', [], javaInt())->j_minus(j_int(1))], javaString())->j_invoke('toUpperCase', javaLocale()->j_field('ROOT', javaLocale()), javaString()),
+                              $columnLabelVar->j_invoke('toUpperCase', javaLocale()->j_field('ROOT', javaLocale()), javaString())
                            ), javaVoid()),
                         $columnTypesField->j_invoke('add', [$resultSetMetDataVar->j_invoke('getColumnType', [$i], javaInt())], javaVoid())
                      ]
@@ -827,7 +827,7 @@ function <<access.private>> meta::relational::executionPlan::platformBinding::le
                 $spe->addMethod(
                    $spe->buildParentPrimaryKeyColumnsMethod(
                       [],
-                      j_return($resultColumnsParam->j_streamOf()->js_filter(j_lambda($lambda_x, $lambda_x->j_invoke('toUpperCase', [], javaString())->j_invoke('startsWith', [j_string('PARENT_KEY_GEN_')], javaBoolean())))->j_invoke('collect', javaCollectors()->j_invoke('toList', [], javaCollector()), javaList(javaString())))
+                      j_return($resultColumnsParam->j_streamOf()->js_filter(j_lambda($lambda_x, $lambda_x->j_invoke('toUpperCase', javaLocale()->j_field('ROOT', javaLocale()), javaString())->j_invoke('startsWith', [j_string('PARENT_KEY_GEN_')], javaBoolean())))->j_invoke('collect', javaCollectors()->j_invoke('toList', [], javaCollector()), javaList(javaString())))
                    )
                )
             },
@@ -837,7 +837,7 @@ function <<access.private>> meta::relational::executionPlan::platformBinding::le
                      $spe->addMethod(
                         $spe->buildParentCrossKeyColumnsMethod(
                            [],
-                           j_return($resultColumnsParam->j_streamOf()->js_filter(j_lambda($lambda_x, $lambda_x->j_invoke('toUpperCase', [], javaString())->j_invoke('startsWith', [j_string('PARENT_CROSS_KEY_')], javaBoolean())))->j_invoke('collect', javaCollectors()->j_invoke('toList', [], javaCollector()), javaList(javaString())))
+                           j_return($resultColumnsParam->j_streamOf()->js_filter(j_lambda($lambda_x, $lambda_x->j_invoke('toUpperCase', javaLocale()->j_field('ROOT', javaLocale()), javaString())->j_invoke('startsWith', [j_string('PARENT_CROSS_KEY_')], javaBoolean())))->j_invoke('collect', javaCollectors()->j_invoke('toList', [], javaCollector()), javaList(javaString())))
                         )
                      )
                   },

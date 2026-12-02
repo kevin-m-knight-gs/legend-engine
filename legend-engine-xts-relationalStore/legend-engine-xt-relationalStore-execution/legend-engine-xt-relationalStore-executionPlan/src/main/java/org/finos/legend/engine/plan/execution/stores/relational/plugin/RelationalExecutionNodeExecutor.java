@@ -164,6 +164,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Queue;
@@ -2519,7 +2520,7 @@ public class RelationalExecutionNodeExecutor implements ExecutionNodeVisitor<Res
         boolean isDatabaseIdentifiersCaseSensitive = databaseConnection.accept(new DatabaseIdentifiersCaseSensitiveVisitor());
         if (!isDatabaseIdentifiersCaseSensitive)
         {
-            return columnNames.stream().map(key -> key.toUpperCase()).collect(Collectors.toList());
+            return columnNames.stream().map(key -> key.toUpperCase(Locale.ROOT)).collect(Collectors.toList());
         }
         return columnNames;
     }
