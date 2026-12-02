@@ -353,11 +353,11 @@ public class PureTestHelperFramework
             try
             {
                 method.invoke(null, this.executionSupport);
-                System.out.format("DONE (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
+                System.out.format(Locale.ROOT, "DONE (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
             }
             catch (InvocationTargetException e)
             {
-                System.out.format("ERROR (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
+                System.out.format(Locale.ROOT, "ERROR (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
                 throw e.getTargetException();
             }
         }
@@ -398,11 +398,11 @@ public class PureTestHelperFramework
             try
             {
                 method.invoke(null, params);
-                System.out.format("DONE (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
+                System.out.format(Locale.ROOT, "DONE (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
             }
             catch (InvocationTargetException e)
             {
-                System.out.format("ERROR (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
+                System.out.format(Locale.ROOT, "ERROR (%.6fs)\n", (System.nanoTime() - start) / 1_000_000_000.0);
                 throw e.getTargetException();
             }
         }

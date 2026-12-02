@@ -177,6 +177,7 @@ import java.io.FileInputStream;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Properties;
 import java.util.ServiceLoader;
@@ -408,7 +409,7 @@ public class Server<T extends ServerConfiguration> extends Application<T>
         environment.jersey().register(new ExecutePlanLegacy(planExecutor));
 
         // Function Activator
-        environment.jersey().register(new FunctionActivatorAPI(modelManager, Lists.mutable.empty(), Lists.mutable.with(new SnowflakeAppService(planExecutor),  new SnowflakeM2MUdfService(planExecutor, (version) -> String.format("https://repo.maven.apache.org/maven2/org/finos/legend/engine/legend-engine-xt-snowflake-m2mudf-plan-executor/%S/legend-engine-xt-snowflake-m2mudf-plan-executor-%S-shaded.jar", version, version)), new HostedServiceService(),new MemSqlFunctionService(planExecutor)), routerExtensions));
+        environment.jersey().register(new FunctionActivatorAPI(modelManager, Lists.mutable.empty(), Lists.mutable.with(new SnowflakeAppService(planExecutor),  new SnowflakeM2MUdfService(planExecutor, (version) -> String.format(Locale.ROOT, "https://repo.maven.apache.org/maven2/org/finos/legend/engine/legend-engine-xt-snowflake-m2mudf-plan-executor/%S/legend-engine-xt-snowflake-m2mudf-plan-executor-%S-shaded.jar", version, version)), new HostedServiceService(),new MemSqlFunctionService(planExecutor)), routerExtensions));
 
         // GraphQL
         environment.jersey().register(new GraphQLGrammar());
