@@ -31,6 +31,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -408,7 +409,7 @@ public class EMIT_to_HTML
         int g = Integer.parseInt(hexColor.substring(3, 5), 16);
         int b = Integer.parseInt(hexColor.substring(5, 7), 16);
         double alpha = 0.1 + intensity * 0.5;
-        return String.format("rgba(%d, %d, %d, %.2f)", r, g, b, alpha);
+        return String.format(Locale.ROOT, "rgba(%d, %d, %d, %.2f)", r, g, b, alpha);
     }
 
     private static String displayPath(EMITModelDescriptor d, Path repoRoot)

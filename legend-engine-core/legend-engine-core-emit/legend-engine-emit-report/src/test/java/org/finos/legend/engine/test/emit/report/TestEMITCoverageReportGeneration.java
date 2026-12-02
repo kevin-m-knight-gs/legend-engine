@@ -29,6 +29,7 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class TestEMITCoverageReportGeneration
 {
@@ -184,5 +185,27 @@ public class TestEMITCoverageReportGeneration
                 complexity,
                 Collections.emptyList());
     }
-}
 
+    @Test
+    public void buildHTMLWritesColorsWithDecimalPointsInGermanDefaultLocale()
+    {
+        // In German, a comma separates decimals, and a period groups digits
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("de-DE"));
+        try
+        {
+            String html = EMIT_to_HTML.buildHTML(Collections.singletonList(descriptor("model-a", "Model A", Arrays.asList("grammar:class-inheritance"), "basic")), null);
+
+            Assertions.assertTrue(html.contains(", 0.60)"), "a color must have a decimal point");
+            Assertions.assertFalse(html.contains(", 0,60)"), "a color must not have a decimal comma");
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
+    }
+}
