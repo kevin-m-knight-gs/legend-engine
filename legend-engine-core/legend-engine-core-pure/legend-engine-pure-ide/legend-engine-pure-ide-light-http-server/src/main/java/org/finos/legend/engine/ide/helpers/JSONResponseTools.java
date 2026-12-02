@@ -25,6 +25,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.Locale;
 
 public class JSONResponseTools
 {
@@ -88,7 +89,7 @@ public class JSONResponseTools
             json.put("stackTrace", stackTrace);
         }
         json.put("host", getLocalHostName());
-        json.put("timestamp", String.format("%tY-%<tm-%<td %<tH:%<tM:%<tS.%<tL %<tZ", timestamp));
+        json.put("timestamp", String.format(Locale.ROOT, "%tY-%<tm-%<td %<tH:%<tM:%<tS.%<tL %<tZ", timestamp));
         if (requestId != null)
         {
             json.put("requestId", requestId);
