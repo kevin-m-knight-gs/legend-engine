@@ -1306,7 +1306,7 @@ function meta::relational::executionPlan::platformBinding::legendJava::classResu
       '        referenceBuilder.append(String.format("%010d", pkMapString.length()));\n'+
       '        referenceBuilder.append(":");\n'+
       '        referenceBuilder.append(pkMapString);\n\n'+
-      '        this.' + $referenceIdentifier + ' = "ASOR:" + org.apache.commons.codec.binary.Base64.encodeBase64URLSafeString(referenceBuilder.toString().getBytes());\n'+
+      '        this.' + $referenceIdentifier + ' = "ASOR:" + org.apache.commons.codec.binary.Base64.encodeBase64URLSafeString(referenceBuilder.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));\n'+
       '    }\n'+
       '    catch (RuntimeException e)\n'+
       '    {\n'+

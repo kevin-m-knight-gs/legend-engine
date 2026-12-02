@@ -43,16 +43,27 @@ import jakarta.ws.rs.core.StreamingOutput;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Base64;
 import java.util.Objects;
 
 import static org.finos.legend.pure.generated.core_relational_java_platform_binding_legendJavaPlatformBinding_relationalLegendJavaPlatformBindingExtension.Root_meta_relational_executionPlan_platformBinding_legendJava_relationalExtensionsWithLegendJavaPlatformBinding__Extension_MANY_;
 
 public class TestLegendServicePostValidationRunner
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     private Response test(String serviceModelPath, String servicePath, String assertionId, SerializationFormat serializationFormat) throws Exception
     {
         URL url = Objects.requireNonNull(getClass().getClassLoader().getResource(serviceModelPath));
-        PureModelContextData pureModelContextData = ObjectMapperFactory.getNewStandardObjectMapperWithPureProtocolExtensionSupports().readValue(url, PureModelContextData.class);
+        return test(ObjectMapperFactory.getNewStandardObjectMapperWithPureProtocolExtensionSupports().readValue(url, PureModelContextData.class), servicePath, assertionId, serializationFormat);
+    }
+
+    private Response test(PureModelContextData pureModelContextData, String servicePath, String assertionId, SerializationFormat serializationFormat)
+    {
         Service service = pureModelContextData.getElementsOfType(Service.class).stream().filter(s -> s.getPath().equals(servicePath)).findFirst()
                 .orElseThrow(() -> new RuntimeException("Unable to find service with path '" + servicePath + "'"));
         PureModelContextData dataWithoutService = PureModelContextData.newBuilder().withOrigin(pureModelContextData.getOrigin()).withSerializer(pureModelContextData.getSerializer()).withElements(LazyIterate.select(pureModelContextData.getElements(), e -> e != service)).build();
@@ -166,5 +177,22 @@ public class TestLegendServicePostValidationRunner
         String result = responseAsString(test("legend-test-services-with-validation-multi-execution.json", "meta::validation::test::DemoServiceWithParamsMultiExecution", "noFirstNamesWithLetterT", SerializationFormat.PURE_TDSOBJECT));
 
         Assert.assertEquals("{\"id\": \"noFirstNamesWithLetterT\", \"message\": \"Expected no first names to begin with the letter T\", \"violations\": [{\"firstName\":\"Tom\",\"lastName\":\"Wilson\",\"age\":24}]}", result);
+    }
+
+    /**
+     * The reference holds the connection, which holds the set-up SQL, which holds the text.
+     */
+    @Test
+    public void testObjectReferenceWithNonAsciiText() throws Exception
+    {
+        URL url = Objects.requireNonNull(getClass().getClassLoader().getResource("legend-test-object-services-with-validation.json"));
+        String model = new String(Files.readAllBytes(Paths.get(url.toURI())), StandardCharsets.UTF_8).replace("'Bao'", "'" + NON_ASCII + "'");
+        PureModelContextData pureModelContextData = ObjectMapperFactory.getNewStandardObjectMapperWithPureProtocolExtensionSupports().readValue(model, PureModelContextData.class);
+
+        String result = responseAsString(test(pureModelContextData, "meta::validation::test::DemoFailingService", "noFirstNamesWithLetterT", SerializationFormat.DEFAULT));
+        String reference = new ObjectMapper().readTree(result).get("violations").get("objects").get(0).get("alloyStoreObjectReference$").asText();
+        Assert.assertTrue(reference, reference.startsWith("ASOR:"));
+        String decoded = new String(Base64.getUrlDecoder().decode(reference.substring("ASOR:".length())), StandardCharsets.UTF_8);
+        Assert.assertTrue(decoded, decoded.contains("'Dihui', '" + NON_ASCII + "'"));
     }
 }
