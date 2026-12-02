@@ -90,6 +90,7 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Spliterator;
 import java.util.Spliterators;
@@ -834,6 +835,6 @@ public class RelationalResult extends StreamingResult implements IRelationalResu
     {
         LocalDateTime utc = moment.withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
         return PureDate.newPureDate(utc.getYear(), utc.getMonthValue(), utc.getDayOfMonth(),
-                utc.getHour(), utc.getMinute(), utc.getSecond(), String.format("%09d", utc.getNano()));
+                utc.getHour(), utc.getMinute(), utc.getSecond(), String.format(Locale.ROOT, "%09d", utc.getNano()));
     }
 }

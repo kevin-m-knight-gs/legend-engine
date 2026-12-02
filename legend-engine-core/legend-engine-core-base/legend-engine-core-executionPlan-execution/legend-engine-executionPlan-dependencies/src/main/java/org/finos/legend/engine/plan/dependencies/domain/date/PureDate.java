@@ -37,6 +37,7 @@ import java.time.temporal.Temporal;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
@@ -482,11 +483,11 @@ public class PureDate implements org.finos.legend.pure.m4.coreinstance.primitive
         }
         if (milliseconds < 0)
         {
-            copy.decrementSubsecond(String.format("%03d", -milliseconds), 0, 3);
+            copy.decrementSubsecond(String.format(Locale.ROOT, "%03d", -milliseconds), 0, 3);
         }
         else if (milliseconds != 0)
         {
-            copy.incrementSubsecond(String.format("%03d", milliseconds), 0, 3);
+            copy.incrementSubsecond(String.format(Locale.ROOT, "%03d", milliseconds), 0, 3);
         }
         return copy;
     }
@@ -513,11 +514,11 @@ public class PureDate implements org.finos.legend.pure.m4.coreinstance.primitive
         }
         if (microseconds < 0)
         {
-            copy.decrementSubsecond(String.format("%06d", -microseconds), 0, 6);
+            copy.decrementSubsecond(String.format(Locale.ROOT, "%06d", -microseconds), 0, 6);
         }
         else if (microseconds != 0)
         {
-            copy.incrementSubsecond(String.format("%06d", microseconds), 0, 6);
+            copy.incrementSubsecond(String.format(Locale.ROOT, "%06d", microseconds), 0, 6);
         }
         return copy;
     }
@@ -544,7 +545,7 @@ public class PureDate implements org.finos.legend.pure.m4.coreinstance.primitive
                 long days = seconds / 86_400;
                 if ((days > Integer.MAX_VALUE) || (days < Integer.MIN_VALUE))
                 {
-                    throw new IllegalArgumentException(String.format("Cannot add %,d nanoseconds: too large", nanoseconds));
+                    throw new IllegalArgumentException(String.format(Locale.ROOT, "Cannot add %,d nanoseconds: too large", nanoseconds));
                 }
                 copy.incrementDay((int) days);
                 seconds %= 86_400;
@@ -554,11 +555,11 @@ public class PureDate implements org.finos.legend.pure.m4.coreinstance.primitive
         }
         if (nanoseconds < 0)
         {
-            copy.decrementSubsecond(String.format("%09d", -nanoseconds), 0, 9);
+            copy.decrementSubsecond(String.format(Locale.ROOT, "%09d", -nanoseconds), 0, 9);
         }
         else if (nanoseconds != 0)
         {
-            copy.incrementSubsecond(String.format("%09d", nanoseconds), 0, 9);
+            copy.incrementSubsecond(String.format(Locale.ROOT, "%09d", nanoseconds), 0, 9);
         }
         return copy;
     }
@@ -1145,7 +1146,7 @@ public class PureDate implements org.finos.legend.pure.m4.coreinstance.primitive
                             date.second = calendar.get(Calendar.SECOND);
                             if (precision >= Calendar.MILLISECOND)
                             {
-                                date.subsecond = String.format("%03d", calendar.get(Calendar.MILLISECOND));
+                                date.subsecond = String.format(Locale.ROOT, "%03d", calendar.get(Calendar.MILLISECOND));
                             }
                         }
                     }
@@ -1471,7 +1472,7 @@ public class PureDate implements org.finos.legend.pure.m4.coreinstance.primitive
         {
             throw new IllegalArgumentException("Subsecond precision must be between 0 and 9, got: " + subsecondPrecision);
         }
-        return String.format("%09d", nano).substring(0, subsecondPrecision);
+        return String.format(Locale.ROOT, "%09d", nano).substring(0, subsecondPrecision);
     }
 
     public static PureDate newPureDate(int year)

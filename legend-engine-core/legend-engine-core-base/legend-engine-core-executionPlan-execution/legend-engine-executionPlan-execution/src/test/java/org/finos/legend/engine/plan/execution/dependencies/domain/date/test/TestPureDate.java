@@ -19,6 +19,10 @@ import org.junit.Assert;
 import org.junit.Ignore;
 import org.junit.Test;
 
+import java.time.LocalDateTime;
+import java.util.Date;
+import java.util.Locale;
+
 public class TestPureDate
 {
     @Test
@@ -627,5 +631,33 @@ public class TestPureDate
         Assert.assertEquals(PureDate.newPureDate(2016, 5, 17, 10, 26, 33, "777013429"), date.subtractSubseconds("003"));
 
         Assert.assertEquals(PureDate.newPureDate(2016, 5, 17, 10, 26, 32, "977813358"), date.subtractSubseconds("802200071"));
+    }
+
+    @Test
+    public void testSubsecondsWithArabicDefaultLocale()
+    {
+        // This locale writes numbers with Arabic-Indic digits
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"));
+        try
+        {
+            PureDate date = PureDate.newPureDate(2014, 2, 27, 10, 1, 35, "231000000");
+            Assert.assertEquals("2014-02-27T10:01:35.236000000", date.addMilliseconds(5).toString());
+            Assert.assertEquals("2014-02-27T10:01:35.226000000", date.addMilliseconds(-5).toString());
+            Assert.assertEquals("2014-02-27T10:01:35.231005000", date.addMicroseconds(5).toString());
+            Assert.assertEquals("2014-02-27T10:01:35.230995000", date.addMicroseconds(-5).toString());
+            Assert.assertEquals("2014-02-27T10:01:35.231000005", date.addNanoseconds(5).toString());
+            Assert.assertEquals("2014-02-27T10:01:35.230999995", date.addNanoseconds(-5).toString());
+            Assert.assertEquals("2014-02-27T10:01:35.231", PureDate.fromLocalDateTime(LocalDateTime.of(2014, 2, 27, 10, 1, 35, 231000000), 3).toString());
+            Assert.assertEquals("1970-01-01T00:00:00.007", PureDate.fromDate(new Date(7L)).toString());
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

@@ -33,6 +33,7 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.GregorianCalendar;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.TimeZone;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -102,6 +103,26 @@ public class TestResultColumn
         finally
         {
             TimeZone.setDefault(defaultTimeZone);
+        }
+    }
+
+    @Test
+    public void testTimestampColumnIsIndependentOfTheDefaultLocale() throws SQLException
+    {
+        // This locale writes numbers with Arabic-Indic digits
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"));
+        try
+        {
+            Assert.assertEquals(Collections.singletonList("2014-03-10T13:07:44.000000000"), readMoments(Collections.singletonList("2014-03-10 13:07:44"), "GMT"));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
         }
     }
 

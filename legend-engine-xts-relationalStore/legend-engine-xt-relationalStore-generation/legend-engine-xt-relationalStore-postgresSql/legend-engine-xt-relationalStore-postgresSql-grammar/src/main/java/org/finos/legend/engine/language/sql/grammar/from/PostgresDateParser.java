@@ -288,7 +288,7 @@ public class PostgresDateParser
         Matcher bcMatcher = BC_AD_PATTERN.matcher(trimmed);
         if (bcMatcher.find())
         {
-            String era = bcMatcher.group(1).toUpperCase().replace(".", "");
+            String era = bcMatcher.group(1).toUpperCase(Locale.ROOT).replace(".", "");
             isBc = "BC".equals(era);
             trimmed = trimmed.substring(0, bcMatcher.start()).trim();
         }
@@ -454,7 +454,7 @@ public class PostgresDateParser
         }
         if (ldt.getNano() != 0)
         {
-            String subsecond = String.format("%09d", ldt.getNano());
+            String subsecond = String.format(Locale.ROOT, "%09d", ldt.getNano());
             return DateFunctions.newPureDate(ldt.getYear(), ldt.getMonthValue(), ldt.getDayOfMonth(),
                     ldt.getHour(), ldt.getMinute(), ldt.getSecond(), subsecond);
         }

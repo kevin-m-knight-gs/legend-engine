@@ -27,6 +27,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.Calendar;
+import java.util.Locale;
 import java.util.function.BiFunction;
 
 public class ResultColumn
@@ -316,6 +317,6 @@ public class ResultColumn
     {
         LocalDateTime utc = moment.withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
         return PureDate.newPureDate(utc.getYear(), utc.getMonthValue(), utc.getDayOfMonth(),
-                utc.getHour(), utc.getMinute(), utc.getSecond(), String.format("%09d", utc.getNano()));
+                utc.getHour(), utc.getMinute(), utc.getSecond(), String.format(Locale.ROOT, "%09d", utc.getNano()));
     }
 }
