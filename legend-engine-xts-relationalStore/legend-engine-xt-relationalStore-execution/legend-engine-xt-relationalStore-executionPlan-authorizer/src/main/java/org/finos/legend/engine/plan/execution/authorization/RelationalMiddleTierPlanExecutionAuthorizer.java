@@ -34,6 +34,7 @@ import org.finos.legend.engine.shared.core.identity.Identity;
 import org.finos.legend.engine.shared.core.identity.credential.middletier.MiddleTierUserPasswordCredential;
 import org.finos.legend.engine.shared.core.vault.Vault;
 
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import static org.finos.legend.engine.plan.execution.authorization.PlanExecutionAuthorizerInput.ExecutionMode.INTERACTIVE_EXECUTION;
@@ -155,7 +156,7 @@ public class RelationalMiddleTierPlanExecutionAuthorizer implements PlanExecutio
 
     public static String normalizeDatabaseResourceContext(String databaseName, String hostName, int port)
     {
-        String normalizedResourceContext = String.format("%s@%s@%s@%d", DATABASE_PREFIX, databaseName, hostName, port)
+        String normalizedResourceContext = String.format(Locale.ROOT, "%s@%s@%s@%d", DATABASE_PREFIX, databaseName, hostName, port)
                 .replaceAll(":", "_");
         return normalizedResourceContext;
     }

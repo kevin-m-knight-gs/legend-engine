@@ -36,6 +36,7 @@ import java.io.InputStream;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Stream;
 
 import static org.finos.legend.engine.shared.core.operational.logs.LoggingEventType.GRAPHQL_EXECUTE;
@@ -468,9 +469,9 @@ public class MetricsHandler
             return "";
         }
         String snakeCaseString = value.toString();
-        String[] elements = snakeCaseString.toLowerCase().split("_");
+        String[] elements = snakeCaseString.toLowerCase(Locale.ROOT).split("_");
         StringBuilder output = new StringBuilder();
-        Arrays.stream(elements).forEach(element -> output.append(element.substring(0, 1).toUpperCase()).append(element.substring(1)));
+        Arrays.stream(elements).forEach(element -> output.append(element.substring(0, 1).toUpperCase(Locale.ROOT)).append(element.substring(1)));
         return output.toString();
     }
 
