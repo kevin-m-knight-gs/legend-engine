@@ -16,6 +16,7 @@
 package org.finos.legend.engine.pure.ide.interpreted.debug;
 
 import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ListIterable;
@@ -112,7 +113,7 @@ public class DebugState
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         this.debugSupport.start(lambda, variables.collect(Pair::getTwo), out, this.debugSupport.newOutputWriter());
-        return out.toString();
+        return new String(out.toByteArray(), StandardCharsets.UTF_8);
     }
 
     private static String computeVariablesTypeAndMultiplicity(FunctionExecutionInterpretedWithDebugSupport debugSupport, MutableList<Pair<String, CoreInstance>> variables)
