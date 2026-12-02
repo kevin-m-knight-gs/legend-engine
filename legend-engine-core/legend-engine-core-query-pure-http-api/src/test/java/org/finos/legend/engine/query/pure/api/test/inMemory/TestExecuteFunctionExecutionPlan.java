@@ -41,12 +41,18 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
 public class TestExecuteFunctionExecutionPlan
 {
     private Result getResultFromFunctionGrammar(String functionGrammar, Map<String, ?> params, String funcName)
+    {
+        return execute(getPlanFromFunctionGrammar(functionGrammar, funcName), params);
+    }
+
+    private SingleExecutionPlan getPlanFromFunctionGrammar(String functionGrammar, String funcName)
     {
         PureModelContextData pmcd = PureGrammarParser.newInstance().parseModel(functionGrammar);
         PureModel pureModelForFunction = Compiler.compile(pmcd, DeploymentMode.TEST_IGNORE_FUNCTION_MATCH, Identity.getAnonymousIdentity().getName());
@@ -55,9 +61,12 @@ public class TestExecuteFunctionExecutionPlan
         Root_meta_pure_executionPlan_ExecutionPlan executionPlanInPure = core_pure_executionPlan_executionPlan_generation.Root_meta_pure_executionPlan_executionPlan_FunctionDefinition_1__Mapping_1__Runtime_1__Extension_MANY__ExecutionPlan_1_(concreteFxn, new Root_meta_pure_mapping_Mapping_Impl(""), new Root_meta_core_runtime_Runtime_Impl(""), extensions, pureModelForFunction.getExecutionSupport());
         PlanPlatform platform = PlanPlatform.JAVA;
         executionPlanInPure = platform.bindPlan(executionPlanInPure, null, pureModelForFunction, extensions);
-        SingleExecutionPlan singleExecPlan = PlanGenerator.transformExecutionPlan(executionPlanInPure, pureModelForFunction, "vX_X_X", Identity.getAnonymousIdentity(), extensions, LegendPlanTransformers.transformers);
-        Result result = PlanExecutor.newPlanExecutorBuilder().withAvailableStoreExecutors().build().execute(singleExecPlan, params);
-        return result;
+        return PlanGenerator.transformExecutionPlan(executionPlanInPure, pureModelForFunction, "vX_X_X", Identity.getAnonymousIdentity(), extensions, LegendPlanTransformers.transformers);
+    }
+
+    private Result execute(SingleExecutionPlan plan, Map<String, ?> params)
+    {
+        return PlanExecutor.newPlanExecutorBuilder().withAvailableStoreExecutors().build().execute(plan, params);
     }
 
     @Test
@@ -205,5 +214,33 @@ public class TestExecuteFunctionExecutionPlan
                 Maps.mutable.of("p1", "", "p3", Lists.mutable.empty()),
                 "[P1Upper:, P2Lower:, P3Joined:, P3Sum:0, QueryRes:0, IfClause:~0]"
         );
+    }
+
+    @Test
+    public void testExecutingCaseConversionWithTurkishDefaultLocale()
+    {
+        String functionGrammar = "###Pure\n" +
+                "function test::caseConversion(text: String[1]): String[1]\n" +
+                "{\n" +
+                "  $text->toUpper() + $text->toLower();\n" +
+                "}\n";
+        SingleExecutionPlan plan = getPlanFromFunctionGrammar(functionGrammar, "test::caseConversion_String_1__String_1_");
+
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            Result result = execute(plan, Maps.mutable.of("text", "Ii"));
+            Assert.assertEquals("IIii", ((ConstantResult) result).getValue());
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }
