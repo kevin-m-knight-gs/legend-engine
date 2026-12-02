@@ -26,6 +26,8 @@ import org.finos.legend.pure.m4.ModelRepository;
 import org.finos.legend.pure.m4.coreinstance.CoreInstance;
 import org.finos.legend.pure.runtime.java.extension.external.json.shared.JsonParser;
 
+import java.util.Locale;
+
 class FunctionExecutionParser
 {
     private static final char QUOTE = '\'';
@@ -278,7 +280,7 @@ class FunctionExecutionParser
 
     private boolean isPossiblyBoolean(String string, int start, int end)
     {
-        String lower = string.substring(start, end).toLowerCase();
+        String lower = string.substring(start, end).toLowerCase(Locale.ROOT);
         return ModelRepository.BOOLEAN_TRUE.equals(lower) || ModelRepository.BOOLEAN_FALSE.equals(lower);
     }
 

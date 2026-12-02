@@ -59,6 +59,7 @@ import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Comparator;
+import java.util.Locale;
 
 public class PureTestHelperFramework
 {
@@ -140,7 +141,7 @@ public class PureTestHelperFramework
             {
                 if ((taggedValue.getValueForMetaPropertyToOne("tag").getValueForMetaPropertyToOne("profile") == serverVersionProfile)
                         && (taggedValue.getValueForMetaPropertyToOne("tag").getName().equals("exclude")) &&
-                        serverVersion.toLowerCase().equals(Instance.getValueForMetaPropertyToOneResolved(taggedValue, M3Properties.value, processorSupport).getName().toLowerCase()))
+                        serverVersion.toLowerCase(Locale.ROOT).equals(Instance.getValueForMetaPropertyToOneResolved(taggedValue, M3Properties.value, processorSupport).getName().toLowerCase(Locale.ROOT)))
                 {
                     return true;
                 }
@@ -160,7 +161,7 @@ public class PureTestHelperFramework
                 if ((taggedValue.getValueForMetaPropertyToOne("tag").getValueForMetaPropertyToOne("profile") == serverVersionProfile)
                         && (taggedValue.getValueForMetaPropertyToOne("tag").getName().equals("start")))
                 {
-                    return PureClientVersions.versionAGreaterThanOrEqualsVersionB(serverVersion.toLowerCase(), Instance.getValueForMetaPropertyToOneResolved(taggedValue, M3Properties.value, processorSupport).getName().toLowerCase());
+                    return PureClientVersions.versionAGreaterThanOrEqualsVersionB(serverVersion.toLowerCase(Locale.ROOT), Instance.getValueForMetaPropertyToOneResolved(taggedValue, M3Properties.value, processorSupport).getName().toLowerCase(Locale.ROOT));
                 }
 
             }

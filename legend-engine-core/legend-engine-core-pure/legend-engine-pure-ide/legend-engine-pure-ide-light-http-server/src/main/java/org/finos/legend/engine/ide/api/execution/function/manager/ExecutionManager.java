@@ -33,6 +33,7 @@ import org.finos.legend.pure.m4.coreinstance.CoreInstance;
 import org.finos.legend.pure.runtime.java.shared.canstreamstate.CanStreamState;
 
 import java.io.OutputStream;
+import java.util.Locale;
 import java.util.Map;
 
 public class ExecutionManager
@@ -286,7 +287,7 @@ public class ExecutionManager
         {
             throw new IllegalArgumentException("Parameter '" + OUTPUT_FORMAT_PARAMETER + "' must have at most one value");
         }
-        String formatString = outputFormatStrings[0].trim().toLowerCase();
+        String formatString = outputFormatStrings[0].trim().toLowerCase(Locale.ROOT);
         org.finos.legend.engine.ide.api.execution.function.manager.OutputFormat format = OUTPUT_FORMATS.get(formatString);
         if (format == null)
         {
