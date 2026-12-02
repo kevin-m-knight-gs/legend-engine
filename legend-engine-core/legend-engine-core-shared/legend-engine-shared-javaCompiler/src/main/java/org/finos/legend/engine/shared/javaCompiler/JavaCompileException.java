@@ -24,6 +24,7 @@ import org.eclipse.collections.impl.utility.ArrayIterate;
 import org.eclipse.collections.impl.utility.Iterate;
 import org.eclipse.collections.impl.utility.LazyIterate;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
@@ -189,7 +190,7 @@ public class JavaCompileException extends Exception
                 long end = Math.min(diagnostic.getLineNumber() + SOURCE_CONTEXT_LINES, sourceLines.length);
                 if (lineNo - sourceLinesHighwater > 2)
                 {
-                    addLine(String.format("%04d:%04d ...", sourceLinesHighwater + 1, lineNo - 1));
+                    addLine(String.format(Locale.ROOT, "%04d:%04d ...", sourceLinesHighwater + 1, lineNo - 1));
                     sourceLinesHighwater = lineNo - 1;
                 }
                 else
@@ -201,7 +202,7 @@ public class JavaCompileException extends Exception
                 {
                     if (sourceLinesHighwater < lineNo)
                     {
-                        addLine(String.format("%04d %s", lineNo, sourceLines[(int) (lineNo - 1)]));
+                        addLine(String.format(Locale.ROOT, "%04d %s", lineNo, sourceLines[(int) (lineNo - 1)]));
                         sourceLinesHighwater = lineNo;
                     }
                     lineNo++;

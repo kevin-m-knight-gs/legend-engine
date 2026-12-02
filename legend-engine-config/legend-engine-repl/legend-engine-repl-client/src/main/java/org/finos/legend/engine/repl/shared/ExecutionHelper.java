@@ -31,6 +31,7 @@ import org.finos.legend.pure.generated.Root_meta_pure_executionPlan_ExecutionPla
 import org.finos.legend.pure.generated.Root_meta_pure_extension_Extension;
 
 import java.util.HashMap;
+import java.util.Locale;
 
 public class ExecutionHelper
 {
@@ -102,7 +103,7 @@ public class ExecutionHelper
 
     public static String printExecutionTime(long startTime)
     {
-        return String.format("%.1f", (float) (System.currentTimeMillis() - startTime) / 1000) + "s";
+        return String.format(Locale.ROOT, "%.1f", (float) (System.currentTimeMillis() - startTime) / 1000) + "s";
     }
 
     public static class ExecuteResultSummary

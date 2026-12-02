@@ -59,6 +59,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.ServiceLoader;
 import java.util.concurrent.ForkJoinPool;
@@ -360,7 +361,7 @@ public class ServicePlanGenerator
     // [G] timing log helper
     private static String secs(long nanos)
     {
-        return String.format("%.3f", nanos / 1_000_000_000.0);
+        return String.format(Locale.ROOT, "%.3f", nanos / 1_000_000_000.0);
     }
 
     // [A] route without binding
@@ -863,6 +864,6 @@ public class ServicePlanGenerator
 
     private static String formatNanoDurationForLogging(long durationNanos)
     {
-        return (durationNanos == 0) ? "0s" : String.format("%.9fs", durationNanos / 1_000_000_000.0);
+        return (durationNanos == 0) ? "0s" : String.format(Locale.ROOT, "%.9fs", durationNanos / 1_000_000_000.0);
     }
 }

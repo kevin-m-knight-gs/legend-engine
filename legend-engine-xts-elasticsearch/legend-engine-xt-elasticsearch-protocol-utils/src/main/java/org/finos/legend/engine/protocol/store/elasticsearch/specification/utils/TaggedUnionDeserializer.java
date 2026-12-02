@@ -36,6 +36,7 @@ import java.util.BitSet;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -259,6 +260,6 @@ public class TaggedUnionDeserializer extends JsonDeserializer<Object> implements
             }
         }
 
-        throw ctxt.instantiationException(this.type.getRawClass(), String.format("Cannot deduce unique type for union %s (%d candidates match)", ClassUtil.getTypeDescription(this.type), candidates.stream().mapToLong(x -> this.subtypeFingerprints.get(x).size()).sum()));
+        throw ctxt.instantiationException(this.type.getRawClass(), String.format(Locale.ROOT, "Cannot deduce unique type for union %s (%d candidates match)", ClassUtil.getTypeDescription(this.type), candidates.stream().mapToLong(x -> this.subtypeFingerprints.get(x).size()).sum()));
     }
 }

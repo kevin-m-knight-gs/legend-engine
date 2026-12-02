@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -233,7 +234,7 @@ public class PerfSuite
         System.out.println("canary ratios measured on this run");
         for (Map.Entry<String, Double> entry : canaryValues(results).entrySet())
         {
-            System.out.println(String.format("  %-28s %8.2f", entry.getKey(), entry.getValue()));
+            System.out.println(String.format(Locale.ROOT, "  %-28s %8.2f", entry.getKey(), entry.getValue()));
         }
     }
 
@@ -540,7 +541,7 @@ public class PerfSuite
                 verdict = "FASTER";
                 improvements.add("canary " + entry.getKey() + ": " + round(before) + " -> " + round(now) + ", below " + round(lower));
             }
-            System.out.println(String.format("  %-28s %8.2f -> %8.2f  (expected %.2f to %.2f) %s",
+            System.out.println(String.format(Locale.ROOT, "  %-28s %8.2f -> %8.2f  (expected %.2f to %.2f) %s",
                     entry.getKey(), before, now, lower, upper, verdict));
         }
 

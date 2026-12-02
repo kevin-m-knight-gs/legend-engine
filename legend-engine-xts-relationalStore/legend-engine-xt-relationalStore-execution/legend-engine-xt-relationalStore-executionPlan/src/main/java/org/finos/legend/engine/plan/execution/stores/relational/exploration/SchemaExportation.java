@@ -231,7 +231,7 @@ public class SchemaExportation
 
         if (config.enrichTables && config.maxTables != null && tablesBySchema.values().stream().mapToLong(List::size).sum() > config.maxTables)
         {
-            throw new IllegalStateException(String.format("Maximum number of tables %d has been reached, " +
+            throw new IllegalStateException(String.format(Locale.ROOT, "Maximum number of tables %d has been reached, " +
                     "please restrict the input you are generating for or set maxTables property. " +
                     "The current input has requested %d tables", config.maxTables, tablesBySchema.values().stream().mapToLong(List::size).sum()));
         }

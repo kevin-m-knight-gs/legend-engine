@@ -21,6 +21,7 @@ import org.finos.legend.engine.shared.core.operational.logs.LoggingEventType;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
+import java.util.Locale;
 import java.util.Map;
 
 public class JsonInformationExceptionMapper implements ExceptionMapper<JsonProcessingException>
@@ -33,7 +34,7 @@ public class JsonInformationExceptionMapper implements ExceptionMapper<JsonProce
         entity.put("message", exception.getOriginalMessage());
         if (exception.getLocation() != null)
         {
-            entity.put("location", String.format("line %d, column %d", exception.getLocation().getLineNr(), exception.getLocation().getColumnNr()));
+            entity.put("location", String.format(Locale.ROOT, "line %d, column %d", exception.getLocation().getLineNr(), exception.getLocation().getColumnNr()));
         }
         return ExceptionTool.exceptionManager(exception, LoggingEventType.JSON_PARSING_ERROR, null);
     }

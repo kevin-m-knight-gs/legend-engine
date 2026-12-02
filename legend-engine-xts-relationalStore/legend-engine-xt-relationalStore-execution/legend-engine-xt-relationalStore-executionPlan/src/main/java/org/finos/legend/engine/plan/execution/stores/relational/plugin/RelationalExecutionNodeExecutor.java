@@ -525,7 +525,7 @@ public class RelationalExecutionNodeExecutor implements ExecutionNodeVisitor<Res
                 scope.span().setTag("executionTraceID", this.executionState.execID);
                 scope.span().setTag("sql", relationalSaveNode.sqlQuery());
                 SQLUpdateResult sqlUpdateResult = ((RelationalStoreExecutionState) executionState.getStoreExecutionState(StoreType.Relational)).getRelationalExecutor().execute(relationalSaveNode, identity, executionState);
-                return new ConstantResult(String.format("Success - %d rows updated!", sqlUpdateResult.getUpdateCount()));
+                return new ConstantResult(String.format(Locale.ROOT, "Success - %d rows updated!", sqlUpdateResult.getUpdateCount()));
             }
             finally
             {
@@ -2452,7 +2452,7 @@ public class RelationalExecutionNodeExecutor implements ExecutionNodeVisitor<Res
     private DelayedGraphFetchResult executeTempTableChildInNewConnection(RelationalTempTableGraphFetchExecutionNode node, ExecutionNode child, RealizedRelationalResult realizedRelationalResult, DatabaseConnection databaseConnection, String databaseType, String databaseTimeZone, RelationalGraphObjectsBatch relationalGraphObjectsBatch, Span currentActiveSpan)
     {
         RelationalStoreExecutionState relationalStoreExecutionStateForThread = null;
-        try (Scope scope = GlobalTracer.get().buildSpan(String.format("Child temp table execution - %d", ((RelationalGraphFetchExecutionNode) child).nodeIndex)).asChildOf(currentActiveSpan).startActive(true))
+        try (Scope scope = GlobalTracer.get().buildSpan(String.format(Locale.ROOT, "Child temp table execution - %d", ((RelationalGraphFetchExecutionNode) child).nodeIndex)).asChildOf(currentActiveSpan).startActive(true))
         {
             ExecutionState executionStateForThread = executionState.copy();
             executionStateForThread.setGraphObjectsBatch(relationalGraphObjectsBatch);      // one thread per node, stored in concurrentMap.

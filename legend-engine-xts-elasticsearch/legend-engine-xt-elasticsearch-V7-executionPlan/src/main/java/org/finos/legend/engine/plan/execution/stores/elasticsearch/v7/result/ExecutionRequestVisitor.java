@@ -31,6 +31,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Spliterator;
 import java.util.Spliterators;
@@ -164,7 +165,7 @@ public class ExecutionRequestVisitor extends AbstractRequestBaseVisitor<Result>
         // extract total hits
         FilteringParserDelegate totalHitsParse = new FilteringParserDelegate(parser, new JsonPointerBasedFilter("/hits/total"), false, false);
         TotalHits totalHits = totalHitsParse.readValueAs(TotalHits.class);
-        span.log(String.format("Aggregation query hit %s %d documents", totalHits.relation, totalHits.value.getLiteral()));
+        span.log(String.format(Locale.ROOT, "Aggregation query hit %s %d documents", totalHits.relation, totalHits.value.getLiteral()));
 
         // reset parser back to root after reading totals
         while (!parser.getParsingContext().getParent().inRoot())
@@ -474,7 +475,7 @@ public class ExecutionRequestVisitor extends AbstractRequestBaseVisitor<Result>
         // extract total hits
         FilteringParserDelegate d3 = new FilteringParserDelegate(hitsParser, new JsonPointerBasedFilter("/total"), false, false);
         TotalHits totalHits = d3.readValueAs(TotalHits.class);
-        span.log(String.format("Query reported total hits %s %d", totalHits.relation.esName(), totalHits.value.getLiteral()));
+        span.log(String.format(Locale.ROOT, "Query reported total hits %s %d", totalHits.relation.esName(), totalHits.value.getLiteral()));
 
         FilteringParserDelegate hitsListParser = new FilteringParserDelegate(hitsParser, new JsonPointerBasedFilter("/hits"), false, false);
         hitsListParser.nextToken(); // start array
@@ -499,13 +500,13 @@ public class ExecutionRequestVisitor extends AbstractRequestBaseVisitor<Result>
         // extract how long took
         FilteringParserDelegate tookParser = new FilteringParserDelegate(parser, new JsonPointerBasedFilter("/took"), false, false);
         Long took = tookParser.readValueAs(Long.class);
-        span.log(String.format("Query took %dms", took));
+        span.log(String.format(Locale.ROOT, "Query took %dms", took));
 
         // extract if timed out
         FilteringParserDelegate timedOutParser = new FilteringParserDelegate(parser, new JsonPointerBasedFilter("/timed_out"), false, false);
         Boolean timedOut = timedOutParser.readValueAs(Boolean.class);
 
-        Assert.assertFalse(timedOut, () -> String.format("Elastic reported query timed out after %dms", took));
+        Assert.assertFalse(timedOut, () -> String.format(Locale.ROOT, "Elastic reported query timed out after %dms", took));
         return parser;
     }
 
@@ -695,7 +696,7 @@ public class ExecutionRequestVisitor extends AbstractRequestBaseVisitor<Result>
                             if (!activities.isEmpty())
                             {
                                 Assert.assertTrue(this.totalBuckets < MAX_TERMS_BUCKETS_PER_REQUEST,
-                                        () -> String.format("While sorting on aggregate values, we received more buckets that configured of %d.  Either avoid sorting group by, or reduce with filters.", MAX_TERMS_BUCKETS_PER_REQUEST - 1));
+                                        () -> String.format(Locale.ROOT, "While sorting on aggregate values, we received more buckets that configured of %d.  Either avoid sorting group by, or reduce with filters.", MAX_TERMS_BUCKETS_PER_REQUEST - 1));
                                 return false; // if we got less than requested, we are done...
                             }
                             else
@@ -711,7 +712,7 @@ public class ExecutionRequestVisitor extends AbstractRequestBaseVisitor<Result>
                             if (!activities.isEmpty())
                             {
                                 Assert.assertTrue(this.totalBuckets < MAX_TERMS_BUCKETS_PER_REQUEST,
-                                        () -> String.format("While sorting on aggregate values, we received more buckets that configured of %d.  Either avoid sorting group by, or reduce with filters.", MAX_TERMS_BUCKETS_PER_REQUEST - 1));
+                                        () -> String.format(Locale.ROOT, "While sorting on aggregate values, we received more buckets that configured of %d.  Either avoid sorting group by, or reduce with filters.", MAX_TERMS_BUCKETS_PER_REQUEST - 1));
                                 return false; // if we got less than requested, we are done...
                             }
                             else

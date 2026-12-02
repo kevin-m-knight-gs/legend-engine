@@ -20,6 +20,7 @@ import io.opentracing.Span;
 import io.opentracing.tag.Tags;
 import io.opentracing.util.GlobalTracer;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -296,7 +297,7 @@ public class SDLCLoader implements ModelLoader
             {
                 if (span != null)
                 {
-                    span.log(String.format("Try %d failed with status code %d.  Retrying...", i, statusCode));
+                    span.log(String.format(Locale.ROOT, "Try %d failed with status code %d.  Retrying...", i, statusCode));
                 }
                 response.close();
                 Thread.sleep(200L);

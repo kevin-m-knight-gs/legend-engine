@@ -20,6 +20,8 @@ import org.eclipse.collections.api.list.MutableList;
 import org.finos.legend.engine.protocol.pure.v1.model.executionPlan.ExecutionPlan;
 import org.finos.legend.engine.shared.core.identity.Identity;
 
+import java.util.Locale;
+
 /*
     A root plan execution authorizer composes many authorizers and uses them to authorize a plan execution.
  */
@@ -35,7 +37,7 @@ public class RootMiddleTierPlanExecutionAuthorizer implements PlanExecutionAutho
         }
         if (authorizerImplementations.size() > 1)
         {
-            throw new IllegalArgumentException(String.format("Plan execution authorizer cannot be instantiated with %d (more than one) authorizer implementation. This is reserved for future use.", authorizerImplementations.size()));
+            throw new IllegalArgumentException(String.format(Locale.ROOT, "Plan execution authorizer cannot be instantiated with %d (more than one) authorizer implementation. This is reserved for future use.", authorizerImplementations.size()));
         }
         this.authorizerImplementations = authorizerImplementations;
     }

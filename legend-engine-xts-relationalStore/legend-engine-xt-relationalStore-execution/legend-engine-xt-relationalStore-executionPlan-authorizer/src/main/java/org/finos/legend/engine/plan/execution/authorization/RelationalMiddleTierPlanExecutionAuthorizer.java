@@ -100,11 +100,11 @@ public class RelationalMiddleTierPlanExecutionAuthorizer implements PlanExecutio
         String summary = "";
         if (deniedAuthorizations.isEmpty())
         {
-            summary = String.format("Overall authorization was successful. Authorizations granted=%d, Authorizations denied=%d", allowedAuthorizations.size(), deniedAuthorizations.size());
+            summary = String.format(Locale.ROOT, "Overall authorization was successful. Authorizations granted=%d, Authorizations denied=%d", allowedAuthorizations.size(), deniedAuthorizations.size());
         }
         else
         {
-            summary = String.format("Overall authorization was NOT successful. Authorizations granted=%d, Authorizations denied=%d", allowedAuthorizations.size(), deniedAuthorizations.size());
+            summary = String.format(Locale.ROOT, "Overall authorization was NOT successful. Authorizations granted=%d, Authorizations denied=%d", allowedAuthorizations.size(), deniedAuthorizations.size());
         }
 
         return new PlanExecutionAuthorizerOutput(AUTHORIZER_NAME, summary, authorizationInput, executionPlan, authorizations.toImmutable());

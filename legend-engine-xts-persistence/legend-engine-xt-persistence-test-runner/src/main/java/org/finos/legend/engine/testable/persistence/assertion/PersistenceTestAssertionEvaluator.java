@@ -29,6 +29,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.test.assertion.status.Equa
 import org.finos.legend.engine.testable.assertion.TestAssertionHelper;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.Set;
@@ -94,7 +95,7 @@ public class PersistenceTestAssertionEvaluator implements TestAssertionEvaluator
     {
         if (result.size() != expected.size())
         {
-            throw new AssertionError(String.format("AssertionError: Number of rows in results [%d] does not match number of rows in expected data [%d]", result.size(), expected.size()));
+            throw new AssertionError(String.format(Locale.ROOT, "AssertionError: Number of rows in results [%d] does not match number of rows in expected data [%d]", result.size(), expected.size()));
         }
 
         List<TreeMap<String, Object>> resultList = removeFieldsToIgnore(result, fieldsToIgnore);
@@ -110,7 +111,7 @@ public class PersistenceTestAssertionEvaluator implements TestAssertionEvaluator
 
             if (res.size() != exp.size())
             {
-                throw new AssertionError(String.format("AssertionError: Number of columns in results [%d] does not match number of columns in expected data [%d]", res.size(), exp.size()));
+                throw new AssertionError(String.format(Locale.ROOT, "AssertionError: Number of columns in results [%d] does not match number of columns in expected data [%d]", res.size(), exp.size()));
             }
 
             res.forEach((key, value) ->

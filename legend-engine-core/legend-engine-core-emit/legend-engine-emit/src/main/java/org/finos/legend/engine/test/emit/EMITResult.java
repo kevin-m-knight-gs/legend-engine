@@ -21,6 +21,7 @@ import org.eclipse.collections.api.map.MutableMap;
 
 import java.util.Formatter;
 import java.util.List;
+import java.util.Locale;
 
 public class EMITResult
 {
@@ -51,7 +52,7 @@ public class EMITResult
     public String getSummary()
     {
         StringBuilder builder = new StringBuilder("EMIT Result: ").append(isSuccess() ? "PASSED" : "FAILED").append('\n');
-        Formatter formatter = new Formatter(builder);
+        Formatter formatter = new Formatter(builder, Locale.ROOT);
         for (EMITPhase phase : EMITPhase.values())
         {
             EMITPhaseResult r = this.byPhase.get(phase);
