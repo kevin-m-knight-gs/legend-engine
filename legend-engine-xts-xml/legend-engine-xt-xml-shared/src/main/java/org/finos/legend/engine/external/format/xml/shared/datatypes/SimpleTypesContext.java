@@ -37,6 +37,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -263,7 +264,7 @@ public class SimpleTypesContext
             this.facets.add(facet);
             if (facet.getType() == FacetType.WHITESPACE)
             {
-                whiteSpaceType = XsdWhiteSpaceType.valueOf(facet.getValue().toUpperCase());
+                whiteSpaceType = XsdWhiteSpaceType.valueOf(facet.getValue().toUpperCase(Locale.ROOT));
                 if (whiteSpaceType.ordinal() < this.whiteSpaceType.ordinal())
                 {
                     throw new IllegalArgumentException("Whitespace behaviour cannot be relaxed");

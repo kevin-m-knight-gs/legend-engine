@@ -75,6 +75,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -176,7 +177,7 @@ public class XsdParser
         result.minOccurs = minOccurs();
         result.maxOccurs = maxOccurs();
         result.namespace = xsdTokens.parse(reader.getAttributeValueOrDefault("namespace", "##any"));
-        result.processContents = XsdContentProcessing.valueOf(stringEnum("skip", "lax", "strict").parse(reader.getAttributeValueOrDefault("processContents", "strict")).toUpperCase());
+        result.processContents = XsdContentProcessing.valueOf(stringEnum("skip", "lax", "strict").parse(reader.getAttributeValueOrDefault("processContents", "strict")).toUpperCase(Locale.ROOT));
 
         reader.nextTag();
         new ChildrenHandler<>(result, "any").process();
@@ -191,7 +192,7 @@ public class XsdParser
         check(reader.isStartElement(NAMESPACE, "anyAttribute"), "Expected start of anyAttribute element");
         XsdAnyAttribute result = readXsdObject(new XsdAnyAttribute());
         result.namespace = xsdTokens.parse(reader.getAttributeValueOrDefault("namespace", "##any"));
-        result.processContents = XsdContentProcessing.valueOf(stringEnum("skip", "lax", "strict").parse(reader.getAttributeValueOrDefault("processContents", "strict")).toUpperCase());
+        result.processContents = XsdContentProcessing.valueOf(stringEnum("skip", "lax", "strict").parse(reader.getAttributeValueOrDefault("processContents", "strict")).toUpperCase(Locale.ROOT));
 
         reader.nextTag();
         new ChildrenHandler<>(result, "anyAttribute").process();
@@ -223,7 +224,7 @@ public class XsdParser
         result.fixedValue = reader.getAttributeValue("fixed");
         result.form = xsdForm("form");
         result.typeName = xsdQName.parse(reader.getAttributeValue("type"));
-        result.use = XsdUse.valueOf(stringEnum("prohibited", "optional", "required").parse(reader.getAttributeValueOrDefault("use", "optional")).toUpperCase());
+        result.use = XsdUse.valueOf(stringEnum("prohibited", "optional", "required").parse(reader.getAttributeValueOrDefault("use", "optional")).toUpperCase(Locale.ROOT));
 
         reader.nextTag();
         new ChildrenHandler<>(result, "attribute")
@@ -681,7 +682,7 @@ public class XsdParser
                 XsdDerivationType type;
                 try
                 {
-                    type = XsdDerivationType.valueOf(item.toUpperCase());
+                    type = XsdDerivationType.valueOf(item.toUpperCase(Locale.ROOT));
                 }
                 catch (IllegalArgumentException e)
                 {
@@ -698,7 +699,7 @@ public class XsdParser
         String value = reader.getAttributeValue(attributeName);
         try
         {
-            return value == null ? null : XsdForm.valueOf(value.toUpperCase());
+            return value == null ? null : XsdForm.valueOf(value.toUpperCase(Locale.ROOT));
         }
         catch (IllegalArgumentException e)
         {

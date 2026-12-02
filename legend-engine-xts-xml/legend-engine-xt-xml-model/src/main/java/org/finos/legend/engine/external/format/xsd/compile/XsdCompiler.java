@@ -148,6 +148,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Stack;
 import java.util.TreeMap;
@@ -1024,7 +1025,7 @@ public class XsdCompiler
 
         private Enum use(String use)
         {
-            return context.getPureModel().getEnumValue(METAMODEL_PACKAGE + "XsdUse", use.toUpperCase());
+            return context.getPureModel().getEnumValue(METAMODEL_PACKAGE + "XsdUse", use.toUpperCase(Locale.ROOT));
         }
 
         private Enum form(XsdForm form)
