@@ -25,6 +25,7 @@ import org.finos.legend.engine.shared.javaCompiler.EngineJavaCompiler;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 public class SnowflakeM2MUdfPlanExecutor
@@ -41,7 +42,7 @@ public class SnowflakeM2MUdfPlanExecutor
             JsonStreamToPureFormatSerializer resultStream = (JsonStreamToPureFormatSerializer) jsonResult.getSerializer(SerializationFormat.PURE);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             resultStream.stream(out);
-            return out.toString();
+            return new String(out.toByteArray(), StandardCharsets.UTF_8);
         }
         catch (IOException e)
         {

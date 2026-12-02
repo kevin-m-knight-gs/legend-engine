@@ -22,6 +22,7 @@ import org.finos.legend.engine.plan.execution.result.serialization.Serialization
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 public class RealizedJsonResult extends ConstantResult
 {
@@ -40,7 +41,7 @@ public class RealizedJsonResult extends ConstantResult
         MaxSizeOutputStream outputStream = new MaxSizeOutputStream(delegate, getByteLimit());
         jsonStreamingResult.getSerializer(SerializationFormat.PURE).stream(outputStream);
 
-        String value = delegate.toString();
+        String value = new String(delegate.toByteArray(), StandardCharsets.UTF_8);
         outputStream.close();
         return value;
     }

@@ -34,6 +34,7 @@ import org.finos.legend.pure.generated.Root_meta_pure_tds_TDSNull;
 import org.finos.legend.pure.generated.Root_meta_pure_tds_TDSNull_Impl;
 
 import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.ResultSet;
 
 public class ResultToPureResultVisitor implements RelationalResultVisitor<Root_meta_pure_mapping_Result<Object>>
@@ -123,7 +124,7 @@ public class ResultToPureResultVisitor implements RelationalResultVisitor<Root_m
             {
                 jsonStreamingResult.close();
             }
-            res._valuesAdd(byteArrayOutputStream.toString());
+            res._valuesAdd(new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8));
             return res;
         }
         catch (Exception e)

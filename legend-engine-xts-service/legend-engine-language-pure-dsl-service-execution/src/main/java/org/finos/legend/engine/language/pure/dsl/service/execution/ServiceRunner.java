@@ -19,6 +19,7 @@ import org.finos.legend.engine.plan.execution.cache.graphFetch.GraphFetchCrossAs
 
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
 
@@ -68,7 +69,7 @@ public interface ServiceRunner
     {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         this.run(serviceRunnerInput, outputStream);
-        return outputStream.toString();
+        return new String(outputStream.toByteArray(), StandardCharsets.UTF_8);
     }
 
     /**

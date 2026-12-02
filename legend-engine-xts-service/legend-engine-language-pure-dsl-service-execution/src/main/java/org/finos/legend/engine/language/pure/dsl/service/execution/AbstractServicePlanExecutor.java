@@ -307,7 +307,7 @@ public abstract class AbstractServicePlanExecutor implements ServiceRunner
                     if (result instanceof ConstantResult)
                     {
                         String serializedResult = ObjectMapperFactory.getNewStandardObjectMapper().writeValueAsString(((ConstantResult) result).getValue());
-                        outputStream.write(serializedResult.getBytes());
+                        outputStream.write(serializedResult.getBytes(StandardCharsets.UTF_8));
                     }
                     else
                     {

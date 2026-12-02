@@ -14,6 +14,7 @@
 
 package org.finos.legend.engine.language.pure.dsl.service.execution;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.cache.CacheBuilder;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.factory.Maps;
@@ -51,6 +52,7 @@ import org.junit.internal.matchers.ThrowableMessageMatcher;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.util.Arrays;
@@ -64,6 +66,9 @@ import static org.finos.legend.pure.generated.core_relational_java_platform_bind
 
 public class TestServiceRunner
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     /**
      * Why the tests that depend on a connection's time zone are ignored. A relational connection's
      * time zone is temporarily resolved the legacy way, through TimeZone.getTimeZone, which reads
@@ -212,6 +217,17 @@ public class TestServiceRunner
 
         String result = simpleM2MServiceRunner.run(serviceRunnerInput);
         Assert.assertEquals("{\"builder\":{\"_type\":\"json\"},\"values\":{\"firstName\":\"Peter\",\"lastName\":\"Smith\"}}", result);
+    }
+
+    @Test
+    public void testNonAsciiTextInResult() throws IOException
+    {
+        ServiceRunnerInput serviceRunnerInput = ServiceRunnerInput
+                .newInstance()
+                .withArgs(Collections.singletonList("{\"fullName\": \"" + NON_ASCII + " Smith\"}"));
+
+        String result = new SimpleM2MServiceRunner().run(serviceRunnerInput);
+        Assert.assertEquals(NON_ASCII, new ObjectMapper().readTree(result).get("values").get("firstName").asText());
     }
 
     @Test

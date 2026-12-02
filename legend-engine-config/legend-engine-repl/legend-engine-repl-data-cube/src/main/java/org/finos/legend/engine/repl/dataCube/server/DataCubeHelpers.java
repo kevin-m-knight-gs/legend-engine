@@ -58,6 +58,7 @@ import org.finos.legend.pure.m3.navigation.M3Paths;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 
 import static org.finos.legend.engine.repl.shared.ExecutionHelper.REPL_RUN_FUNCTION_QUALIFIED_PATH;
@@ -120,7 +121,7 @@ public class DataCubeHelpers
                 DataCubeExecutionResult result = new DataCubeExecutionResult();
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 ((RelationalResult) execResult).getSerializer(SerializationFormat.DEFAULT).stream(byteArrayOutputStream);
-                result.result = byteArrayOutputStream.toString();
+                result.result = new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
                 result.executedQuery = queryCode;
                 result.executedSQL = ((RelationalResult) execResult).executedSQl;
                 return result;

@@ -53,6 +53,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class TestSnowflakeM2MUdfPlanExecutor
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     private final PureModelContextData contextData;
     private final PureModel pureModel;
     private final Function<PureModel, RichIterable<? extends Root_meta_pure_extension_Extension>> routerExtensions = (PureModel pureModel) -> PureCoreExtensionLoader.extensions().flatCollect(e -> e.extraPureCoreExtensions(pureModel.getExecutionSupport()));
@@ -161,4 +164,16 @@ public class TestSnowflakeM2MUdfPlanExecutor
         Assert.assertEquals(expected, actual);
     }
 
+    @Test
+    public void testNonAsciiTextInResult() throws IOException, JavaCompileException
+    {
+        FunctionDefinition<?> function = (FunctionDefinition<?>) Root_meta_pure_functions_meta_pathToElement_String_1__PackageableElement_1_("test::query::getFirmDetailsWithInput_String_1__String_1_", pureModel.getExecutionSupport());
+        SingleExecutionPlan singleExecutionPlan = generatePlan(function);
+        EngineJavaCompiler engineJavaCompiler = JavaHelper.compilePlan(singleExecutionPlan, Identity.getAnonymousIdentity());
+        String parameter = ((FunctionParametersValidationNode) singleExecutionPlan.rootExecutionNode.executionNodes.get(0)).functionParameters.get(0).name;
+        String firms = "{\"firms\":[{\"legalName\":\"" + NON_ASCII + "\",\"employees\":[{\"firstName\":\"ABC\",\"lastName\":\"DEF\"}]}]}";
+        String result = SnowflakeM2MUdfPlanExecutor.executeSnowflakeM2MUdfPlanWithArg(singleExecutionPlan, engineJavaCompiler, parameter, firms);
+        ObjectMapper objectMapper = new ObjectMapper();
+        Assert.assertEquals(objectMapper.readTree(firms), objectMapper.readTree(result));
+    }
 }

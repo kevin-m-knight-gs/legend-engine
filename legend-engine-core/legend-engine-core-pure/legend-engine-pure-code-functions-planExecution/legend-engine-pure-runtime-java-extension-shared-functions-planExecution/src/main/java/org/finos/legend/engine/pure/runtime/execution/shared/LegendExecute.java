@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 public class LegendExecute
@@ -60,7 +61,7 @@ public class LegendExecute
             {
                 ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
                 ((StreamingResult) result).stream(outputStream, serializationFormat);
-                return outputStream.toString().replace("\r\n", "\n");
+                return new String(outputStream.toByteArray(), StandardCharsets.UTF_8).replace("\r\n", "\n");
             }
             else if (result instanceof ConstantResult)
             {

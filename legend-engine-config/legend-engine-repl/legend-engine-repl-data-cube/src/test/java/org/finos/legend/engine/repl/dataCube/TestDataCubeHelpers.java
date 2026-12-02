@@ -40,6 +40,9 @@ import static org.finos.legend.engine.repl.shared.ExecutionHelper.REPL_RUN_FUNCT
 
 public class TestDataCubeHelpers
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     private static final ObjectMapper objectMapper = ObjectMapperFactory.getNewStandardObjectMapperWithPureProtocolExtensionSupports();
     private static final PlanExecutor planExecutor = PlanExecutor.newPlanExecutorBuilder().withAvailableStoreExecutors().build();
     private final MutableList<CompleterExtension> completerExtensions = Lists.mutable.with(new RelationalCompleterExtension());
@@ -99,6 +102,15 @@ public class TestDataCubeHelpers
         testExecuteQuery(expectedResult, lambda);
     }
 
+
+    @Test
+    public void testNonAsciiText() throws IOException
+    {
+        String lambda = "|#>{test::TestDatabase.TEST0}#->filter(c | $c.FIRSTNAME == 'Tim')->extend(~[EXTRA:c|'" + NON_ASCII + "'])->select(~[EXTRA])->from(test::test)";
+        PureModelContextData data = DataCubeHelpers.injectNewFunction(pureModelContextData, (LambdaFunction) DataCubeHelpers.parseQuery(lambda, false)).getOne();
+        DataCubeExecutionResult result = executeQuery(null, legendInterface, planExecutor, data, false);
+        Assert.assertEquals(NON_ASCII, objectMapper.readTree(result.result).get("result").get("rows").get(0).get("values").get(0).asText());
+    }
 
     @Test
     public void testExecuteFilter()

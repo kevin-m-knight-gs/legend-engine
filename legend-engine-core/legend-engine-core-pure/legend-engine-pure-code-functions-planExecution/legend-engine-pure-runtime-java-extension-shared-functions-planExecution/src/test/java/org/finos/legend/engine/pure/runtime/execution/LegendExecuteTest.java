@@ -38,6 +38,9 @@ import java.util.*;
 
 public abstract class LegendExecuteTest
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     protected static PureRuntime setUpRuntime(CoreInstanceFactoryRegistry registryOverride) throws Exception
     {
         RichIterable<CodeRepository> repositories = getRepositories().select(p -> !p.getName().startsWith("other_") && !p.getName().startsWith("test_"));
@@ -87,6 +90,19 @@ public abstract class LegendExecuteTest
         test(toExecute,
                 "[pair('pref', 'hello_'), pair('suf', '_bye')]",
                 "{\"builder\":{\"_type\":\"json\"},\"values\":[{\"string\":\"string1\",\"prefixed\":\"hello_string1_bye\"},{\"string\":\"string2\",\"prefixed\":\"hello_string2_bye\"}]}"
+        );
+    }
+
+    @Test
+    public void testNonAsciiText()
+    {
+        String toExecute = "{pref: String[1], suf:String[1]|\n" +
+                "  let tree = #{test::Types{string, 'prefixed': string($pref, $suf)}}#;\n" +
+                "  test::Types.all()->graphFetch($tree)->from(test::simpleModelMapping, $runtime)->serialize($tree);}";
+
+        test(toExecute,
+                "[pair('pref', '" + NON_ASCII + "'), pair('suf', '')]",
+                "{\"builder\":{\"_type\":\"json\"},\"values\":[{\"string\":\"string1\",\"prefixed\":\"" + NON_ASCII + "string1\"},{\"string\":\"string2\",\"prefixed\":\"" + NON_ASCII + "string2\"}]}"
         );
     }
 

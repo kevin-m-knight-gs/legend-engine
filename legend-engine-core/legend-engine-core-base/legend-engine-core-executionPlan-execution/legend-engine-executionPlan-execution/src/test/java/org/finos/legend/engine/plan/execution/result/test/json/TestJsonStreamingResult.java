@@ -39,6 +39,9 @@ import static org.junit.internal.matchers.ThrowableMessageMatcher.hasMessage;
 
 public class TestJsonStreamingResult
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     @Test
     public void doesNotAutocloseJsonArraysForDefaultFormat() throws Exception
     {
@@ -96,6 +99,33 @@ public class TestJsonStreamingResult
                 assertThat(eofException, hasMessage(CoreMatchers.startsWith("Unexpected end-of-input: expected close marker for Array")));
             }
         }
+    }
+
+    @Test
+    public void realizeNonAsciiTextInMemory() throws Exception
+    {
+        JsonStreamingResult result = new JsonStreamingResult(new JsonStreamingResult.JsonStreamHandler()
+        {
+            @Override
+            public void writeTo(JsonGenerator x)
+            {
+                try
+                {
+                    x.writeString(NON_ASCII);
+                }
+                catch (IOException e)
+                {
+                    throw new UncheckedIOException(e);
+                }
+            }
+
+            @Override
+            public Stream<ObjectNode> toStream()
+            {
+                return null;
+            }
+        }, null);
+        assertEquals(NON_ASCII, new ObjectMapper().readTree((String) new RealizedJsonResult(result).getValue()).asText());
     }
 
     @Test
