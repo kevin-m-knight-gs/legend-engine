@@ -19,6 +19,8 @@ import org.finos.legend.engine.persistence.components.relational.sqldom.schemaop
 import org.finos.legend.engine.persistence.components.relational.sqldom.utils.SqlGenUtils;
 import org.finos.legend.engine.persistence.components.relational.sqldom.utils.StringUtils;
 
+import java.util.Locale;
+
 public class StagedFilesField extends Value
 {
     private Integer columnNumber;
@@ -61,7 +63,7 @@ public class StagedFilesField extends Value
         {
             builder.append(datasetReferenceAlias).append(".");
         }
-        builder.append(String.format("$%d", columnNumber));
+        builder.append(String.format(Locale.ROOT, "$%d", columnNumber));
         if (StringUtils.notEmpty(elementPath))
         {
             builder.append(":").append(SqlGenUtils.getQuotedField(elementPath, getQuoteIdentifier()));

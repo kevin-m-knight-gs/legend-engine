@@ -17,6 +17,8 @@ package org.finos.legend.engine.persistence.components.relational.snowflake.sqld
 import org.finos.legend.engine.persistence.components.relational.sqldom.SqlDomException;
 import org.finos.legend.engine.persistence.components.relational.sqldom.schemaops.values.Value;
 
+import java.util.Locale;
+
 public class MetadataRowNumberValue extends Value
 {
     private int startingRowNumber = 1;
@@ -46,7 +48,7 @@ public class MetadataRowNumberValue extends Value
         if (startingRowNumber != 1)
         {
             int offset = 1 - startingRowNumber;
-            builder.append(String.format(" + %d", offset)); // This is to standardize such that row numbers start from 1
+            builder.append(String.format(Locale.ROOT, " + %d", offset)); // This is to standardize such that row numbers start from 1
         }
     }
 }

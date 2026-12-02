@@ -29,6 +29,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -175,5 +176,25 @@ public class CopyStatementTest
             // Ignore
         }
         return builder.toString();
+    }
+
+    @Test
+    void testCopyStatementWithArabicDefaultLocale() throws SqlDomException
+    {
+        // This locale writes numbers with Arabic-Indic digits
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"));
+        try
+        {
+            testCopyStatementWithFilesAndStandardFileFormat();
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

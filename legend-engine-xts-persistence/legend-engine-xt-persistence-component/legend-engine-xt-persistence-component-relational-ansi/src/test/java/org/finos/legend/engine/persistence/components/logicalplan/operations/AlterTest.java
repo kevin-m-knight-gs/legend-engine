@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 import static org.finos.legend.engine.persistence.components.logicalplan.operations.BaseTestUtils.schemaWithAllColumns;
@@ -98,5 +99,25 @@ public class AlterTest
         Assertions.assertEquals(expectedAdd, list.get(0));
         Assertions.assertEquals(expectedChangeDataType, list.get(1));
         Assertions.assertEquals(expectedNullableColumn, list.get(2));
+    }
+
+    @Test
+    public void testAlterTableWithArabicDefaultLocale()
+    {
+        // This locale writes numbers with Arabic-Indic digits
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"));
+        try
+        {
+            testAlterTable();
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

@@ -16,6 +16,8 @@ package org.finos.legend.engine.persistence.components.relational.sqldom.schema;
 
 import org.finos.legend.engine.persistence.components.relational.sqldom.SqlDomException;
 
+import java.util.Locale;
+
 public class VariableSizeDataType extends DataType
 {
     private String type;
@@ -58,11 +60,11 @@ public class VariableSizeDataType extends DataType
     {
         if (length >= 0 && scale >= 0)
         {
-            builder.append(String.format("%s(%d,%d)", type, length, scale));
+            builder.append(String.format(Locale.ROOT, "%s(%d,%d)", type, length, scale));
         }
         else if (length >= 0)
         {
-            builder.append(String.format("%s(%d)", type, length));
+            builder.append(String.format(Locale.ROOT, "%s(%d)", type, length));
         }
         else
         {
