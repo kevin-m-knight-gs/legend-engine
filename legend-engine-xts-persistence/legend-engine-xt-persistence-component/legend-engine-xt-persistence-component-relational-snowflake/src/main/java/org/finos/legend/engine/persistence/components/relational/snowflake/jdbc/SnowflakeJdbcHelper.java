@@ -25,6 +25,7 @@ import org.finos.legend.engine.persistence.components.relational.jdbc.JdbcHelper
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.Arrays;
 import java.util.ArrayList;
@@ -58,10 +59,10 @@ public class SnowflakeJdbcHelper extends JdbcHelper
     {
         try
         {
-            String databaseName = dataset.datasetReference().database().orElseThrow(IllegalStateException::new).toUpperCase();
-            String schemaName = dataset.datasetReference().group().orElseThrow(IllegalStateException::new).toUpperCase();
-            String tableName = dataset.datasetReference().name().orElseThrow(IllegalStateException::new).toUpperCase();
-            String sql = String.format("SELECT CLUSTERING_KEY FROM %S.INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='%s' AND TABLE_NAME='%s';", databaseName, schemaName, tableName);
+            String databaseName = dataset.datasetReference().database().orElseThrow(IllegalStateException::new).toUpperCase(Locale.ROOT);
+            String schemaName = dataset.datasetReference().group().orElseThrow(IllegalStateException::new).toUpperCase(Locale.ROOT);
+            String tableName = dataset.datasetReference().name().orElseThrow(IllegalStateException::new).toUpperCase(Locale.ROOT);
+            String sql = String.format(Locale.ROOT, "SELECT CLUSTERING_KEY FROM %S.INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='%s' AND TABLE_NAME='%s';", databaseName, schemaName, tableName);
             Object clusteringKey = executeQuery(sql, 1).get(0).get("CLUSTERING_KEY");
             if (clusteringKey == null)
             {

@@ -63,6 +63,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -377,8 +378,8 @@ public class SchemaEvolution
     {
         if (ignoreCase)
         {
-            Set<String> upperCasedSet1 = set1.stream().map(String::toUpperCase).collect(Collectors.toSet());
-            Set<String> upperCasedSet2 = set2.stream().map(String::toUpperCase).collect(Collectors.toSet());
+            Set<String> upperCasedSet1 = set1.stream().map(s -> s.toUpperCase(Locale.ROOT)).collect(Collectors.toSet());
+            Set<String> upperCasedSet2 = set2.stream().map(s -> s.toUpperCase(Locale.ROOT)).collect(Collectors.toSet());
             return Objects.equals(upperCasedSet1, upperCasedSet2);
         }
         else

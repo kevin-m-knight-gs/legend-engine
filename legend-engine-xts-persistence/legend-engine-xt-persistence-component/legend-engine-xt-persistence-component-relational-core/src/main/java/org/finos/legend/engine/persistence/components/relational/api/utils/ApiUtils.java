@@ -26,6 +26,7 @@ import org.finos.legend.engine.persistence.components.util.MetadataDataset;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Locale;
 import java.util.function.Function;
 
 public class ApiUtils
@@ -64,11 +65,11 @@ public class ApiUtils
 
         if (caseConversion == CaseConversion.TO_UPPER)
         {
-            return converter.applyCase(enrichedDatasets, String::toUpperCase);
+            return converter.applyCase(enrichedDatasets, s -> s.toUpperCase(Locale.ROOT));
         }
         if (caseConversion == CaseConversion.TO_LOWER)
         {
-            return converter.applyCase(enrichedDatasets, String::toLowerCase);
+            return converter.applyCase(enrichedDatasets, s -> s.toLowerCase(Locale.ROOT));
         }
         return enrichedDatasets;
     }
@@ -78,11 +79,11 @@ public class ApiUtils
         DatasetCaseConverter converter = new DatasetCaseConverter();
         if (caseConversion == CaseConversion.TO_UPPER)
         {
-            return (DatasetDefinition) converter.applyCaseOnDataset(datasetDefinition, String::toUpperCase);
+            return (DatasetDefinition) converter.applyCaseOnDataset(datasetDefinition, s -> s.toUpperCase(Locale.ROOT));
         }
         if (caseConversion == CaseConversion.TO_LOWER)
         {
-            return (DatasetDefinition) converter.applyCaseOnDataset(datasetDefinition, String::toLowerCase);
+            return (DatasetDefinition) converter.applyCaseOnDataset(datasetDefinition, s -> s.toLowerCase(Locale.ROOT));
         }
         return datasetDefinition;
     }
@@ -92,11 +93,11 @@ public class ApiUtils
         Function<String, String> strategy;
         if (caseConversion == CaseConversion.TO_UPPER)
         {
-            strategy = String::toUpperCase;
+            strategy = s -> s.toUpperCase(Locale.ROOT);
         }
         else if (caseConversion == CaseConversion.TO_LOWER)
         {
-            strategy = String::toLowerCase;
+            strategy = s -> s.toLowerCase(Locale.ROOT);
         }
         else
         {
@@ -121,11 +122,11 @@ public class ApiUtils
         Function<String, String> strategy;
         if (caseConversion == CaseConversion.TO_UPPER)
         {
-            strategy = String::toUpperCase;
+            strategy = s -> s.toUpperCase(Locale.ROOT);
         }
         else if (caseConversion == CaseConversion.TO_LOWER)
         {
-            strategy = String::toLowerCase;
+            strategy = s -> s.toLowerCase(Locale.ROOT);
         }
         else
         {
@@ -139,11 +140,11 @@ public class ApiUtils
         DatasetCaseConverter converter = new DatasetCaseConverter();
         if (caseConversion == CaseConversion.TO_UPPER)
         {
-            return converter.applyCaseOnSchemaDefinition(schema, String::toUpperCase);
+            return converter.applyCaseOnSchemaDefinition(schema, s -> s.toUpperCase(Locale.ROOT));
         }
         if (caseConversion == CaseConversion.TO_LOWER)
         {
-            return converter.applyCaseOnSchemaDefinition(schema, String::toLowerCase);
+            return converter.applyCaseOnSchemaDefinition(schema, s -> s.toLowerCase(Locale.ROOT));
         }
         return schema;
     }
@@ -152,11 +153,11 @@ public class ApiUtils
     {
         if (caseConversion == CaseConversion.TO_UPPER)
         {
-            return ingestMode.accept(new IngestModeCaseConverter(String::toUpperCase));
+            return ingestMode.accept(new IngestModeCaseConverter(s -> s.toUpperCase(Locale.ROOT)));
         }
         if (caseConversion == CaseConversion.TO_LOWER)
         {
-            return ingestMode.accept(new IngestModeCaseConverter(String::toLowerCase));
+            return ingestMode.accept(new IngestModeCaseConverter(s -> s.toLowerCase(Locale.ROOT)));
         }
         return ingestMode;
     }
@@ -187,9 +188,9 @@ public class ApiUtils
         switch (caseConversion)
         {
             case TO_UPPER:
-                return value.toUpperCase();
+                return value.toUpperCase(Locale.ROOT);
             case TO_LOWER:
-                return value.toLowerCase();
+                return value.toLowerCase(Locale.ROOT);
             default:
                 return value;
         }

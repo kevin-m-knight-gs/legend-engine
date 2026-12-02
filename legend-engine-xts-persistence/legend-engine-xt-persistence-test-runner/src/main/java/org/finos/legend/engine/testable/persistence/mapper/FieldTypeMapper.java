@@ -18,6 +18,7 @@ import org.finos.legend.engine.persistence.components.logicalplan.datasets.DataT
 import org.finos.legend.engine.persistence.components.logicalplan.datasets.FieldType;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -72,7 +73,7 @@ public class FieldTypeMapper
 
     private static DataType getDataType(String dataType)
     {
-        switch (dataType.toUpperCase())
+        switch (dataType.toUpperCase(Locale.ROOT))
         {
             case "INT":
                 return DataType.INT;

@@ -120,4 +120,28 @@ public class AlterTest
             Locale.setDefault(Locale.Category.FORMAT, formatLocale);
         }
     }
+
+    @Test
+    public void testUpperCaseNamesWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            DatasetDefinition dataset = DatasetDefinition.builder().database("my_db").group("my_schema").name("main").alias("main").schema(schemaWithAllColumns).build();
+            Field column = Field.builder().name("id").type(FieldType.of(DataType.VARCHAR, 64, null)).build();
+            LogicalPlan logicalPlan = LogicalPlan.builder().addOps(Alter.of(dataset, Alter.AlterOperation.ADD, column, Optional.empty())).build();
+            RelationalTransformer transformer = new RelationalTransformer(AnsiSqlSink.get(), TransformOptions.builder().addOptimizers(new UpperCaseOptimizer()).build());
+            Assertions.assertEquals("ALTER TABLE \"MY_DB\".\"MY_SCHEMA\".\"MAIN\" ADD COLUMN \"ID\" VARCHAR(64)", transformer.generatePhysicalPlan(logicalPlan).getSqlList().get(0));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
+    }
 }

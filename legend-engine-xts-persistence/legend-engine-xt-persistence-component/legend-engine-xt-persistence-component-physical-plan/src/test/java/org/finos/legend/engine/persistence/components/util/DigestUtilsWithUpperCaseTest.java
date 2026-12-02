@@ -14,9 +14,15 @@
 
 package org.finos.legend.engine.persistence.components.util;
 
+import org.finos.legend.engine.persistence.components.logicalplan.datasets.DataType;
+import org.finos.legend.engine.persistence.components.logicalplan.datasets.Field;
+import org.finos.legend.engine.persistence.components.logicalplan.datasets.FieldType;
 import org.finos.legend.engine.persistence.components.logicalplan.datasets.SchemaDefinition;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import java.util.Locale;
+import java.util.Optional;
 
 class DigestUtilsWithUpperCaseTest extends DigestUtilsBase
 {
@@ -52,5 +58,28 @@ class DigestUtilsWithUpperCaseTest extends DigestUtilsBase
         values[0] = null;
         digest = DigestUtils.getDigest(values, context, false);
         Assertions.assertNotEquals(expectedDigest, digest);
+    }
+
+    @Test
+    public void testUpperCaseFieldNamesWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            SchemaDefinition lower = SchemaDefinition.builder().addFields(Field.builder().name("id").type(FieldType.of(DataType.INTEGER, Optional.empty(), Optional.empty())).build()).build();
+            SchemaDefinition upper = SchemaDefinition.builder().addFields(Field.builder().name("ID").type(FieldType.of(DataType.INTEGER, Optional.empty(), Optional.empty())).build()).build();
+            Object[] values = new Object[]{1};
+            Assertions.assertEquals(DigestUtils.getDigest(values, DigestUtils.getDigestContext(upper, null), false), DigestUtils.getDigest(values, DigestUtils.getDigestContext(lower, null), true));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

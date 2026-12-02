@@ -50,6 +50,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
@@ -245,7 +246,7 @@ public class BigQueryHelper implements RelationalExecutionHelper
             Integer decimalDigits = Objects.nonNull(dbField.getScale()) ? Integer.valueOf(dbField.getScale().intValue()) : null;
 
             // Construct type
-            FieldType fieldType = mapping.getDataType(typeName.toUpperCase(), dataType.toUpperCase(), columnSize, decimalDigits);
+            FieldType fieldType = mapping.getDataType(typeName.toUpperCase(Locale.ROOT), dataType.toUpperCase(Locale.ROOT), columnSize, decimalDigits);
 
             // Construct constraints
             boolean nullable = !com.google.cloud.bigquery.Field.Mode.REQUIRED.equals(dbField.getMode());

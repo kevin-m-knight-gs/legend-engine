@@ -37,6 +37,7 @@ import org.finos.legend.engine.persistence.components.logicalplan.values.SelectV
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 public class MetadataUtils
@@ -77,7 +78,7 @@ public class MetadataUtils
     {
         FieldValue tableNameFieldValue = FieldValue.builder().datasetRef(metaDataset.datasetReference()).fieldName(dataset.tableNameField()).build();
         FunctionImpl tableNameInUpperCase = FunctionImpl.builder().functionName(FunctionName.UPPER).addValue(tableNameFieldValue).build();
-        StringValue mainTableNameInUpperCase = StringValue.builder().value(mainTableName.value().map(field -> field.toUpperCase()))
+        StringValue mainTableNameInUpperCase = StringValue.builder().value(mainTableName.value().map(field -> field.toUpperCase(Locale.ROOT)))
                 .alias(mainTableName.alias()).build();
         Condition whereCondition = Equals.of(tableNameInUpperCase, mainTableNameInUpperCase);
         FieldValue tableBatchIdFieldValue = FieldValue.builder().datasetRef(metaDataset.datasetReference()).fieldName(dataset.tableBatchIdField()).build();
@@ -181,7 +182,7 @@ public class MetadataUtils
         FieldValue stagingFiltersField = FieldValue.builder().datasetRef(metaDataset.datasetReference()).fieldName(dataset.batchSourceInfoField()).build();
         FieldValue tableNameField = FieldValue.builder().datasetRef(metaDataset.datasetReference()).fieldName(dataset.tableNameField()).build();
         FunctionImpl tableNameInUpperCase = FunctionImpl.builder().functionName(FunctionName.UPPER).addValue(tableNameField).build();
-        StringValue mainTableNameInUpperCase = StringValue.builder().value(mainTableName.value().map(field -> field.toUpperCase()))
+        StringValue mainTableNameInUpperCase = StringValue.builder().value(mainTableName.value().map(field -> field.toUpperCase(Locale.ROOT)))
                 .alias(mainTableName.alias()).build();
 
         Condition tableNameEqualsCondition = Equals.of(tableNameInUpperCase, mainTableNameInUpperCase);

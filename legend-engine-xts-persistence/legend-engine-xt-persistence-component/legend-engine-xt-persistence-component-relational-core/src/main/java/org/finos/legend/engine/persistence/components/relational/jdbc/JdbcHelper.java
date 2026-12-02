@@ -47,6 +47,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiFunction;
@@ -351,7 +352,7 @@ public class JdbcHelper implements RelationalExecutionHelper
                 String isIdentity = columnResult.getString(IS_AUTOINCREMENT);
 
                 // Construct type
-                FieldType fieldType = mapping.getDataType(typeName.toUpperCase(), dataType.toUpperCase(), columnSize, decimalDigits);
+                FieldType fieldType = mapping.getDataType(typeName.toUpperCase(Locale.ROOT), dataType.toUpperCase(Locale.ROOT), columnSize, decimalDigits);
 
                 // Construct constraints
                 boolean nullable = isNullable.equals(BOOL_TRUE_STRING_VALUE);

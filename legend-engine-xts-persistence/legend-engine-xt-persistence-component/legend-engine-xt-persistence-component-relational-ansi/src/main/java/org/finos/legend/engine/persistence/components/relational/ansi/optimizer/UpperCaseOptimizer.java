@@ -14,10 +14,12 @@
 
 package org.finos.legend.engine.persistence.components.relational.ansi.optimizer;
 
+import java.util.Locale;
+
 public class UpperCaseOptimizer extends StringCaseOptimizer
 {
     public UpperCaseOptimizer()
     {
-        super(String::toUpperCase);
+        super(s -> s.toUpperCase(Locale.ROOT));
     }
 }

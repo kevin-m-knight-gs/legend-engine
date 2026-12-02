@@ -22,6 +22,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.Comparator;
+import java.util.Locale;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -103,7 +104,7 @@ public class DigestUtils
     {
         if (convertFieldNamesToUpperCase)
         {
-            fieldName = fieldName.toUpperCase();
+            fieldName = fieldName.toUpperCase(Locale.ROOT);
         }
         dataOutputStream.writeInt(fieldName.hashCode());
         String stringValue = value == null ? EMPTY : value.toString();

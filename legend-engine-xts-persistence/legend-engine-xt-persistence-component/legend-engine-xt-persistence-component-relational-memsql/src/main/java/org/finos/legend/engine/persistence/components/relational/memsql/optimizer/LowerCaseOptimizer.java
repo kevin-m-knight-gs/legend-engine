@@ -14,10 +14,12 @@
 
 package org.finos.legend.engine.persistence.components.relational.memsql.optimizer;
 
+import java.util.Locale;
+
 public class LowerCaseOptimizer extends StringCaseOptimizer
 {
     public LowerCaseOptimizer()
     {
-        super(String::toLowerCase);
+        super(s -> s.toLowerCase(Locale.ROOT));
     }
 }
