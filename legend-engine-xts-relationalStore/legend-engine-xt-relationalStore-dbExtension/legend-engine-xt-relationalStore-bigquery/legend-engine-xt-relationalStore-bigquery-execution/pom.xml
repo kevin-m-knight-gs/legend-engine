@@ -177,5 +177,10 @@
             <artifactId>legend-engine-xt-identity-oauth</artifactId>
         </dependency>
         <!-- JACKSON -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 </project>

@@ -58,6 +58,7 @@ import java.time.ZoneOffset;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.SimpleTimeZone;
 
@@ -137,9 +138,9 @@ public class GCPWIFWithAWSIdPRule extends IntermediationRule<GCPWIFWithAWSIdPAut
         return roleResponse.credentials();
     }
 
-    private String getUTCDate(Date date)
+    static String getUTCDate(Date date)
     {
-        SimpleDateFormat dateTimeFormat = new SimpleDateFormat(ISO8601BasicFormat);
+        SimpleDateFormat dateTimeFormat = new SimpleDateFormat(ISO8601BasicFormat, Locale.ROOT);
         dateTimeFormat.setTimeZone(new SimpleTimeZone(0, "UTC"));
         return dateTimeFormat.format(date);
 
