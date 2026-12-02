@@ -37,6 +37,7 @@ import org.finos.legend.engine.shared.core.identity.Identity;
 import org.finos.legend.engine.shared.core.identity.credential.ApiTokenCredential;
 import org.finos.legend.engine.shared.core.identity.credential.PlaintextUserPasswordCredential;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
 
@@ -92,7 +93,7 @@ public class ServiceStoreExecutionExtension implements IServiceStoreExecutionExt
             if (credential instanceof PlaintextUserPasswordCredential)
             {
                 PlaintextUserPasswordCredential cred = (PlaintextUserPasswordCredential) credential;
-                return Base64.encodeBase64String((cred.getUser() + ":" + cred.getPassword()).getBytes());
+                return Base64.encodeBase64String((cred.getUser() + ":" + cred.getPassword()).getBytes(StandardCharsets.UTF_8));
             }
             else if (credential instanceof ApiTokenCredential)
             {
