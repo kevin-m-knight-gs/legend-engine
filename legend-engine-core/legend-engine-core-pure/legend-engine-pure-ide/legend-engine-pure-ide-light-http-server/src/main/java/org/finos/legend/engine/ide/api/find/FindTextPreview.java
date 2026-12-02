@@ -29,6 +29,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Tag(name = "Find")
@@ -62,7 +63,7 @@ public class FindTextPreview
 
     private void writeResultsJSON(OutputStream stream, RichIterable<SourceCoordinates> results) throws IOException
     {
-        stream.write("[".getBytes());
+        stream.write("[".getBytes(StandardCharsets.UTF_8));
         if (results.notEmpty())
         {
             boolean firstSC = true;
@@ -74,42 +75,42 @@ public class FindTextPreview
                 }
                 else
                 {
-                    stream.write(",".getBytes());
+                    stream.write(",".getBytes(StandardCharsets.UTF_8));
                 }
                 writeSourceCoordinatesJSON(stream, sourceCoordinates);
             }
         }
-        stream.write("]".getBytes());
+        stream.write("]".getBytes(StandardCharsets.UTF_8));
     }
 
     private void writeSourceCoordinatesJSON(OutputStream stream, SourceCoordinates sourceCoordinates) throws IOException
     {
-        stream.write("{\"sourceId\":\"".getBytes());
-        stream.write(sourceCoordinates.getSourceId().getBytes());
-        stream.write("\",\"startLine\":".getBytes());
-        stream.write(Integer.toString(sourceCoordinates.getStartLine()).getBytes());
-        stream.write(",\"startColumn\":".getBytes());
-        stream.write(Integer.toString(sourceCoordinates.getStartColumn()).getBytes());
-        stream.write(",\"endLine\":".getBytes());
-        stream.write(Integer.toString(sourceCoordinates.getEndLine()).getBytes());
-        stream.write(",\"endColumn\":".getBytes());
-        stream.write(Integer.toString(sourceCoordinates.getEndColumn()).getBytes());
+        stream.write("{\"sourceId\":\"".getBytes(StandardCharsets.UTF_8));
+        stream.write(sourceCoordinates.getSourceId().getBytes(StandardCharsets.UTF_8));
+        stream.write("\",\"startLine\":".getBytes(StandardCharsets.UTF_8));
+        stream.write(Integer.toString(sourceCoordinates.getStartLine()).getBytes(StandardCharsets.UTF_8));
+        stream.write(",\"startColumn\":".getBytes(StandardCharsets.UTF_8));
+        stream.write(Integer.toString(sourceCoordinates.getStartColumn()).getBytes(StandardCharsets.UTF_8));
+        stream.write(",\"endLine\":".getBytes(StandardCharsets.UTF_8));
+        stream.write(Integer.toString(sourceCoordinates.getEndLine()).getBytes(StandardCharsets.UTF_8));
+        stream.write(",\"endColumn\":".getBytes(StandardCharsets.UTF_8));
+        stream.write(Integer.toString(sourceCoordinates.getEndColumn()).getBytes(StandardCharsets.UTF_8));
         if (sourceCoordinates.getPreview() != null)
         {
-            stream.write(",\"preview\":".getBytes());
+            stream.write(",\"preview\":".getBytes(StandardCharsets.UTF_8));
             writePreviewJSON(stream, sourceCoordinates.getPreview());
         }
-        stream.write("}".getBytes());
+        stream.write("}".getBytes(StandardCharsets.UTF_8));
     }
 
     private void writePreviewJSON(OutputStream stream, SourceCoordinates.Preview preview) throws IOException
     {
-        stream.write("{\"before\":\"".getBytes());
-        stream.write(JSONValue.escape(preview.getBeforeText()).getBytes());
-        stream.write("\",\"found\":\"".getBytes());
-        stream.write(JSONValue.escape(preview.getFoundText()).getBytes());
-        stream.write("\",\"after\":\"".getBytes());
-        stream.write(JSONValue.escape(preview.getAfterText()).getBytes());
-        stream.write("\"}".getBytes());
+        stream.write("{\"before\":\"".getBytes(StandardCharsets.UTF_8));
+        stream.write(JSONValue.escape(preview.getBeforeText()).getBytes(StandardCharsets.UTF_8));
+        stream.write("\",\"found\":\"".getBytes(StandardCharsets.UTF_8));
+        stream.write(JSONValue.escape(preview.getFoundText()).getBytes(StandardCharsets.UTF_8));
+        stream.write("\",\"after\":\"".getBytes(StandardCharsets.UTF_8));
+        stream.write(JSONValue.escape(preview.getAfterText()).getBytes(StandardCharsets.UTF_8));
+        stream.write("\"}".getBytes(StandardCharsets.UTF_8));
     }
 }

@@ -183,7 +183,7 @@ public class PureSession
             t.printStackTrace();
             //todo: refactor this to not need the ByteArrayOutputStream
             ByteArrayOutputStream pureResponse = new ByteArrayOutputStream();
-            outputStream.write(exceptionToJson(this, t, pureResponse).getBytes());
+            outputStream.write(exceptionToJson(this, t, pureResponse).getBytes(StandardCharsets.UTF_8));
             if (t instanceof Error)
             {
                 throw (Error) t;
@@ -225,13 +225,13 @@ public class PureSession
             }
             catch (Exception e)
             {
-                outputStream.write(exceptionToJson(this, e, pureResponse).getBytes());
+                outputStream.write(exceptionToJson(this, e, pureResponse).getBytes(StandardCharsets.UTF_8));
             }
 
         }
         catch (Exception e)
         {
-            outputStream.write(exceptionToJson(this, e, pureResponse).getBytes());
+            outputStream.write(exceptionToJson(this, e, pureResponse).getBytes(StandardCharsets.UTF_8));
         }
         finally
         {
@@ -309,7 +309,7 @@ public class PureSession
         {
             try (OutputStream outputStream = response.getOutputStream())
             {
-                outputStream.write(exceptionToJson(this, e, null).getBytes());
+                outputStream.write(exceptionToJson(this, e, null).getBytes(StandardCharsets.UTF_8));
             }
         }
         return mainObject;

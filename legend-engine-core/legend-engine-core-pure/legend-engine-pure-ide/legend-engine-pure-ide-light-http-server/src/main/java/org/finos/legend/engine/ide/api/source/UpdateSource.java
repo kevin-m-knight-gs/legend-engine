@@ -37,6 +37,7 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -154,15 +155,15 @@ public class UpdateSource
                 session.getPureRuntime().modify(path, buffer.toString());
             }
 
-            outStream.write("{".getBytes());
-            outStream.write(("\"text\":\"").getBytes());
-            outStream.write(JSONValue.escape("Successfully updated source(s)!").getBytes());
-            outStream.write(JSONValue.escape("\r\nPlease press F9 to compile the code again").getBytes());
-            outStream.write("\",".getBytes());
-            outStream.write(("\"modifiedFiles\":[\"").getBytes());
-            outStream.write(JSONValue.escape(indexByPath.valuesView().collect(UpdateSourceInput::getPath).makeString(",")).getBytes());
-            outStream.write(("\"]").getBytes());
-            outStream.write("}".getBytes());
+            outStream.write("{".getBytes(StandardCharsets.UTF_8));
+            outStream.write(("\"text\":\"").getBytes(StandardCharsets.UTF_8));
+            outStream.write(JSONValue.escape("Successfully updated source(s)!").getBytes(StandardCharsets.UTF_8));
+            outStream.write(JSONValue.escape("\r\nPlease press F9 to compile the code again").getBytes(StandardCharsets.UTF_8));
+            outStream.write("\",".getBytes(StandardCharsets.UTF_8));
+            outStream.write(("\"modifiedFiles\":[\"").getBytes(StandardCharsets.UTF_8));
+            outStream.write(JSONValue.escape(indexByPath.valuesView().collect(UpdateSourceInput::getPath).makeString(",")).getBytes(StandardCharsets.UTF_8));
+            outStream.write(("\"]").getBytes(StandardCharsets.UTF_8));
+            outStream.write("}".getBytes(StandardCharsets.UTF_8));
             outStream.close();
         }).build();
     }

@@ -39,6 +39,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.Optional;
@@ -85,7 +86,7 @@ public class FileManagement
             session.getPureRuntime().delete("/" + filePath);
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write(("{\"cached\":" + false + "}").getBytes());
+                outputStream.write(("{\"cached\":" + false + "}").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -93,7 +94,7 @@ public class FileManagement
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -109,7 +110,7 @@ public class FileManagement
 
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write(("{\"cached\":" + false + "}").getBytes());
+                outputStream.write(("{\"cached\":" + false + "}").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -117,7 +118,7 @@ public class FileManagement
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -133,7 +134,7 @@ public class FileManagement
 
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write(("{\"cached\":" + false + "}").getBytes());
+                outputStream.write(("{\"cached\":" + false + "}").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -141,7 +142,7 @@ public class FileManagement
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -169,7 +170,7 @@ public class FileManagement
 
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write(("{\"oldPath\":\"" + JSONValue.escape(oldPath) + "\",\"newPath\":\"" + JSONObject.escape(newPath) + "\"}").getBytes());
+                outputStream.write(("{\"oldPath\":\"" + JSONValue.escape(oldPath) + "\",\"newPath\":\"" + JSONObject.escape(newPath) + "\"}").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -177,7 +178,7 @@ public class FileManagement
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -218,7 +219,7 @@ public class FileManagement
 
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write(json.toString().getBytes(), 0, json.length());
+                outputStream.write(json.toString().getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -226,7 +227,7 @@ public class FileManagement
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -275,7 +276,7 @@ public class FileManagement
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -284,9 +285,9 @@ public class FileManagement
     private byte[] transformContent(byte[] content, boolean isImmutable)
     {
         JSONObject object = new JSONObject();
-        object.put("content", new String(content));
+        object.put("content", new String(content, StandardCharsets.UTF_8));
         object.put("RO", isImmutable);
-        return object.toJSONString().getBytes();
+        return object.toJSONString().getBytes(StandardCharsets.UTF_8);
     }
 
     private void writeNode(StringBuilder builder, MutableRepositoryCodeStorage codeStorage, String path, CodeStorageNode node)

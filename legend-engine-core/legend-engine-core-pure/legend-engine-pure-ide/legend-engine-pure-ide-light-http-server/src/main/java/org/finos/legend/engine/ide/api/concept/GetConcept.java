@@ -29,6 +29,7 @@ import org.json.simple.JSONValue;
 
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 public class GetConcept implements SimpleFunction
 {
@@ -68,38 +69,38 @@ public class GetConcept implements SimpleFunction
             SourceInformation sourceInfo = found.getSourceInformation();
             if (null == sourceInfo)
             {
-                outputStream.write(("{\"error\":true,\"text\":\"" + (null == compilationError ? "Navigation is not supported yet for this element!" : compilationErrorText) + "\"").getBytes());
-                outputStream.write((",\"compiler\":\"\"").getBytes());
-                outputStream.write((",\"cached\":" + pureRuntime.getCache().getCacheState().isCached()).getBytes());
+                outputStream.write(("{\"error\":true,\"text\":\"" + (null == compilationError ? "Navigation is not supported yet for this element!" : compilationErrorText) + "\"").getBytes(StandardCharsets.UTF_8));
+                outputStream.write((",\"compiler\":\"\"").getBytes(StandardCharsets.UTF_8));
+                outputStream.write((",\"cached\":" + pureRuntime.getCache().getCacheState().isCached()).getBytes(StandardCharsets.UTF_8));
                 if (null != compilationError)
                 {
-                    outputStream.write(",\"exceptionType\":\"Parser error\"".getBytes());
+                    outputStream.write(",\"exceptionType\":\"Parser error\"".getBytes(StandardCharsets.UTF_8));
                 }
-                outputStream.write("}".getBytes());
+                outputStream.write("}".getBytes(StandardCharsets.UTF_8));
             }
             else
             {
                 Source source = pureRuntime.getSourceById(sourceInfo.getSourceId());
-                outputStream.write(("{\"text\":\"" + (null == compilationError ? "" : compilationErrorText) + "\"").getBytes());
-                outputStream.write((",\"compiler\":\"\"").getBytes());
-                outputStream.write((",\"jumpTo\":{\"source\":\"" + sourceInfo.getSourceId() + "\", \"line\":" + sourceInfo.getLine() + ", \"column\":" + sourceInfo.getColumn() + ", \"RO\":\"" + source.isImmutable() + "\"}").getBytes());
-                outputStream.write((",\"cached\":" + pureRuntime.getCache().getCacheState().isCached()).getBytes());
+                outputStream.write(("{\"text\":\"" + (null == compilationError ? "" : compilationErrorText) + "\"").getBytes(StandardCharsets.UTF_8));
+                outputStream.write((",\"compiler\":\"\"").getBytes(StandardCharsets.UTF_8));
+                outputStream.write((",\"jumpTo\":{\"source\":\"" + sourceInfo.getSourceId() + "\", \"line\":" + sourceInfo.getLine() + ", \"column\":" + sourceInfo.getColumn() + ", \"RO\":\"" + source.isImmutable() + "\"}").getBytes(StandardCharsets.UTF_8));
+                outputStream.write((",\"cached\":" + pureRuntime.getCache().getCacheState().isCached()).getBytes(StandardCharsets.UTF_8));
                 if (null != compilationError)
                 {
-                    outputStream.write(",\"exceptionType\":\"Parser error\"".getBytes());
+                    outputStream.write(",\"exceptionType\":\"Parser error\"".getBytes(StandardCharsets.UTF_8));
                 }
-                outputStream.write("}".getBytes());
+                outputStream.write("}".getBytes(StandardCharsets.UTF_8));
             }
         }
         else
         {
-            outputStream.write(("{\"error\":true,\"text\":\"" + (null == compilationError ? "Navigation is not supported yet for this element!" : compilationErrorText) + "\"").getBytes());
-            outputStream.write((",\"compiler\":\"\"").getBytes());
+            outputStream.write(("{\"error\":true,\"text\":\"" + (null == compilationError ? "Navigation is not supported yet for this element!" : compilationErrorText) + "\"").getBytes(StandardCharsets.UTF_8));
+            outputStream.write((",\"compiler\":\"\"").getBytes(StandardCharsets.UTF_8));
             if (null != compilationError)
             {
-                outputStream.write(",\"exceptionType\":\"Parser error\"".getBytes());
+                outputStream.write(",\"exceptionType\":\"Parser error\"".getBytes(StandardCharsets.UTF_8));
             }
-            outputStream.write("}".getBytes());
+            outputStream.write("}".getBytes(StandardCharsets.UTF_8));
         }
     }
 }

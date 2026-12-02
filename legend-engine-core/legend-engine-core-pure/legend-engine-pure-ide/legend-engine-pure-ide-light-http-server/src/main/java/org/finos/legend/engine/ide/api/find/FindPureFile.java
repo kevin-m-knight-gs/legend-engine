@@ -28,6 +28,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
 
 @Tag(name = "Find")
@@ -70,7 +71,7 @@ public class FindPureFile
                     sb.deleteCharAt(sb.length() - 1);
                 }
                 sb.append("]");
-                outputStream.write(sb.toString().getBytes());
+                outputStream.write(sb.toString().getBytes(StandardCharsets.UTF_8));
             }
             catch (Exception e)
             {
@@ -82,6 +83,6 @@ public class FindPureFile
 
     private void writeErrorResponse(OutputStream outStream, String file) throws IOException
     {
-        outStream.write(("{\"error\":true,\"text\":\"Cannot find source file: " + file + "\"}").getBytes());
+        outStream.write(("{\"error\":true,\"text\":\"Cannot find source file: " + file + "\"}").getBytes(StandardCharsets.UTF_8));
     }
 }

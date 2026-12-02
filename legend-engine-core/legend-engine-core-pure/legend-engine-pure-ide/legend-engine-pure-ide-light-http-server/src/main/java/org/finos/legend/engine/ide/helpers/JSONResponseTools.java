@@ -21,10 +21,12 @@ import org.json.simple.JSONValue;
 
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.nio.charset.StandardCharsets;
 
 public class JSONResponseTools
 {
@@ -41,7 +43,7 @@ public class JSONResponseTools
         response.setContentType(JSON_CONTENT_TYPE);
         // We call getOutputStream instead of getWriter, as calling getWriter after calling getOutputStream can
         // cause problems and getOutputStream may have already been called
-        try (PrintWriter writer = new PrintWriter(response.getOutputStream()))
+        try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(response.getOutputStream(), StandardCharsets.UTF_8)))
         {
             JSONValue.writeJSONString(json, writer);
         }

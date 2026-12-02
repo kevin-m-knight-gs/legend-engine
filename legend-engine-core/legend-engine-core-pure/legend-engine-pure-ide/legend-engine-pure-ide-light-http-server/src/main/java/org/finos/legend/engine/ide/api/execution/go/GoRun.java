@@ -35,6 +35,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 
 public class GoRun implements SimpleFunction
 {
@@ -53,7 +54,7 @@ public class GoRun implements SimpleFunction
         Console console = null;
         try
         {
-            outputStream.write("{\"text\":\"".getBytes());
+            outputStream.write("{\"text\":\"".getBytes(StandardCharsets.UTF_8));
             FunctionExecution functionExecution = pureSession.getFunctionExecution();
             console = functionExecution.getConsole();
             console.setPrintStream(new JSONPrintStream(outputStream));
@@ -66,14 +67,14 @@ public class GoRun implements SimpleFunction
             {
                 functionExecution.start(function, FastList.newList());
             }
-            outputStream.write("\"".getBytes());
+            outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
         }
         catch (Exception ex)
         {
             ex.printStackTrace();
             IDEResponse exceptionResponse = ExceptionTranslation.buildExceptionMessage(pureSession, ex, new ByteArrayOutputStream());
-            outputStream.write(JSONValue.escape("\n" + exceptionResponse.getText()).getBytes());
-            outputStream.write("\"".getBytes());
+            outputStream.write(JSONValue.escape("\n" + exceptionResponse.getText()).getBytes(StandardCharsets.UTF_8));
+            outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
 
             if (exceptionResponse instanceof IDEExceptionResponse)
             {
@@ -82,7 +83,7 @@ public class GoRun implements SimpleFunction
                 ideExceptionResponse.addJsonKeyValues(additionalValues);
                 for (String key : additionalValues.keysView())
                 {
-                    outputStream.write((",\"" + key + "\":" + JSONValue.toJSONString(additionalValues.get(key))).getBytes());
+                    outputStream.write((",\"" + key + "\":" + JSONValue.toJSONString(additionalValues.get(key))).getBytes(StandardCharsets.UTF_8));
                 }
             }
         }
@@ -99,9 +100,9 @@ public class GoRun implements SimpleFunction
 
         if (null != modifiedFiles)
         {
-            outputStream.write((",\"modifiedFiles\":" + modifiedFiles.toJSONString()).getBytes());
+            outputStream.write((",\"modifiedFiles\":" + modifiedFiles.toJSONString()).getBytes(StandardCharsets.UTF_8));
         }
-        outputStream.write((",\"compiler\":\"" + JSONValue.escape("pureSession.getCompilerLogs()") + "\", \"cached\":" + pureRuntime.getCache().getCacheState().isCached() + "}").getBytes());
+        outputStream.write((",\"compiler\":\"" + JSONValue.escape("pureSession.getCompilerLogs()") + "\", \"cached\":" + pureRuntime.getCache().getCacheState().isCached() + "}").getBytes(StandardCharsets.UTF_8));
     }
 
     private static class JSONPrintStream extends PrintStream

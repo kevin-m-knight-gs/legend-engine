@@ -34,6 +34,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -70,17 +71,17 @@ public class ExecuteTests
             TestRunner runner = pureSession.removeTestRunner(testRunnerId);
             if (runner == null)
             {
-                outputStream.write("{\"text\":\"Unknown test runner: ".getBytes());
-                outputStream.write(Integer.toString(testRunnerId).getBytes());
-                outputStream.write("\"}".getBytes());
+                outputStream.write("{\"text\":\"Unknown test runner: ".getBytes(StandardCharsets.UTF_8));
+                outputStream.write(Integer.toString(testRunnerId).getBytes(StandardCharsets.UTF_8));
+                outputStream.write("\"}".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }
             else
             {
                 runner.stop();
-                outputStream.write("{\"text\":\"Test run ".getBytes());
-                outputStream.write(Integer.toString(testRunnerId).getBytes());
-                outputStream.write(" canceled\"}".getBytes());
+                outputStream.write("{\"text\":\"Test run ".getBytes(StandardCharsets.UTF_8));
+                outputStream.write(Integer.toString(testRunnerId).getBytes(StandardCharsets.UTF_8));
+                outputStream.write(" canceled\"}".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }
         }).build();
@@ -96,9 +97,9 @@ public class ExecuteTests
             CallBack callBack = pureSession.getTestCallBack(testRunnerId);
             if (callBack == null)
             {
-                outputStream.write("{\"error\":true,\"text\":\"Unknown test runner: ".getBytes());
-                outputStream.write(Integer.toString(testRunnerId).getBytes());
-                outputStream.write("\"}".getBytes());
+                outputStream.write("{\"error\":true,\"text\":\"Unknown test runner: ".getBytes(StandardCharsets.UTF_8));
+                outputStream.write(Integer.toString(testRunnerId).getBytes(StandardCharsets.UTF_8));
+                outputStream.write("\"}".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }
             else
@@ -112,9 +113,9 @@ public class ExecuteTests
                     pureSession.removeTestRunner(testRunnerId);
                 }
 
-                outputStream.write("{\"finished\":".getBytes());
-                outputStream.write(Boolean.toString(finished).getBytes());
-                outputStream.write(",\"tests\":[".getBytes());
+                outputStream.write("{\"finished\":".getBytes(StandardCharsets.UTF_8));
+                outputStream.write(Boolean.toString(finished).getBytes(StandardCharsets.UTF_8));
+                outputStream.write(",\"tests\":[".getBytes(StandardCharsets.UTF_8));
                 if (testResults.notEmpty())
                 {
                     Iterator<org.finos.legend.engine.ide.api.execution.test.TestResult> iterator = testResults.iterator();
@@ -125,7 +126,7 @@ public class ExecuteTests
                         writeTestResult(outputStream, iterator.next(), pureSession);
                     }
                 }
-                outputStream.write("]}".getBytes());
+                outputStream.write("]}".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }
         }).build();
@@ -133,18 +134,18 @@ public class ExecuteTests
 
     private void writeTestResult(OutputStream outStream, TestResult result, PureSession session) throws IOException
     {
-        outStream.write("{\"test\":[".getBytes());
+        outStream.write("{\"test\":[".getBytes(StandardCharsets.UTF_8));
         String parameterizationSuffix = result.getTestParameterizationId() == null ? "" : "[" + result.getTestParameterizationId() + "]";
-        outStream.write(("\"" + PackageableElement.getUserPathForPackageableElement(result.getTestFunction(), "\",\"") + parameterizationSuffix + "\"").getBytes());
-        outStream.write("],\"console\":\"".getBytes());
-        outStream.write(JSONValue.escape(result.getConsoleOutput()).getBytes());
-        outStream.write("\",\"status\":\"".getBytes());
-        outStream.write(result.getStatus().toString().getBytes());
+        outStream.write(("\"" + PackageableElement.getUserPathForPackageableElement(result.getTestFunction(), "\",\"") + parameterizationSuffix + "\"").getBytes(StandardCharsets.UTF_8));
+        outStream.write("],\"console\":\"".getBytes(StandardCharsets.UTF_8));
+        outStream.write(JSONValue.escape(result.getConsoleOutput()).getBytes(StandardCharsets.UTF_8));
+        outStream.write("\",\"status\":\"".getBytes(StandardCharsets.UTF_8));
+        outStream.write(result.getStatus().toString().getBytes(StandardCharsets.UTF_8));
         outStream.write('"');
         if (!TestStatus.SUCCESS.equals(result.getStatus()))
         {
-            outStream.write(",\"error\":".getBytes());
-            outStream.write(PureSession.exceptionToJson(session, ((TestExceptionStatus) result.getStatus()).getException(), null).getBytes());
+            outStream.write(",\"error\":".getBytes(StandardCharsets.UTF_8));
+            outStream.write(PureSession.exceptionToJson(session, ((TestExceptionStatus) result.getStatus()).getException(), null).getBytes(StandardCharsets.UTF_8));
         }
         outStream.write('}');
     }

@@ -50,6 +50,7 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -115,7 +116,7 @@ public class Suggestion
 
                 return Response.ok((StreamingOutput) outputStream ->
                 {
-                    outputStream.write("[".getBytes());
+                    outputStream.write("[".getBytes(StandardCharsets.UTF_8));
                     for (int i = 0; i < children.size(); i++)
                     {
                         CoreInstance child = children.get(i);
@@ -132,49 +133,49 @@ public class Suggestion
                                         }
                                 ).toList() : Lists.mutable.empty();
 
-                        outputStream.write("{\"pureType\":\"".getBytes());
-                        outputStream.write(JSONValue.escape(child.getClassifier().getName()).getBytes());
-                        outputStream.write("\",\"pureName\":\"".getBytes());
-                        outputStream.write(JSONValue.escape(pureName).getBytes());
-                        outputStream.write("\",\"pureId\":\"".getBytes());
-                        outputStream.write(JSONValue.escape(PackageableElement.getUserPathForPackageableElement(child)).getBytes());
-                        outputStream.write("\",\"text\":\"".getBytes());
-                        outputStream.write(JSONValue.escape(text).getBytes());
-                        outputStream.write("\"".getBytes());
+                        outputStream.write("{\"pureType\":\"".getBytes(StandardCharsets.UTF_8));
+                        outputStream.write(JSONValue.escape(child.getClassifier().getName()).getBytes(StandardCharsets.UTF_8));
+                        outputStream.write("\",\"pureName\":\"".getBytes(StandardCharsets.UTF_8));
+                        outputStream.write(JSONValue.escape(pureName).getBytes(StandardCharsets.UTF_8));
+                        outputStream.write("\",\"pureId\":\"".getBytes(StandardCharsets.UTF_8));
+                        outputStream.write(JSONValue.escape(PackageableElement.getUserPathForPackageableElement(child)).getBytes(StandardCharsets.UTF_8));
+                        outputStream.write("\",\"text\":\"".getBytes(StandardCharsets.UTF_8));
+                        outputStream.write(JSONValue.escape(text).getBytes(StandardCharsets.UTF_8));
+                        outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
 
                         if (requiredClassProperties.notEmpty())
                         {
-                            outputStream.write(",\"requiredClassProperties\":[".getBytes());
+                            outputStream.write(",\"requiredClassProperties\":[".getBytes(StandardCharsets.UTF_8));
 
                             for (int j = 0; j < requiredClassProperties.size(); j++)
                             {
-                                outputStream.write("\"".getBytes());
-                                outputStream.write(JSONValue.escape(requiredClassProperties.get(j).getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes());
-                                outputStream.write("\"".getBytes());
+                                outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
+                                outputStream.write(JSONValue.escape(requiredClassProperties.get(j).getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes(StandardCharsets.UTF_8));
+                                outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
 
                                 if (j != requiredClassProperties.size() - 1)
                                 {
-                                    outputStream.write(",".getBytes());
+                                    outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                                 }
                             }
 
-                            outputStream.write("]".getBytes());
+                            outputStream.write("]".getBytes(StandardCharsets.UTF_8));
                         }
 
-                        outputStream.write("}".getBytes());
+                        outputStream.write("}".getBytes(StandardCharsets.UTF_8));
 
                         if (i != children.size() - 1)
                         {
-                            outputStream.write(",".getBytes());
+                            outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                         }
                     }
-                    outputStream.write("]".getBytes());
+                    outputStream.write("]".getBytes(StandardCharsets.UTF_8));
                     outputStream.close();
                 }).build();
             }
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write("[]".getBytes());
+                outputStream.write("[]".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -182,7 +183,7 @@ public class Suggestion
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -216,7 +217,7 @@ public class Suggestion
                         .select(child -> !(child instanceof Package))
                         .select(child -> input.types == null || input.types.isEmpty() || input.types.contains(child.getClassifier().getName()));
 
-                outputStream.write("[".getBytes());
+                outputStream.write("[".getBytes(StandardCharsets.UTF_8));
                 for (int i = 0; i < children.size(); i++)
                 {
                     CoreInstance child = children.get(i);
@@ -233,43 +234,43 @@ public class Suggestion
                                     }
                             ).toList() : Lists.mutable.empty();
 
-                    outputStream.write("{\"pureType\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(child.getClassifier().getName()).getBytes());
-                    outputStream.write("\",\"pureName\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(pureName).getBytes());
-                    outputStream.write("\",\"pureId\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(PackageableElement.getUserPathForPackageableElement(child)).getBytes());
-                    outputStream.write("\",\"text\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(text).getBytes());
-                    outputStream.write("\"".getBytes());
+                    outputStream.write("{\"pureType\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(child.getClassifier().getName()).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"pureName\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(pureName).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"pureId\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(PackageableElement.getUserPathForPackageableElement(child)).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"text\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(text).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
 
                     if (requiredClassProperties.notEmpty())
                     {
-                        outputStream.write(",\"requiredClassProperties\":[".getBytes());
+                        outputStream.write(",\"requiredClassProperties\":[".getBytes(StandardCharsets.UTF_8));
 
                         for (int j = 0; j < requiredClassProperties.size(); j++)
                         {
-                            outputStream.write("\"".getBytes());
-                            outputStream.write(JSONValue.escape(requiredClassProperties.get(j).getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes());
-                            outputStream.write("\"".getBytes());
+                            outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
+                            outputStream.write(JSONValue.escape(requiredClassProperties.get(j).getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes(StandardCharsets.UTF_8));
+                            outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
 
                             if (j != requiredClassProperties.size() - 1)
                             {
-                                outputStream.write(",".getBytes());
+                                outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                             }
                         }
 
-                        outputStream.write("]".getBytes());
+                        outputStream.write("]".getBytes(StandardCharsets.UTF_8));
                     }
 
-                    outputStream.write("}".getBytes());
+                    outputStream.write("}".getBytes(StandardCharsets.UTF_8));
 
                     if (i != children.size() - 1)
                     {
-                        outputStream.write(",".getBytes());
+                        outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                     }
                 }
-                outputStream.write("]".getBytes());
+                outputStream.write("]".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -277,7 +278,7 @@ public class Suggestion
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -345,27 +346,27 @@ public class Suggestion
                     });
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write("[".getBytes());
+                outputStream.write("[".getBytes(StandardCharsets.UTF_8));
                 for (int i = 0; i < suggestions.size(); i++)
                 {
                     AttributeSuggestion suggestion = suggestions.get(i);
 
-                    outputStream.write("{\"pureType\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(suggestion.pureType).getBytes());
-                    outputStream.write("\",\"pureName\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(suggestion.pureName).getBytes());
-                    outputStream.write("\",\"owner\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(suggestion.owner).getBytes());
-                    outputStream.write("\",\"ownerPureType\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(suggestion.ownerPureType).getBytes());
-                    outputStream.write("\"}".getBytes());
+                    outputStream.write("{\"pureType\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(suggestion.pureType).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"pureName\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(suggestion.pureName).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"owner\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(suggestion.owner).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"ownerPureType\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(suggestion.ownerPureType).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\"}".getBytes(StandardCharsets.UTF_8));
 
                     if (i != suggestions.size() - 1)
                     {
-                        outputStream.write(",".getBytes());
+                        outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                     }
                 }
-                outputStream.write("]".getBytes());
+                outputStream.write("]".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -373,7 +374,7 @@ public class Suggestion
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -418,7 +419,7 @@ public class Suggestion
                     .selectInstancesOf(Class.class);
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write("[".getBytes());
+                outputStream.write("[".getBytes(StandardCharsets.UTF_8));
                 for (int i = 0; i < classes.size(); i++)
                 {
                     Class<?> cls = classes.get(i);
@@ -433,33 +434,33 @@ public class Suggestion
                                     }
                             ).toList();
 
-                    outputStream.write("{\"pureName\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(cls.getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes());
-                    outputStream.write("\",\"pureId\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(PackageableElement.getUserPathForPackageableElement(cls)).getBytes());
-                    outputStream.write("\",\"requiredClassProperties\":[".getBytes());
+                    outputStream.write("{\"pureName\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(cls.getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"pureId\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(PackageableElement.getUserPathForPackageableElement(cls)).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\",\"requiredClassProperties\":[".getBytes(StandardCharsets.UTF_8));
 
                     for (int j = 0; j < requiredClassProperties.size(); j++)
                     {
-                        outputStream.write("\"".getBytes());
-                        outputStream.write(JSONValue.escape(requiredClassProperties.get(j).getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes());
-                        outputStream.write("\"".getBytes());
+                        outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
+                        outputStream.write(JSONValue.escape(requiredClassProperties.get(j).getValueForMetaPropertyToOne(M3Properties.name).getName()).getBytes(StandardCharsets.UTF_8));
+                        outputStream.write("\"".getBytes(StandardCharsets.UTF_8));
 
                         if (j != requiredClassProperties.size() - 1)
                         {
-                            outputStream.write(",".getBytes());
+                            outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                         }
                     }
 
-                    outputStream.write("]}".getBytes());
+                    outputStream.write("]}".getBytes(StandardCharsets.UTF_8));
 
                     if (i != classes.size() - 1)
                     {
-                        outputStream.write(",".getBytes());
+                        outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                     }
                 }
 
-                outputStream.write("]".getBytes());
+                outputStream.write("]".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -467,7 +468,7 @@ public class Suggestion
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -518,20 +519,20 @@ public class Suggestion
 
             return Response.ok((StreamingOutput) outputStream ->
             {
-                outputStream.write("[".getBytes());
+                outputStream.write("[".getBytes(StandardCharsets.UTF_8));
                 for (int i = 0; i < suggestions.size(); i++)
                 {
                     String varName = suggestions.get(i);
-                    outputStream.write("{\"name\":\"".getBytes());
-                    outputStream.write(JSONValue.escape(varName).getBytes());
-                    outputStream.write("\"}".getBytes());
+                    outputStream.write("{\"name\":\"".getBytes(StandardCharsets.UTF_8));
+                    outputStream.write(JSONValue.escape(varName).getBytes(StandardCharsets.UTF_8));
+                    outputStream.write("\"}".getBytes(StandardCharsets.UTF_8));
 
                     if (i != suggestions.size() - 1)
                     {
-                        outputStream.write(",".getBytes());
+                        outputStream.write(",".getBytes(StandardCharsets.UTF_8));
                     }
                 }
-                outputStream.write("]".getBytes());
+                outputStream.write("]".getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }
@@ -539,7 +540,7 @@ public class Suggestion
         {
             return Response.status(Response.Status.BAD_REQUEST).entity((StreamingOutput) outputStream ->
             {
-                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes());
+                outputStream.write(("\"" + JSONValue.escape(ExceptionTranslation.buildExceptionMessage(session, e, new ByteArrayOutputStream()).getText()) + "\"").getBytes(StandardCharsets.UTF_8));
                 outputStream.close();
             }).build();
         }

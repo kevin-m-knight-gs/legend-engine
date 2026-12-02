@@ -48,6 +48,7 @@ import org.json.simple.JSONObject;
 
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -106,15 +107,15 @@ public class TestRun implements SimpleFunction
             }
         }
 
-        outputStream.write("{\"runnerId\":".getBytes());
-        outputStream.write(Integer.toString(newId).getBytes());
-        outputStream.write((",\"path\":\"" + path + "\"").getBytes());
-        outputStream.write((",\"filterPaths\":" + (filterPaths.length == 0 ? "[]" : ArrayIterate.makeString(filterPaths, "[\"", "\",\"", "\"]"))).getBytes());
-        outputStream.write((",\"relevantTestsOnly\":" + relevantTestsOnly).getBytes());
-        outputStream.write((",\"pctAdapter\":\"" + pctAdapter + "\"").getBytes());
-        outputStream.write(",\"count\":".getBytes());
-        outputStream.write(Integer.toString(tests.size()).getBytes());
-        outputStream.write(",\"tests\":".getBytes());
+        outputStream.write("{\"runnerId\":".getBytes(StandardCharsets.UTF_8));
+        outputStream.write(Integer.toString(newId).getBytes(StandardCharsets.UTF_8));
+        outputStream.write((",\"path\":\"" + path + "\"").getBytes(StandardCharsets.UTF_8));
+        outputStream.write((",\"filterPaths\":" + (filterPaths.length == 0 ? "[]" : ArrayIterate.makeString(filterPaths, "[\"", "\",\"", "\"]"))).getBytes(StandardCharsets.UTF_8));
+        outputStream.write((",\"relevantTestsOnly\":" + relevantTestsOnly).getBytes(StandardCharsets.UTF_8));
+        outputStream.write((",\"pctAdapter\":\"" + pctAdapter + "\"").getBytes(StandardCharsets.UTF_8));
+        outputStream.write(",\"count\":".getBytes(StandardCharsets.UTF_8));
+        outputStream.write(Integer.toString(tests.size()).getBytes(StandardCharsets.UTF_8));
+        outputStream.write(",\"tests\":".getBytes(StandardCharsets.UTF_8));
         outputStream.write(root.getChildren().asLazy().collect(new Function<org.finos.legend.engine.ide.api.execution.test.TestNode, String>()
         {
             @Override
@@ -122,9 +123,9 @@ public class TestRun implements SimpleFunction
             {
                 return testNode.toJson(newId);
             }
-        }).makeString("[", ",", "]").getBytes());
-        outputStream.write((",\"cached\":" + runtime.getCache().getCacheState().isCached()).getBytes());
-        outputStream.write("}".getBytes());
+        }).makeString("[", ",", "]").getBytes(StandardCharsets.UTF_8));
+        outputStream.write((",\"cached\":" + runtime.getCache().getCacheState().isCached()).getBytes(StandardCharsets.UTF_8));
+        outputStream.write("}".getBytes(StandardCharsets.UTF_8));
         outputStream.close();
     }
 

@@ -27,6 +27,7 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 @Tag(name = "LifeCycle")
 @Path("/")
@@ -49,7 +50,7 @@ public class LifeCycle
         {
             if (pureRuntime.isFullyInitialized())
             {
-                outStream.write(("{\"cached\":false, \"datamarts\": [" + pureSession.getPureRuntime().getCodeStorage().getAllRepositories().collect(s -> "\"" + s.getName() + "\"").makeString(",") + "]}").getBytes());
+                outStream.write(("{\"cached\":false, \"datamarts\": [" + pureSession.getPureRuntime().getCodeStorage().getAllRepositories().collect(s -> "\"" + s.getName() + "\"").makeString(",") + "]}").getBytes(StandardCharsets.UTF_8));
                 outStream.close();
                 return;
             }
@@ -58,8 +59,8 @@ public class LifeCycle
             {
                 pureRuntime.reset();
                 pureRuntime.initialize(pureSession.message);
-                outStream.write("{\"text\":\"Full recompile completed successfully\", \"cached\":".getBytes());
-                outStream.write((pureRuntime.getCache().getCacheState().isCached() + "}").getBytes());
+                outStream.write("{\"text\":\"Full recompile completed successfully\", \"cached\":".getBytes(StandardCharsets.UTF_8));
+                outStream.write((pureRuntime.getCache().getCacheState().isCached() + "}").getBytes(StandardCharsets.UTF_8));
                 outStream.close();
             }
             catch (IOException | RuntimeException | Error e)
@@ -81,7 +82,7 @@ public class LifeCycle
             pureRuntime.reset();
             pureRuntime.getCache().deleteCache();
             pureSession.saveFiles(request, response);
-            outputStream.write(("{\"text\":\"Reset Done\", \"cached\":" + false + "}").getBytes());
+            outputStream.write(("{\"text\":\"Reset Done\", \"cached\":" + false + "}").getBytes(StandardCharsets.UTF_8));
             outputStream.close();
         }).build();
     }

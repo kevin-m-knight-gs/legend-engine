@@ -26,7 +26,9 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 
 @Tag(name = "Activities")
 @Path("/")
@@ -45,7 +47,7 @@ public class Activities
     {
         return Response.ok((StreamingOutput) outputStream ->
         {
-            outputStream.write(("{\"initializing\":" + !this.pureSession.getPureRuntime().isInitializedNoLock() + ",\"text\":\"" + this.pureSession.message.getMessage() + "\"}").getBytes());
+            outputStream.write(("{\"initializing\":" + !this.pureSession.getPureRuntime().isInitializedNoLock() + ",\"text\":\"" + this.pureSession.message.getMessage() + "\"}").getBytes(StandardCharsets.UTF_8));
             outputStream.close();
         }).build();
     }
@@ -63,7 +65,7 @@ public class Activities
                 isInitializing = pureSession.getPureRuntime().isInitializing();
                 isExecuting = pureSession.getCurrentExecutionCount() != 0;
             }
-            outputStream.write(("{\"executing\":" + (isExecuting || isInitializing) + ",\"text\":\"" + pureSession.message.getMessage() + "\"}").getBytes());
+            outputStream.write(("{\"executing\":" + (isExecuting || isInitializing) + ",\"text\":\"" + pureSession.message.getMessage() + "\"}").getBytes(StandardCharsets.UTF_8));
             outputStream.close();
         }).build();
     }
@@ -78,7 +80,7 @@ public class Activities
             json.put("initializing", false);
             json.put("text", this.pureSession.message.getMessage());
             json.put("archiveLocked", false);
-            try (PrintWriter writer = new PrintWriter(outStream))
+            try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(outStream, StandardCharsets.UTF_8)))
             {
                 JSONValue.writeJSONString(json, writer);
             }
