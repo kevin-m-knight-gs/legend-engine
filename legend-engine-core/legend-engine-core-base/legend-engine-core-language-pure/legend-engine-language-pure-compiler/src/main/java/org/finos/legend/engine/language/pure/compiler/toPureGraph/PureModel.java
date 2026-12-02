@@ -121,6 +121,7 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -1534,7 +1535,7 @@ public class PureModel implements IPureModel
 
     public Multiplicity getMultiplicity(String m)
     {
-        return this.multiplicitiesIndex.get(m.toLowerCase());
+        return this.multiplicitiesIndex.get(m.toLowerCase(Locale.ROOT));
     }
 
     public Multiplicity getMultiplicity(org.finos.legend.engine.protocol.pure.m3.multiplicity.Multiplicity multiplicity)

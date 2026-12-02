@@ -17,6 +17,8 @@ package org.finos.legend.language.pure.dsl.authentication.grammar.test;
 import org.finos.legend.engine.language.pure.grammar.test.TestGrammarRoundtrip;
 import org.junit.Test;
 
+import java.util.Locale;
+
 public class TestAuthenticationGrammarRoundtrip_AuthenticationTypes extends TestGrammarRoundtrip.TestGrammarRoundtripTestSuite
 {
     @Test
@@ -122,5 +124,36 @@ public class TestAuthenticationGrammarRoundtrip_AuthenticationTypes extends Test
                 "    }\n" +
                 "  }#;\n" +
                 "}\n");
+    }
+
+    @Test
+    public void apiKeyAuthenticationInCookieWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            test("###AuthenticationDemo\n" +
+                    "AuthenticationDemo demo::demo1\n" +
+                    "{\n" +
+                    "  authentication: # ApiKey {\n" +
+                    "    location: 'cookie';\n" +
+                    "    keyName: 'key1';\n" +
+                    "    value: PropertiesFileSecret\n" +
+                    "    {\n" +
+                    "      propertyName: 'property1';\n" +
+                    "    };\n" +
+                    "  }#;\n" +
+                    "}\n");
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

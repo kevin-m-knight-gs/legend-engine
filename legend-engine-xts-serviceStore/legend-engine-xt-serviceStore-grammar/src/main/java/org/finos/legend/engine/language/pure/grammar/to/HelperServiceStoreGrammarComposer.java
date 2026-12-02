@@ -42,6 +42,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.store.s
 import org.finos.legend.engine.shared.core.operational.errorManagement.EngineException;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -121,7 +122,7 @@ public class HelperServiceStoreGrammarComposer
                 .append(renderTypeReference(param.type))
                 .append(" ( ")
                 .append("location = ")
-                .append(param.location.toString().toLowerCase());
+                .append(param.location.toString().toLowerCase(Locale.ROOT));
 
         if (param.serializationFormat != null && param.serializationFormat.style != null)
         {

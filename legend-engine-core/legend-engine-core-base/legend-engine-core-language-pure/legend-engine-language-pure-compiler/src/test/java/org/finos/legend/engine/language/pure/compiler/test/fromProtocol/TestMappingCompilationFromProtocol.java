@@ -17,6 +17,8 @@ package org.finos.legend.engine.language.pure.compiler.test.fromProtocol;
 import org.finos.legend.engine.language.pure.compiler.test.TestCompilationFromProtocol;
 import org.junit.Test;
 
+import java.util.Locale;
+
 public class TestMappingCompilationFromProtocol extends TestCompilationFromProtocol.TestCompilationFromProtocolTestSuite
 {
     @Test
@@ -45,5 +47,26 @@ public class TestMappingCompilationFromProtocol extends TestCompilationFromProto
     {
         testProtocolLoadingModelWithPackageOffset("enumerationMappingWithNoSourceValueType.json", null, "update::");
         testProtocolLoadingModelWithPackageOffset("enumerationMappingWithSourceType.json", null, "update::");
+    }
+
+    @Test
+    public void testEnumerationMappingWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            testEnumerationMappingWithNoSourceValueType();
+            testEnumerationMappingLoadingWithPackageOffset();
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }

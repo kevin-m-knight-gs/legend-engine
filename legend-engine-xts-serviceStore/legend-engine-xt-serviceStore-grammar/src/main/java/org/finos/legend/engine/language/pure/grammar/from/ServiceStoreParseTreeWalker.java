@@ -59,6 +59,7 @@ import org.finos.legend.engine.shared.core.operational.errorManagement.EngineExc
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -244,11 +245,11 @@ public class ServiceStoreParseTreeWalker
             throw new EngineException("Field location is required for service parameters", this.walkerSourceInformation.getSourceInformation(paramCtx), EngineErrorType.PARSER);
         }
         ServiceStoreParserGrammar.LocationDefinitionContext locationCtx = PureGrammarParserUtility.validateAndExtractRequiredField(ListIterate.collectIf(paramCtx.parameterOptions(), p -> p.locationDefinition() != null, ServiceStoreParserGrammar.ParameterOptionsContext::locationDefinition), "location", this.walkerSourceInformation.getSourceInformation(paramCtx));
-        String providedLocation = PureGrammarParserUtility.fromIdentifier(locationCtx.identifier()).toUpperCase();
+        String providedLocation = PureGrammarParserUtility.fromIdentifier(locationCtx.identifier()).toUpperCase(Locale.ROOT);
         List<String> supportedLocations = ListIterate.collect(Lists.mutable.with(Location.values()), Location::toString);
         if (!supportedLocations.contains(providedLocation))
         {
-            throw new EngineException("Unsupported Parameter Location - " + PureGrammarParserUtility.fromIdentifier(locationCtx.identifier()) + ". Supported Locations are - " + String.join(",", ListIterate.collect(supportedLocations, String::toLowerCase)), this.walkerSourceInformation.getSourceInformation(paramCtx), EngineErrorType.PARSER);
+            throw new EngineException("Unsupported Parameter Location - " + PureGrammarParserUtility.fromIdentifier(locationCtx.identifier()) + ". Supported Locations are - " + String.join(",", ListIterate.collect(supportedLocations, s -> s.toLowerCase(Locale.ROOT))), this.walkerSourceInformation.getSourceInformation(paramCtx), EngineErrorType.PARSER);
         }
         param.location = Location.valueOf(providedLocation);
 

@@ -25,6 +25,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.store.S
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import static org.finos.legend.engine.language.pure.grammar.to.PureGrammarComposerUtility.appendTabString;
@@ -119,6 +120,6 @@ public class HelperRuntimeGrammarComposer
 
     public static String renderPackageableElementPointer(PackageableElementPointer packageableElementPointer)
     {
-        return (packageableElementPointer.type == null || packageableElementPointer.type.equals(PackageableElementType.STORE) ?  "" : ("(" + packageableElementPointer.type.toString().toLowerCase() + ") ")) + PureGrammarComposerUtility.convertPath(packageableElementPointer.path);
+        return (packageableElementPointer.type == null || packageableElementPointer.type.equals(PackageableElementType.STORE) ?  "" : ("(" + packageableElementPointer.type.toString().toLowerCase(Locale.ROOT) + ") ")) + PureGrammarComposerUtility.convertPath(packageableElementPointer.path);
     }
 }

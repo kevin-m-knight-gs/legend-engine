@@ -111,6 +111,7 @@ import org.finos.legend.pure.m3.navigation.ProcessorSupport;
 import org.finos.legend.pure.m4.coreinstance.CoreInstance;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -318,12 +319,12 @@ public class HelperMappingBuilder
      */
     private static RichIterable<?> processSourceValuesWithSourceType(List<Object> sourceValues, String sourceType, CompileContext context)
     {
-        if (sourceType.toUpperCase().equals("STRING"))
+        if (sourceType.toUpperCase(Locale.ROOT).equals("STRING"))
         {
             // String needs no processing
             return Lists.mutable.withAll(sourceValues);
         }
-        else if (sourceType.toUpperCase().equals("INTEGER"))
+        else if (sourceType.toUpperCase(Locale.ROOT).equals("INTEGER"))
         {
             return ListIterate.collect(sourceValues, o ->
             {

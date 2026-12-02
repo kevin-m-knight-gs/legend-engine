@@ -19,6 +19,8 @@ import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authent
 import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authentication.vault.*;
 import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authentication.vault.aws.*;
 
+import java.util.Locale;
+
 import static org.finos.legend.engine.language.pure.grammar.to.PureGrammarComposerUtility.getTabString;
 
 public class AuthenticationSpecificationComposer implements AuthenticationSpecificationVisitor<String>
@@ -42,7 +44,7 @@ public class AuthenticationSpecificationComposer implements AuthenticationSpecif
     public String visit(ApiKeyAuthenticationSpecification authenticationSpecification)
     {
         return "# ApiKey {\n" +
-                context.getIndentationString() + getTabString(indentLevel + 1) + "location: '" + authenticationSpecification.location.name().toLowerCase() + "';\n" +
+                context.getIndentationString() + getTabString(indentLevel + 1) + "location: '" + authenticationSpecification.location.name().toLowerCase(Locale.ROOT) + "';\n" +
                 context.getIndentationString() + getTabString(indentLevel + 1) + "keyName: '" + authenticationSpecification.keyName + "';\n" +
                 context.getIndentationString() + getTabString(indentLevel + 1) + "value: " + renderCredentialVaultSecret(authenticationSpecification.value, indentLevel + 1) + ";\n" +
                 context.getIndentationString() + getTabString(indentLevel) + "}#";

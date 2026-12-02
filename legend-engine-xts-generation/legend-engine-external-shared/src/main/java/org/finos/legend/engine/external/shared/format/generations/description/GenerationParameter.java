@@ -18,6 +18,7 @@ import org.finos.legend.pure.generated.Root_meta_pure_generation_metamodel_Gener
 import org.finos.legend.pure.runtime.java.compiled.generation.processors.support.map.PureMap;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class GenerationParameter implements GenerationProperty
@@ -46,7 +47,7 @@ public class GenerationParameter implements GenerationProperty
     @Override
     public GenerationItemType getType()
     {
-        return GenerationItemType.valueOf(this.parameter._type().toUpperCase());
+        return GenerationItemType.valueOf(this.parameter._type().toUpperCase(Locale.ROOT));
     }
 
     @Override
@@ -58,7 +59,7 @@ public class GenerationParameter implements GenerationProperty
             public List<GenerationItemType> getTypes()
             {
                 return parameter._items()._types().toList().stream()
-                        .map(t -> String.valueOf(t).toUpperCase())
+                        .map(t -> String.valueOf(t).toUpperCase(Locale.ROOT))
                         .map(t -> "PACKAGEABLEELEMENT".equals(t) ? "STRING" : t)
                         .map(t -> GenerationItemType.valueOf(t))
                         .collect(Collectors.toList());

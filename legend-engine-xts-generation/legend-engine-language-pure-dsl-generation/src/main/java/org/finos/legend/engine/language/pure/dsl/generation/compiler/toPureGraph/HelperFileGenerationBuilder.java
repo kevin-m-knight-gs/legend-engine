@@ -26,6 +26,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.fileGen
 import org.finos.legend.engine.shared.core.operational.Assert;
 import org.finos.legend.pure.generated.Root_meta_pure_generation_metamodel_GenerationConfiguration;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.ServiceLoader;
 
@@ -52,7 +53,7 @@ public class HelperFileGenerationBuilder
     {
         MutableListMultimap<String, GenerationExtension> extensions = Iterate.addAllTo(ServiceLoader.load(GenerationExtension.class), Lists.mutable.empty()).groupBy(x -> x.getKey());
         GenerationExtension extension = extensions.get(fileGeneration.type).getFirst();
-        Assert.assertTrue(extension != null, () -> "Can't find a handler for the file type '" + fileGeneration.type.toLowerCase() + "'");
+        Assert.assertTrue(extension != null, () -> "Can't find a handler for the file type '" + fileGeneration.type.toLowerCase(Locale.ROOT) + "'");
         return extension.defaultConfig(context);
     }
 }

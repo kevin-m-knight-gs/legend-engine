@@ -25,6 +25,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.context.PackageableElement
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 public interface PackageableElementPointerFactory
@@ -38,7 +39,7 @@ public interface PackageableElementPointerFactory
         }
         else
         {
-            packageableElementPointer.type = PackageableElementType.valueOf(type.getText().toUpperCase());
+            packageableElementPointer.type = PackageableElementType.valueOf(type.getText().toUpperCase(Locale.ROOT));
         }
         return packageableElementPointer;
     }

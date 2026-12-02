@@ -38,6 +38,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.store.s
 import org.finos.legend.engine.shared.core.operational.errorManagement.EngineException;
 
 import java.util.List;
+import java.util.Locale;
 
 public class ServiceStoreEmbeddedDataParseTreeWalker
 {
@@ -82,7 +83,7 @@ public class ServiceStoreEmbeddedDataParseTreeWalker
 
         //Method
         ServiceStoreEmbeddedDataParserGrammar.ServiceRequestMethodDefinitionContext methodCtx = PureGrammarParserUtility.validateAndExtractRequiredField(ctx.serviceRequestMethodDefinition(), "method", serviceRequestPattern.sourceInformation);
-        String providedMethod = PureGrammarParserUtility.fromIdentifier(methodCtx.identifier()).toUpperCase();
+        String providedMethod = PureGrammarParserUtility.fromIdentifier(methodCtx.identifier()).toUpperCase(Locale.ROOT);
         List<String> supportedMethods = ListIterate.collect(Lists.mutable.with(HttpMethod.values()), HttpMethod::toString);
         if (!supportedMethods.contains(providedMethod))
         {

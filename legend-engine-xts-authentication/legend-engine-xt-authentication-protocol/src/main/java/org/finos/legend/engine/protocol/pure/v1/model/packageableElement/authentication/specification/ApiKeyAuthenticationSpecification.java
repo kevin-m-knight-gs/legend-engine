@@ -16,6 +16,8 @@ package org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authen
 
 import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authentication.vault.CredentialVaultSecret;
 
+import java.util.Locale;
+
 public class ApiKeyAuthenticationSpecification extends AuthenticationSpecification
 {
     public Location location;
@@ -29,7 +31,7 @@ public class ApiKeyAuthenticationSpecification extends AuthenticationSpecificati
 
     public ApiKeyAuthenticationSpecification(String location, String keyName, CredentialVaultSecret value)
     {
-        this.location = Location.valueOf(location.toUpperCase());
+        this.location = Location.valueOf(location.toUpperCase(Locale.ROOT));
         this.keyName = keyName;
         this.value = value;
     }

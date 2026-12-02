@@ -29,6 +29,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.fileGen
 import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.generationSpecification.GenerationSpecification;
 
 import java.util.List;
+import java.util.Locale;
 
 import static org.finos.legend.engine.language.pure.grammar.to.PureGrammarComposer.buildSectionComposer;
 import static org.finos.legend.engine.language.pure.grammar.to.PureGrammarComposerUtility.convertString;
@@ -109,7 +110,7 @@ public class GenerationGrammarComposerExtension implements PureGrammarComposerEx
         StringBuilder builder = new StringBuilder();
         if (fileGeneration.type != null)
         {
-            String driverType = fileGeneration.type.substring(0, 1).toUpperCase() + fileGeneration.type.substring(1);
+            String driverType = fileGeneration.type.substring(0, 1).toUpperCase(Locale.ROOT) + fileGeneration.type.substring(1);
             builder.append(driverType);
         }
         builder.append(" ").append(PureGrammarComposerUtility.convertPath(fileGeneration.getPath()));

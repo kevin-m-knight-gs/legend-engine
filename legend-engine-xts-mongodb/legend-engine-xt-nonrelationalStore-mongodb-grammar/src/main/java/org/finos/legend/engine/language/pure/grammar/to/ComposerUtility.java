@@ -16,6 +16,8 @@ package org.finos.legend.engine.language.pure.grammar.to;
 
 import org.finos.legend.engine.protocol.mongodb.schema.metamodel.aggregation.Operator;
 
+import java.util.Locale;
+
 public class ComposerUtility
 {
     public static final String TAB = "  ";
@@ -87,6 +89,6 @@ public class ComposerUtility
 
     public static String lowerCaseOperatorAndAddDollar(Operator operator)
     {
-        return "$" + operator.toString().toLowerCase();
+        return "$" + operator.toString().toLowerCase(Locale.ROOT);
     }
 }

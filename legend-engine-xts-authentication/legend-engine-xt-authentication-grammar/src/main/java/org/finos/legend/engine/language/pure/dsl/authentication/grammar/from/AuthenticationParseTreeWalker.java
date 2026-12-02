@@ -22,6 +22,8 @@ import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authent
 import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authentication.vault.CredentialVaultSecret;
 import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.authentication.vault.aws.AWSCredentials;
 
+import java.util.Locale;
+
 public class AuthenticationParseTreeWalker
 {
     private final ParseTreeWalkerSourceInformation walkerSourceInformation;
@@ -105,7 +107,7 @@ public class AuthenticationParseTreeWalker
 
         AuthenticationParserGrammar.ApiKeyAuthentication_locationContext locationContext = PureGrammarParserUtility.validateAndExtractRequiredField(ctx.apiKeyAuthentication_location(), "location", authenticationSpecification.getSourceInformation());
         String location = PureGrammarParserUtility.fromGrammarString(locationContext.STRING().getText(), true);
-        authenticationSpecification.location = ApiKeyAuthenticationSpecification.Location.valueOf(location.toUpperCase());
+        authenticationSpecification.location = ApiKeyAuthenticationSpecification.Location.valueOf(location.toUpperCase(Locale.ROOT));
 
         AuthenticationParserGrammar.ApiKeyAuthentication_keyNameContext keyNameContext = PureGrammarParserUtility.validateAndExtractRequiredField(ctx.apiKeyAuthentication_keyName(), "keyName", authenticationSpecification.getSourceInformation());
         String keyName = PureGrammarParserUtility.fromGrammarString(keyNameContext.STRING().getText(), true);

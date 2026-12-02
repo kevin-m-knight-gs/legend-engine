@@ -29,6 +29,7 @@ import org.finos.legend.engine.shared.core.operational.errorManagement.EngineExc
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -60,7 +61,7 @@ public class FileGenerationParseTreeWalker
         String typeString = PureGrammarParserUtility.fromIdentifier(ctx.identifier());
         try
         {
-            fileGeneration.type = typeString.substring(0, 1).toLowerCase() + typeString.substring(1);
+            fileGeneration.type = typeString.substring(0, 1).toLowerCase(Locale.ROOT) + typeString.substring(1);
             fileGeneration.typeSourceInformation = walkerSourceInformation.getSourceInformation(ctx.identifier());
         }
         catch (IllegalArgumentException e)
