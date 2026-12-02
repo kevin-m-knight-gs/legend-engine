@@ -20,6 +20,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -961,7 +962,28 @@ public class TestSQLSerializerRoundtrip
     private void assertRoundtrip(String sql)
     {
         String result = SQLGrammarParser.getSqlBaseParser(sql, "query").statement().accept(new SQLSerializer());
-        Assert.assertEquals(sql.toUpperCase(), result.toUpperCase());
+        Assert.assertEquals(sql.toUpperCase(Locale.ROOT), result.toUpperCase(Locale.ROOT));
+    }
+
+    @Test
+    public void testLowerCaseKeywordsWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            assertRoundtrip("select distinct name from persons");
+            assertRoundtrip("select name, sum(salary) over (order by salary range between 1000 preceding and 1000 following) from persons");
+            assertRoundtrip("select name, sum(salary) over (order by name rows between current row and unbounded following) from persons");
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }
-

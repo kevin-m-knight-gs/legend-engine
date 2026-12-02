@@ -16,6 +16,7 @@
 package org.finos.legend.engine.postgres.protocol.sql.dispatcher;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.finos.legend.engine.language.sql.grammar.from.antlr4.SqlBaseParser;
 import org.finos.legend.engine.language.sql.grammar.from.antlr4.SqlBaseParserBaseVisitor;
@@ -59,7 +60,7 @@ public class StatementDispatcherVisitor extends SqlBaseParserBaseVisitor<Executi
         {
             return ExecutionType.Metadata_Generic;
         }
-        if (qualifiedNames.stream().flatMap(i -> i.parts.stream()).anyMatch(s -> s.equalsIgnoreCase("information_schema") || s.toLowerCase().startsWith("pg_")))
+        if (qualifiedNames.stream().flatMap(i -> i.parts.stream()).anyMatch(s -> s.equalsIgnoreCase("information_schema") || s.toLowerCase(Locale.ROOT).startsWith("pg_")))
         {
             return ExecutionType.Metadata_User_Specific;
         }

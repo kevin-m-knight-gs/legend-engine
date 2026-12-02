@@ -19,6 +19,7 @@ import org.finos.legend.engine.language.sql.grammar.from.antlr4.SqlBaseParser;
 import org.finos.legend.engine.postgres.protocol.sql.serialization.SQLSerializer;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -81,7 +82,7 @@ public class AstFromRewriter extends SQLSerializer
     public String visitNamedQuery(SqlBaseParser.NamedQueryContext ctx)
     {
         // Track CTE names so we don't rewrite references to them
-        String cteName = ctx.name.getText().toLowerCase();
+        String cteName = ctx.name.getText().toLowerCase(Locale.ROOT);
         cteNames.get().add(cteName);
         return super.visitNamedQuery(ctx);
     }
@@ -90,7 +91,7 @@ public class AstFromRewriter extends SQLSerializer
     public String visitTableName(SqlBaseParser.TableNameContext ctx)
     {
         String tableName = ctx.qname().accept(this);
-        String normalizedName = tableName.toLowerCase().replace("\"", "");
+        String normalizedName = tableName.toLowerCase(Locale.ROOT).replace("\"", "");
 
         // Don't rewrite CTE references or unknown tables
         if (cteNames.get().contains(normalizedName))

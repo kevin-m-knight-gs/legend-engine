@@ -24,6 +24,7 @@ import org.eclipse.collections.impl.utility.ListIterate;
 import org.finos.legend.engine.language.sql.grammar.from.antlr4.SqlBaseParser;
 import org.finos.legend.engine.language.sql.grammar.from.antlr4.SqlBaseParserVisitor;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class SQLSerializer implements SqlBaseParserVisitor<String>
@@ -49,13 +50,13 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     @Override
     public String visitSortItem(SqlBaseParser.SortItemContext ctx)
     {
-        return ctx.expr().accept(this) + (ctx.ordering == null ? "" : " " + ctx.ordering.getText().toUpperCase()) + (ctx.nullOrdering == null ? "" : " NULLS " + ctx.nullOrdering.getText().toUpperCase());
+        return ctx.expr().accept(this) + (ctx.ordering == null ? "" : " " + ctx.ordering.getText().toUpperCase(Locale.ROOT)) + (ctx.nullOrdering == null ? "" : " NULLS " + ctx.nullOrdering.getText().toUpperCase(Locale.ROOT));
     }
 
     @Override
     public String visitSelectQueryCore(SqlBaseParser.SelectQueryCoreContext ctx)
     {
-        return "SELECT " + (ctx.setQuant() == null ? "" : ctx.setQuant().getText().toUpperCase() + " ") + ListIterate.collect(ctx.selectItem(), x -> x.accept(this)).makeString(", ") +
+        return "SELECT " + (ctx.setQuant() == null ? "" : ctx.setQuant().getText().toUpperCase(Locale.ROOT) + " ") + ListIterate.collect(ctx.selectItem(), x -> x.accept(this)).makeString(", ") +
                 (ctx.FROM() == null ? "" : " FROM " + ListIterate.collect(ctx.relation(), x -> x.accept(this)).makeString(", ")) +
                 (ctx.where() == null ? "" : ctx.where().accept(this)) +
                 (ctx.GROUP() == null ? "" : " GROUP BY " + ListIterate.collect(ctx.expr(), c -> c.accept(this)).makeString(", ")) +
@@ -115,8 +116,8 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     @Override
     public String visitQueryTermExtension(SqlBaseParser.QueryTermExtensionContext ctx)
     {
-        return " " + ctx.operator.getText().toUpperCase() +
-                (ctx.setQuant() == null ? "" : " " + ctx.setQuant().getText().toUpperCase()) +
+        return " " + ctx.operator.getText().toUpperCase(Locale.ROOT) +
+                (ctx.setQuant() == null ? "" : " " + ctx.setQuant().getText().toUpperCase(Locale.ROOT)) +
                 " " + ctx.right.accept(this);
     }
 
@@ -286,7 +287,7 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     {
 //                    | left=booleanExpression operator=AND right=booleanExpression                    #logicalBinary
 //                    | left=booleanExpression operator=OR right=booleanExpression                     #logicalBinary
-        return ctx.left.accept(this) + " " + ctx.operator.getText().toUpperCase() + " " + ctx.right.accept(this);
+        return ctx.left.accept(this) + " " + ctx.operator.getText().toUpperCase(Locale.ROOT) + " " + ctx.right.accept(this);
     }
 
     @Override
@@ -345,7 +346,7 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
 //                    ((IGNORE|RESPECT) NULLS)? over?                                              #functionCall
         return ctx.qname().accept(this) + "(" +
                 (ctx.ASTERISK() != null ? "*" : "") +
-                (ctx.setQuant() == null ? "" : ctx.setQuant().getText().toUpperCase() + " ") +
+                (ctx.setQuant() == null ? "" : ctx.setQuant().getText().toUpperCase(Locale.ROOT) + " ") +
                 ListIterate.collect(ctx.expr(), x -> x.accept(this)).makeString(", ") +
                 (ctx.ORDER() == null ? "" : " ORDER BY " + ListIterate.collect(ctx.sortItem(), x -> x.accept(this)).makeString(", ")) +
                 ")" +
@@ -1101,7 +1102,7 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     {
         // TRIM OPEN_ROUND_BRACKET ((trimMode=(LEADING | TRAILING | BOTH))?
         //                (charsToTrim=expr)? FROM)? target=expr CLOSE_ROUND_BRACKET           #trim
-        return "TRIM(" + Lists.mutable.with(ctx.trimMode == null ? "" : ctx.trimMode.getText().toUpperCase(),
+        return "TRIM(" + Lists.mutable.with(ctx.trimMode == null ? "" : ctx.trimMode.getText().toUpperCase(Locale.ROOT),
                         ctx.charsToTrim == null ? "" : ctx.charsToTrim.accept(this),
                         ctx.FROM() == null ? "" : "FROM",
                         ctx.target.accept(this))
@@ -1288,7 +1289,7 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     {
         // frameType=RANGE|ROWS start=frameBound
         // frameType=RANGE|ROWS BETWEEN start=frameBound AND end=frameBound
-        String frameType = ctx.frameType.getText().toUpperCase();
+        String frameType = ctx.frameType.getText().toUpperCase(Locale.ROOT);
         if (ctx.BETWEEN() != null)
         {
             return frameType + " BETWEEN " + ctx.start.accept(this) + " AND " + ctx.end.accept(this);
@@ -1299,7 +1300,7 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     @Override
     public String visitUnboundedFrame(SqlBaseParser.UnboundedFrameContext ctx)
     {
-        return "UNBOUNDED " + ctx.boundType.getText().toUpperCase();
+        return "UNBOUNDED " + ctx.boundType.getText().toUpperCase(Locale.ROOT);
     }
 
     @Override
@@ -1311,7 +1312,7 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     @Override
     public String visitBoundedFrame(SqlBaseParser.BoundedFrameContext ctx)
     {
-        return ctx.expr().accept(this) + " " + ctx.boundType.getText().toUpperCase();
+        return ctx.expr().accept(this) + " " + ctx.boundType.getText().toUpperCase(Locale.ROOT);
     }
 
     @Override
@@ -1397,7 +1398,7 @@ public class SQLSerializer implements SqlBaseParserVisitor<String>
     @Override
     public String visitIntervalField(SqlBaseParser.IntervalFieldContext ctx)
     {
-        return ctx.getText().toUpperCase();
+        return ctx.getText().toUpperCase(Locale.ROOT);
     }
 
     @Override

@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.RandomAccess;
@@ -131,7 +132,7 @@ class SqlVisitor extends SqlBaseParserBaseVisitor<Node>
     {
         IntervalLiteral intervalLiteral = new IntervalLiteral();
         StringLiteral stringLiteral = (StringLiteral) visitStringLiteral(context.stringLiteral());
-        String value = stringLiteral.value.toLowerCase();
+        String value = stringLiteral.value.toLowerCase(Locale.ROOT);
 
         Map<String, Long> matches = parseIntervalValue(value);
         if (matches.isEmpty())
@@ -182,7 +183,7 @@ class SqlVisitor extends SqlBaseParserBaseVisitor<Node>
         {
             return UnifiedMap.newMap();
         }
-        String unit = from == null ? "second" : from.getText().toLowerCase();
+        String unit = from == null ? "second" : from.getText().toLowerCase(Locale.ROOT);
         return UnifiedMap.newWithKeysValues(unit, Long.parseLong(trimmed));
     }
 
@@ -190,8 +191,8 @@ class SqlVisitor extends SqlBaseParserBaseVisitor<Node>
     //(YEAR TO MONTH -> '1-2', DAY TO SECOND -> '1 02:03:04'); a leading sign negates every field
     private Map<String, Long> parseRangedIntervalValue(String value, SqlBaseParser.IntervalFieldContext from, SqlBaseParser.IntervalFieldContext to)
     {
-        int fromIndex = INTERVAL_FIELD_ORDER.indexOf(from.getText().toLowerCase());
-        int toIndex = INTERVAL_FIELD_ORDER.indexOf(to.getText().toLowerCase());
+        int fromIndex = INTERVAL_FIELD_ORDER.indexOf(from.getText().toLowerCase(Locale.ROOT));
+        int toIndex = INTERVAL_FIELD_ORDER.indexOf(to.getText().toLowerCase(Locale.ROOT));
         if (fromIndex < 0 || toIndex < fromIndex)
         {
             return UnifiedMap.newMap();
@@ -1602,7 +1603,7 @@ class SqlVisitor extends SqlBaseParserBaseVisitor<Node>
 
         Extract extract = new Extract();
         extract.expression = (Expression) visit(context.expr());
-        extract.field = ExtractField.valueOf(field.value.toUpperCase());
+        extract.field = ExtractField.valueOf(field.value.toUpperCase(Locale.ROOT));
 
         return extract;
     }

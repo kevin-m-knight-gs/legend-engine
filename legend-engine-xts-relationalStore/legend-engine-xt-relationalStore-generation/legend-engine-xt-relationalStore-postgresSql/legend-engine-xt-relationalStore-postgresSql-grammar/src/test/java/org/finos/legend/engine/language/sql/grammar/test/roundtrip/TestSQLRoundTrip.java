@@ -23,6 +23,8 @@ import org.hamcrest.text.IsEqualIgnoringCase;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.util.Locale;
+
 public class TestSQLRoundTrip
 {
 
@@ -727,7 +729,7 @@ public class TestSQLRoundTrip
     private void check(String sql)
     {
         check(sql, sql);
-        check(sql.toLowerCase(), sql);
+        check(sql.toLowerCase(Locale.ROOT), sql);
     }
 
     private void check(String sql, String expected)
@@ -742,7 +744,7 @@ public class TestSQLRoundTrip
     private void checkExpression(String expression)
     {
         checkExpression(expression, expression);
-        checkExpression(expression.toLowerCase(), expression);
+        checkExpression(expression.toLowerCase(Locale.ROOT), expression);
     }
 
     private void checkExpression(String expression, String expected)
@@ -752,5 +754,26 @@ public class TestSQLRoundTrip
         SQLGrammarComposer composer = SQLGrammarComposer.newInstance();
         String result = composer.renderNode(node);
         MatcherAssert.assertThat(result.trim(), IsEqualIgnoringCase.equalToIgnoringCase(expected));
+    }
+
+    @Test
+    public void testIntervalsWithTurkishDefaultLocale()
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            testInterval();
+            testIntervalRange();
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 }
