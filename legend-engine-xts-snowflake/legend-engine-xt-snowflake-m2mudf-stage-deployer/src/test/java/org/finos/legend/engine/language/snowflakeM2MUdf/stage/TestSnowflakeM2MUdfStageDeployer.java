@@ -84,6 +84,14 @@ public class TestSnowflakeM2MUdfStageDeployer
     }
 
     @Test
+    public void testWriteNonAsciiStringToFile() throws Exception
+    {
+        String plan = "{\"_type\":\"" + new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000)) + "\"}";
+        Path written = new SnowflakeM2MUdfStageDeployer(v -> null).writeStringToFile(plan);
+        Assert.assertEquals(plan, new String(Files.readAllBytes(written), StandardCharsets.UTF_8));
+    }
+
+    @Test
     public void testDeleteFile() throws Exception
     {
         Files.write(jarTarget, "x".getBytes(StandardCharsets.UTF_8));

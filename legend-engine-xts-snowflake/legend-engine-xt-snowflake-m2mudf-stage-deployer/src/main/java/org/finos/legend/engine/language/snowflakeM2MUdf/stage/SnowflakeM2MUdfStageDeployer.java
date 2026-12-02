@@ -22,6 +22,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -90,7 +91,7 @@ public class SnowflakeM2MUdfStageDeployer
         Path target = Paths.get(TEMP_DIR, EXECUTION_PLAN_FILENAME);
         try
         {
-            Files.write(target, executionPlanJson.getBytes());
+            Files.write(target, executionPlanJson.getBytes(StandardCharsets.UTF_8));
             return target;
         }
         catch (Exception e)
