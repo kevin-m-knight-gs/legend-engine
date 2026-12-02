@@ -93,7 +93,7 @@ public class GoRun implements SimpleFunction
             if (null != console)
             {
                 ByteArrayOutputStream stream = new ByteArrayOutputStream();
-                PrintStream ps = new PrintStream(stream);
+                PrintStream ps = new PrintStream(stream, false, "UTF-8");
                 console.setPrintStream(ps);
                 console.setConsole(false);
             }

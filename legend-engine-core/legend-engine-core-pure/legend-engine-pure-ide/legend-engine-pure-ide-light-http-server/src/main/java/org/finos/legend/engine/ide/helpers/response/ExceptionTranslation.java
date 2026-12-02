@@ -65,7 +65,7 @@ public class ExceptionTranslation
         IDEExceptionResponse response = new IDEExceptionResponse();
         if (pureResponse != null)
         {
-            String pureResponseStr = pureResponse.toString() + '\n';
+            String pureResponseStr = new String(pureResponse.toByteArray(), StandardCharsets.UTF_8) + '\n';
             response.appendText(pureResponseStr);
         }
 
