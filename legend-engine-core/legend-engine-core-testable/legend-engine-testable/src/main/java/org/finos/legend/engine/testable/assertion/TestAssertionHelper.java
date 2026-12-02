@@ -39,8 +39,8 @@ public class TestAssertionHelper
     protected static AssertionStatus compareAssertionJSON(TestAssertion parentAssertion, String _expected, String _actual) throws IOException
     {
         ObjectMapper objectMapper = buildObjectMapperForJSONComparison();
-        JsonNode expectedJsonNode = objectMapper.readTree(_expected.getBytes());
-        JsonNode actualJsonNode = objectMapper.readTree(_actual.getBytes());
+        JsonNode expectedJsonNode = objectMapper.readTree(_expected);
+        JsonNode actualJsonNode = objectMapper.readTree(_actual);
 
         AssertionStatus assertionStatus;
         if (JsonNodeComparator.NULL_MISSING_EQUIVALENT_AND_UNORDERED_ARRAYS.compare(expectedJsonNode, actualJsonNode) == 0)

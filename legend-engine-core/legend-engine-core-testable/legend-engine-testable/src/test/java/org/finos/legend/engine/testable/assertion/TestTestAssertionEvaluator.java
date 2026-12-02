@@ -579,4 +579,28 @@ public class TestTestAssertionEvaluator
         c.genericType = new GenericType(new PackageableType(rawTypeFullPath));
         return c;
     }
+
+    /**
+     * The expected and actual text differ only in a letter that a one-byte charset cannot encode, and so writes as a
+     * question mark.
+     */
+    @Test
+    public void testEqualToJsonComparesNonAsciiText()
+    {
+        Assert.assertTrue(equalToJson(0x10000, 0x10000) instanceof AssertPass);
+        Assert.assertTrue(equalToJson(0x10000, 0x10001) instanceof EqualToJsonAssertFail);
+        Assert.assertTrue(equalToJson(0xE9, 0xE9) instanceof AssertPass);
+    }
+
+    private static AssertionStatus equalToJson(int expected, int actual)
+    {
+        ExternalFormatData data = new ExternalFormatData();
+        data.contentType = "application/json";
+        data.data = "{\"some\":\"" + new String(Character.toChars(expected)) + "\"}";
+
+        EqualToJson equalToJson = new EqualToJson();
+        equalToJson.expected = data;
+
+        return equalToJson.accept(new TestAssertionEvaluator(new ConstantResult("{\"some\":\"" + new String(Character.toChars(actual)) + "\"}")));
+    }
 }

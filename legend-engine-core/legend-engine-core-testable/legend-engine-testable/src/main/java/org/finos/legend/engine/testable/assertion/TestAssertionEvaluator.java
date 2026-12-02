@@ -146,8 +146,8 @@ public class TestAssertionEvaluator implements org.finos.legend.engine.protocol.
 
                 // 3. Compare as JSON internally
                 ObjectMapper objectMapper = TestAssertionHelper.buildObjectMapperForJSONComparison();
-                JsonNode expectedNode = objectMapper.readTree(expectedJson.getBytes());
-                JsonNode actualNode = objectMapper.readTree(actualJson.getBytes());
+                JsonNode expectedNode = objectMapper.readTree(expectedJson);
+                JsonNode actualNode = objectMapper.readTree(actualJson);
 
                 AssertionStatus assertionStatus;
                 if (JsonNodeComparator.NULL_MISSING_EQUIVALENT_AND_UNORDERED_ARRAYS.compare(expectedNode, actualNode) == 0)
