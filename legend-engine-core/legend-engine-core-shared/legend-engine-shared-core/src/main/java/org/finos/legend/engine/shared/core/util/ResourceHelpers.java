@@ -26,7 +26,7 @@ public class ResourceHelpers
             InputStream stream = ResourceHelpers.class.getResourceAsStream(path);
             if (stream != null)
             {
-                java.util.Scanner scanner = new java.util.Scanner(stream).useDelimiter("\\A");
+                java.util.Scanner scanner = new java.util.Scanner(stream, "UTF-8").useDelimiter("\\A");
                 return scanner.hasNext() ? scanner.next() : null;
             }
             return null;

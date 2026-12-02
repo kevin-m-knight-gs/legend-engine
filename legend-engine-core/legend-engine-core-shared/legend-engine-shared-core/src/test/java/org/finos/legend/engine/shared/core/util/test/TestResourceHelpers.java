@@ -18,6 +18,11 @@ import org.finos.legend.engine.shared.core.util.ResourceHelpers;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 public class TestResourceHelpers
 {
     @Test
@@ -26,4 +31,12 @@ public class TestResourceHelpers
         Assert.assertEquals("hello", ResourceHelpers.getResourceAsString("/testResource/file.txt"));
     }
 
+    @Test
+    public void loadNonAsciiResourceAsString() throws Exception
+    {
+        String nonAscii = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+        Path file = Paths.get(TestResourceHelpers.class.getResource("/testResource/file.txt").toURI()).resolveSibling("nonAscii.txt");
+        Files.write(file, nonAscii.getBytes(StandardCharsets.UTF_8));
+        Assert.assertEquals(nonAscii, ResourceHelpers.getResourceAsString("/testResource/nonAscii.txt"));
+    }
 }

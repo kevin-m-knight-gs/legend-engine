@@ -32,7 +32,7 @@ public class DeploymentStateAndVersions
             URL infoURL = DeploymentStateAndVersions.class.getClassLoader().getResource("legendExecutionVersion.json");
             if (infoURL != null)
             {
-                java.util.Scanner scanner = new java.util.Scanner(infoURL.openStream()).useDelimiter("\\A");
+                java.util.Scanner scanner = new java.util.Scanner(infoURL.openStream(), "UTF-8").useDelimiter("\\A");
                 sdlcJSON = scanner.hasNext() ? scanner.next() : "{}";
                 sdlc = new ObjectMapper().readValue(sdlcJSON, DeploymentVersionInfo.class);
             }
