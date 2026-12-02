@@ -26,6 +26,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.SequenceInputStream;
+import java.nio.charset.StandardCharsets;
 
 // TODO move this to legend-engine-shared-core. Needs tracing to be referenced from core
 public class BodySpanDecorator implements ReaderInterceptor
@@ -43,7 +44,7 @@ public class BodySpanDecorator implements ReaderInterceptor
             {
                 ByteArrayOutputStream os = new ByteArrayOutputStream(MAX_LENGTH + 2);
                 IOUtils.copyLarge(is, os, 0, MAX_LENGTH + 1L);
-                String body = new String(os.toByteArray());
+                String body = new String(os.toByteArray(), StandardCharsets.UTF_8);
                 if (body.length() > MAX_LENGTH)
                 {
                     body = body.substring(0, MAX_LENGTH) + " (truncated)";

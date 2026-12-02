@@ -15,6 +15,7 @@
 package org.finos.legend.engine.plan.execution.api.result;
 
 import org.finos.legend.engine.plan.execution.result.ErrorResult;
+import org.finos.legend.engine.plan.execution.result.StreamingResult;
 import org.finos.legend.engine.plan.execution.result.serialization.SerializationFormat;
 import org.finos.legend.engine.shared.core.identity.Identity;
 import org.finos.legend.engine.shared.core.identity.factory.*;
@@ -22,8 +23,16 @@ import org.finos.legend.engine.shared.core.operational.logs.LoggingEventType;
 import org.junit.Test;
 
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.StreamingOutput;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
 
 public class TestResultManager
 {
@@ -44,5 +53,20 @@ public class TestResultManager
         assertEquals(500, response.getStatus());
         ResultManager.ErrorMessage errorMessage = (ResultManager.ErrorMessage) response.getEntity();
         assertEquals(999, errorMessage.code);
+    }
+
+    @Test
+    public void testNonAsciiTextInStreamedError() throws Exception
+    {
+        String nonAscii = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+        StreamingResult result = mock(StreamingResult.class);
+        result.resultFormat = "json";
+        doThrow(new RuntimeException(nonAscii)).when(result).stream(any(OutputStream.class), any(SerializationFormat.class));
+
+        Response response = ResultManager.manageResult(Identity.getAnonymousIdentity().getName(), result, SerializationFormat.PURE, LoggingEventType.SERVICE_ERROR);
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        assertThrows(RuntimeException.class, () -> ((StreamingOutput) response.getEntity()).write(stream));
+        String output = stream.toString("UTF-8");
+        assertTrue(output, output.contains(nonAscii));
     }
 }

@@ -135,7 +135,7 @@ public class ResultManager
         {
             try
             {
-                PrintStream printStream = new PrintStream(output, true);
+                PrintStream printStream = new PrintStream(output, true, "UTF-8");
                 printStream.println();
                 printStream.println();
                 printStream.println("*************************************ERROR*************************************");
