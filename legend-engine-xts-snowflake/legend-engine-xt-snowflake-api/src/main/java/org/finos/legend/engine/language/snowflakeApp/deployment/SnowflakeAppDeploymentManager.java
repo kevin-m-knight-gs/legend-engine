@@ -45,6 +45,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 
@@ -87,7 +88,7 @@ public class SnowflakeAppDeploymentManager implements DeploymentManager<Snowflak
             String account = queryScalar(jdbcConnection, "SELECT CURRENT_ACCOUNT()");
             String region = queryScalar(jdbcConnection, "SELECT CURRENT_REGION()");
             String databaseName = jdbcConnection.getCatalog();
-            return String.format("https://app.%s.privatelink.snowflakecomputing.com/%s/%s/data/databases/%S", region, region, account, databaseName);
+            return String.format(Locale.ROOT, "https://app.%s.privatelink.snowflakecomputing.com/%s/%s/data/databases/%S", region, region, account, databaseName);
         }
         catch (SQLException e)
         {
@@ -217,10 +218,10 @@ public class SnowflakeAppDeploymentManager implements DeploymentManager<Snowflak
         MutableList<String> statements = Lists.mutable.empty();
         if (!content.sqlExpressions.isEmpty())
         {
-            statements.add(String.format("CREATE OR REPLACE SECURE FUNCTION %S.%S.%s", catalogName, deploymentSchema, content.sqlExpressions.getFirst()));
+            statements.add(String.format(Locale.ROOT, "CREATE OR REPLACE SECURE FUNCTION %S.%S.%s", catalogName, deploymentSchema, content.sqlExpressions.getFirst()));
             if (content.sqlExpressions.size() > 1)
             {
-                statements.add(String.format("GRANT USAGE ON FUNCTION %S.%S.%S", catalogName, deploymentSchema, content.sqlExpressions.get(1)));
+                statements.add(String.format(Locale.ROOT, "GRANT USAGE ON FUNCTION %S.%S.%S", catalogName, deploymentSchema, content.sqlExpressions.get(1)));
             }
         }
         else
@@ -235,7 +236,7 @@ public class SnowflakeAppDeploymentManager implements DeploymentManager<Snowflak
                 }
                 if (content.createStatement.matches("^CREATE OR REPLACE SECURE FUNCTION %S[\\s\\S]*"))
                 {
-                    statements.add(String.format(content.createStatement, catalogName));
+                    statements.add(String.format(Locale.ROOT, content.createStatement, catalogName));
                 }
                 else
                 {
@@ -253,7 +254,7 @@ public class SnowflakeAppDeploymentManager implements DeploymentManager<Snowflak
 
             if (content.grantStatement != null)
             {
-                statements.add(String.format(content.grantStatement, catalogName));
+                statements.add(String.format(Locale.ROOT, content.grantStatement, catalogName));
             }
         }
         return statements;
@@ -288,7 +289,7 @@ public class SnowflakeAppDeploymentManager implements DeploymentManager<Snowflak
             String currentRole = roleResult.getString(1);
             roleResult.close();
             Statement s = jdbcConnection.createStatement();
-            ResultSet  res = s.executeQuery(String.format("SHOW GRANTS TO ROLE %S LIMIT %S;", currentRole, limit));
+            ResultSet  res = s.executeQuery(String.format(Locale.ROOT, "SHOW GRANTS TO ROLE %S LIMIT %S;", currentRole, limit));
             while (res.next())
             {
                 grants.add(new SnowflakeGrantInfo(res.getString("privilege"), res.getString("granted_on"), res.getString("name"), res.getString("grantee_name"), res.getString("granted_by")));

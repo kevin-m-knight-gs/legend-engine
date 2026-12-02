@@ -21,6 +21,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.context.AlloySDLC;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 public class SnowflakeAppContent extends FunctionActivatorDeploymentContent
 {
@@ -79,7 +80,7 @@ public class SnowflakeAppContent extends FunctionActivatorDeploymentContent
 
     public static String convertToValidDate(Date date)
     {
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT);
         return format.format(date);
     }
 

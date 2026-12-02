@@ -30,6 +30,8 @@ import org.finos.legend.pure.generated.*;
 import org.finos.legend.pure.m3.coreinstance.meta.pure.metamodel.function.FunctionDefinition;
 import org.finos.legend.pure.m3.coreinstance.meta.pure.metamodel.function.PackageableFunction;
 
+import java.util.Locale;
+
 public class BigQueryFunctionGenerator
 {
     public static BigQueryFunctionArtifact generateArtifact(PureModel pureModel, Root_meta_external_function_activator_bigQueryFunction_BigQueryFunction activator, PureModelContext inputModel, Function<PureModel, RichIterable<? extends Root_meta_pure_extension_Extension>> routerExtensions)
@@ -54,7 +56,7 @@ public class BigQueryFunctionGenerator
                 bigQueryDatasourceSpecification,
                 sqlExecutionNodes
                     .collect(Root_meta_relational_mapping_SQLExecutionNode::_sqlQuery)
-                    .select(x -> !x.toLowerCase().startsWith("alter")));
+                    .select(x -> !x.toLowerCase(Locale.ROOT).startsWith("alter")));
     }
 
     private static RichIterable<Root_meta_pure_executionPlan_ExecutionNode> collectAllNodes(Root_meta_pure_executionPlan_ExecutionNode node)

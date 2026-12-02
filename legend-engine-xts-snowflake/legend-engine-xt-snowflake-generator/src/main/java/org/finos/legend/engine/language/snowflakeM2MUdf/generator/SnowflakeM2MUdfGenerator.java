@@ -60,6 +60,7 @@ import org.slf4j.Logger;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Properties;
 import java.util.ServiceLoader;
@@ -115,13 +116,13 @@ public class SnowflakeM2MUdfGenerator
         database = ds.databaseName;
         deploymentSchema = activator._deploymentSchema();
         deploymentStage = activator._deploymentStage();
-        udfName = activator._udfName().toUpperCase();
+        udfName = activator._udfName().toUpperCase(Locale.ROOT);
         directoryLocation = extractElementPath((ConcreteFunctionDefinition<?>) activator._function());
 
         //Check if Variant Type is required
         useVariantType = useVariantType(singleExecutionPlan);
         String inputStub = useVariantType ? extractInputStubWithVariant(singleExecutionPlan) : extractInputStub(singleExecutionPlan);
-        String deployedLocation = String.format("https://app.%s.privatelink.snowflakecomputing.com/%s/%s/data/databases/%S/schemas/%S/user-function/%S(VARCHAR)", ds.region, ds.region, ds.accountName, ds.databaseName,deploymentSchema,udfName);
+        String deployedLocation = String.format(Locale.ROOT, "https://app.%s.privatelink.snowflakecomputing.com/%s/%s/data/databases/%S/schemas/%S/user-function/%S(VARCHAR)", ds.region, ds.region, ds.accountName, ds.databaseName,deploymentSchema,udfName);
 
         List<String> sqlCommands = new ArrayList<>();
 
@@ -247,7 +248,7 @@ public class SnowflakeM2MUdfGenerator
 
     private static String generatePutSqlCommand(String fileName)
     {
-        return String.format("PUT file://%s/%s @%S%s AUTO_COMPRESS = FALSE OVERWRITE = TRUE",TEMP_DIR,fileName,deploymentStage,directoryLocation);
+        return String.format(Locale.ROOT, "PUT file://%s/%s @%S%s AUTO_COMPRESS = FALSE OVERWRITE = TRUE",TEMP_DIR,fileName,deploymentStage,directoryLocation);
     }
 
     private static String generateGrantStatement()

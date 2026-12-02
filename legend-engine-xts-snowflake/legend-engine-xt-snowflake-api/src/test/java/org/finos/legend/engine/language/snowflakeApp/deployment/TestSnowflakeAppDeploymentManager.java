@@ -14,6 +14,7 @@
 
 package org.finos.legend.engine.language.snowflakeApp.deployment;
 
+import org.finos.legend.engine.protocol.snowflake.snowflakeApp.deployment.SnowflakeAppContent;
 import org.junit.Test;
 import org.mockito.Mockito;
 
@@ -22,6 +23,8 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Arrays;
+import java.util.Locale;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -65,6 +68,32 @@ public class TestSnowflakeAppDeploymentManager
         String result = invokeResolveDeployedLocation(manager, jdbcConnection, "");
 
         assertEquals("", result);
+    }
+
+    @Test
+    public void statementsAndLocationWithTurkishDefaultLocale() throws Exception
+    {
+        // In Turkish, i uppercases to a dotted capital I, and I lowercases to a dotless i
+        Locale defaultLocale = Locale.getDefault();
+        Locale displayLocale = Locale.getDefault(Locale.Category.DISPLAY);
+        Locale formatLocale = Locale.getDefault(Locale.Category.FORMAT);
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+        try
+        {
+            SnowflakeAppDeploymentManager manager = new SnowflakeAppDeploymentManager();
+            assertEquals("https://app.us-east-1.privatelink.snowflakecomputing.com/us-east-1/myaccount/data/databases/CLIMATE_DB", invokeResolveDeployedLocation(manager, stubbedConnection("myaccount", "us-east-1", "climate_db"), ""));
+
+            SnowflakeAppContent content = new SnowflakeAppContent();
+            content.createStatement = "CREATE OR REPLACE SECURE FUNCTION %S.F()";
+            content.grantStatement = "GRANT USAGE ON FUNCTION %S.F() to role PUBLIC;";
+            assertEquals(Arrays.asList("CREATE OR REPLACE SECURE FUNCTION CLIMATE_DB.F()", "GRANT USAGE ON FUNCTION CLIMATE_DB.F() to role PUBLIC;"), manager.generateStatements("climate_db", content));
+        }
+        finally
+        {
+            Locale.setDefault(defaultLocale);
+            Locale.setDefault(Locale.Category.DISPLAY, displayLocale);
+            Locale.setDefault(Locale.Category.FORMAT, formatLocale);
+        }
     }
 
     private static Connection stubbedConnection(String account, String region, String databaseName) throws SQLException

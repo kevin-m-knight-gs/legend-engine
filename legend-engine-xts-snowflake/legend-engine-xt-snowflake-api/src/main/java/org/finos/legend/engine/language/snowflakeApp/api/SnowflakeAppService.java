@@ -44,6 +44,7 @@ import org.finos.legend.pure.generated.Root_meta_external_function_activator_sno
 import org.finos.legend.pure.generated.Root_meta_pure_extension_Extension;
 
 import java.util.List;
+import java.util.Locale;
 
 public class SnowflakeAppService implements FunctionActivatorService<Root_meta_external_function_activator_snowflakeApp_SnowflakeApp, SnowflakeAppDeploymentConfiguration, SnowflakeDeploymentResult>
 {
@@ -116,7 +117,7 @@ public class SnowflakeAppService implements FunctionActivatorService<Root_meta_e
         validateFormat(content.deploymentSchema, "Deployment schema", errors);
         if (!content.sqlExpressions.isEmpty())
         {
-            int size = content.sqlExpressions.select(e -> !e.toLowerCase().endsWith("to role public;")).size();
+            int size = content.sqlExpressions.select(e -> !e.toLowerCase(Locale.ROOT).endsWith("to role public;")).size();
             if (size != 1)
             {
                 errors.add(new SnowflakeAppError("SnowflakeApp can't be used with a plan containing '" + size + "' SQL expressions", content.sqlExpressions));
@@ -125,8 +126,8 @@ public class SnowflakeAppService implements FunctionActivatorService<Root_meta_e
         if (content.permissionScope.equals("SEQUESTERED"))
         {
             MutableList<SnowflakeGrantInfo> grantsToRole = this.snowflakeDeploymentManager.getGrants(identity, artifact);
-            MutableList<String> contentTables = ((SnowflakeAppContent) artifact.content).usedTables.collect(String::toUpperCase);
-            MutableList<SnowflakeGrantInfo> violations = grantsToRole.select(g -> g.privilege.equals("SELECT") && contentTables.contains(g.objectName.toUpperCase()));
+            MutableList<String> contentTables = ((SnowflakeAppContent) artifact.content).usedTables.collect(s -> s.toUpperCase(Locale.ROOT));
+            MutableList<SnowflakeGrantInfo> violations = grantsToRole.select(g -> g.privilege.equals("SELECT") && contentTables.contains(g.objectName.toUpperCase(Locale.ROOT)));
             if (!violations.isEmpty())
             {
                 errors.add(new SnowflakeAppError("Privilege Violation for SEQUESTERED scheme. Deployment Role contains SELECT permissions on tables: " + violations.collect(v -> v.objectName).makeString("[", ",", "]")));

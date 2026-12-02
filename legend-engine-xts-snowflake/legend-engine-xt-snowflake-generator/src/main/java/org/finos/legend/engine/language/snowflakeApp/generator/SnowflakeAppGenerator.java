@@ -41,6 +41,7 @@ import org.finos.legend.pure.m3.coreinstance.meta.pure.metamodel.function.Functi
 import org.finos.legend.pure.m3.coreinstance.meta.pure.metamodel.function.PackageableFunction;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.ServiceLoader;
 
 public class SnowflakeAppGenerator
@@ -95,7 +96,7 @@ public class SnowflakeAppGenerator
             if (connection.datasourceSpecification instanceof SnowflakeDatasourceSpecification)
             {
                 SnowflakeDatasourceSpecification ds = (SnowflakeDatasourceSpecification) connection.datasourceSpecification;
-                deployedLocation = String.format("https://app.%s.privatelink.snowflakecomputing.com/%s/%s/data/databases/%S", ds.region, ds.region, ds.accountName, ds.databaseName);
+                deployedLocation = String.format(Locale.ROOT, "https://app.%s.privatelink.snowflakecomputing.com/%s/%s/data/databases/%S", ds.region, ds.region, ds.accountName, ds.databaseName);
             }
             return new SnowflakeAppArtifact(content, new SnowflakeAppDeploymentConfiguration(connection), deployedLocation, actionContents, sdlc);
         }
@@ -109,7 +110,7 @@ public class SnowflakeAppGenerator
 
     public static String generateGrantStatement(String appName, String inputStub)
     {
-        return String.format("%S%S to role PUBLIC;", appName, inputStub);
+        return String.format(Locale.ROOT, "%S%S to role PUBLIC;", appName, inputStub);
     }
 
     private static RichIterable<String> extractSQLExpressions(Root_meta_pure_executionPlan_ExecutionPlan executionPlan)
@@ -119,7 +120,7 @@ public class SnowflakeAppGenerator
         return collectAllNodes(node)
                 .selectInstancesOf(Root_meta_relational_mapping_SQLExecutionNode.class)
                 .collect(Root_meta_relational_mapping_SQLExecutionNode::_sqlQuery)
-                .select(x -> !x.toLowerCase().startsWith("alter"));
+                .select(x -> !x.toLowerCase(Locale.ROOT).startsWith("alter"));
     }
 
     private static String generateFunctionReturnColumns(Root_meta_pure_executionPlan_TDSResultType planResult)
@@ -137,7 +138,7 @@ public class SnowflakeAppGenerator
         RichIterable<String> expressions = collectAllNodes(node)
                 .selectInstancesOf(Root_meta_relational_mapping_SQLExecutionNode.class)
                 .collect(Root_meta_relational_mapping_SQLExecutionNode::_sqlQuery)
-                .select(x -> !x.toLowerCase().startsWith("alter"));
+                .select(x -> !x.toLowerCase(Locale.ROOT).startsWith("alter"));
 
         Root_meta_external_store_relational_runtime_RelationalDatabaseConnection relCOnn = (Root_meta_external_store_relational_runtime_RelationalDatabaseConnection)collectAllNodes(node).selectInstancesOf(Root_meta_relational_mapping_SQLExecutionNode.class)
                 .getAny()

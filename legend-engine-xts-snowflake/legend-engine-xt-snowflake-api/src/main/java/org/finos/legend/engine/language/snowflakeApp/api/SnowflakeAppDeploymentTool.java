@@ -34,6 +34,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Locale;
 import java.util.Map;
 
 public class SnowflakeAppDeploymentTool
@@ -98,7 +99,7 @@ public class SnowflakeAppDeploymentTool
         String deploymentTableName = this.getDeploymentTableName(jdbcConnection);
         String createTableSQL = String.format("create table %s (id INTEGER, message VARCHAR(1000)) if not exists", deploymentTableName);
         boolean createTableStatus = statement.execute(createTableSQL);
-        String insertSQL = String.format("insert into %s(id, message) values(%d, '%s')", deploymentTableName, System.currentTimeMillis(), context);
+        String insertSQL = String.format(Locale.ROOT, "insert into %s(id, message) values(%d, '%s')", deploymentTableName, System.currentTimeMillis(), context);
         boolean insertStatus = statement.execute(insertSQL);
     }
 
