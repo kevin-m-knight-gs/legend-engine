@@ -33,6 +33,7 @@ import org.finos.legend.pure.runtime.java.interpreted.natives.InstantiationConte
 import org.finos.legend.pure.runtime.java.interpreted.natives.NativeFunction;
 import org.finos.legend.pure.runtime.java.interpreted.profiler.Profiler;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Stack;
 
 public class Decipher extends NativeFunction
@@ -53,14 +54,14 @@ public class Decipher extends NativeFunction
         byte[] decrypted;
         try
         {
-            decrypted = AESCipherUtil.decrypt(key, value.getBytes());
+            decrypted = AESCipherUtil.decrypt(key, value.getBytes(StandardCharsets.UTF_8));
         }
         catch (Exception e)
         {
             throw new PureExecutionException("Error deciphering value '" + value + "' with key '" + key + "'.", e, functionExpressionCallStack);
         }
 
-        CoreInstance result = this.repository.newStringCoreInstance(new String(decrypted));
+        CoreInstance result = this.repository.newStringCoreInstance(new String(decrypted, StandardCharsets.UTF_8));
         return ValueSpecificationBootstrap.wrapValueSpecification(result, true, processorSupport);
     }
 }

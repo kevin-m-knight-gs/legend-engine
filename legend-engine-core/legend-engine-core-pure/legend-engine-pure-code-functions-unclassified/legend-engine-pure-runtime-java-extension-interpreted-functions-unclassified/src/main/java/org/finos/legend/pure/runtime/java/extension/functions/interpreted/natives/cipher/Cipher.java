@@ -33,6 +33,7 @@ import org.finos.legend.pure.runtime.java.interpreted.natives.InstantiationConte
 import org.finos.legend.pure.runtime.java.interpreted.natives.NativeFunction;
 import org.finos.legend.pure.runtime.java.interpreted.profiler.Profiler;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Stack;
 
 public class Cipher extends NativeFunction
@@ -53,14 +54,14 @@ public class Cipher extends NativeFunction
         byte[] encrypted;
         try
         {
-            encrypted = AESCipherUtil.encrypt(key, value.getBytes());
+            encrypted = AESCipherUtil.encrypt(key, value.getBytes(StandardCharsets.UTF_8));
         }
         catch (Exception e)
         {
             throw new PureExecutionException("Error ciphering value '" + value + "' with key '" + key + "'.", e, functionExpressionCallStack);
         }
 
-        CoreInstance result = this.repository.newStringCoreInstance(new String(encrypted));
+        CoreInstance result = this.repository.newStringCoreInstance(new String(encrypted, StandardCharsets.UTF_8));
         return ValueSpecificationBootstrap.wrapValueSpecification(result, true, processorSupport);
     }
 }
