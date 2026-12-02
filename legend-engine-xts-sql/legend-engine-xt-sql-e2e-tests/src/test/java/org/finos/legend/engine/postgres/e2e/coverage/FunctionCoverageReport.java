@@ -23,8 +23,11 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.finos.legend.engine.postgres.e2e.ParityPath;
 
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -682,7 +685,7 @@ public class FunctionCoverageReport
         // === 8. Error Details — always last, so errors surface at the bottom of the report ===
         CoverageReportSupport.appendErrorDetailsSection(md, allErrors);
 
-        try (FileWriter fw = new FileWriter(path))
+        try (Writer fw = new OutputStreamWriter(new FileOutputStream(path), StandardCharsets.UTF_8))
         {
             fw.write(md.toString());
         }

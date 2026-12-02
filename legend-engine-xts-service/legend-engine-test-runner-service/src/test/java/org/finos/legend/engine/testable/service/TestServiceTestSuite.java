@@ -3970,7 +3970,7 @@ public class TestServiceTestSuite
             URL infoURL = TestServiceTestSuite.class.getClassLoader().getResource(path);
             if (infoURL != null)
             {
-                java.util.Scanner scanner = new java.util.Scanner(infoURL.openStream()).useDelimiter("\\A");
+                java.util.Scanner scanner = new java.util.Scanner(infoURL.openStream(), "UTF-8").useDelimiter("\\A");
                 return scanner.hasNext() ? scanner.next() : null;
             }
             return null;

@@ -19,6 +19,7 @@ import org.eclipse.collections.impl.factory.Lists;
 import org.finos.legend.engine.language.pure.grammar.to.PureGrammarComposerUtility;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
 
@@ -64,7 +65,7 @@ public class ExternalSchemaSetGrammarBuilder
     {
         try
         {
-            return withSchemaText(id, location, IOUtils.toString(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(name), "Missing resource " + name)));
+            return withSchemaText(id, location, IOUtils.toString(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(name), "Missing resource " + name), StandardCharsets.UTF_8));
         }
         catch (IOException e)
         {

@@ -210,7 +210,7 @@ public abstract class TestExternalFormatQueries
 
     protected Reader resourceReader(String name)
     {
-        return new InputStreamReader(resource(name));
+        return new InputStreamReader(resource(name), StandardCharsets.UTF_8);
     }
 
     protected String resourceAsString(String path)

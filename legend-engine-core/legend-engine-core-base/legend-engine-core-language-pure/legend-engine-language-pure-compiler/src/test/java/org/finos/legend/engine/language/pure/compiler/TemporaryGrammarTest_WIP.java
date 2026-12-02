@@ -35,11 +35,15 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class TemporaryGrammarTest_WIP
@@ -168,7 +172,7 @@ public class TemporaryGrammarTest_WIP
 
     private static String readFile(File child)
     {
-        try (Scanner s = new Scanner(new FileReader(child)).useDelimiter("\\A"))
+        try (Scanner s = new Scanner(new InputStreamReader(new FileInputStream(child), StandardCharsets.UTF_8)).useDelimiter("\\A"))
         {
             return s.next();
         }
@@ -189,7 +193,7 @@ public class TemporaryGrammarTest_WIP
         {
             throw new RuntimeException(e);
         }
-        try (FileWriter fw = new FileWriter(file))
+        try (Writer fw = new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8))
         {
             fw.write(text);
         }

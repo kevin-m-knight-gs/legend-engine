@@ -131,7 +131,7 @@ public class TestGrammarToJsonApi
 
     private String getJsonString(String path)
     {
-        return new java.util.Scanner(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(path), "Can't find resource '" + path + "'")).useDelimiter("\\A").next();
+        return new java.util.Scanner(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(path), "Can't find resource '" + path + "'"), "UTF-8").useDelimiter("\\A").next();
     }
 
     @Test

@@ -31,6 +31,7 @@ import org.finos.legend.pure.generated.core_java_platform_binding_legendJavaPlat
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.stream.Collectors;
 
 public class TestUtils
@@ -58,7 +59,7 @@ public class TestUtils
 
     public static String readGrammarFromPureFile(String path)
     {
-        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(TestUnion.class.getResourceAsStream(path))))
+        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(TestUnion.class.getResourceAsStream(path), StandardCharsets.UTF_8)))
         {
             return buffer.lines().collect(Collectors.joining("\n"));
         }

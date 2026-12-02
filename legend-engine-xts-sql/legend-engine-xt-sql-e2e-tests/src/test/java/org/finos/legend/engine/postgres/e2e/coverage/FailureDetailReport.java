@@ -18,8 +18,11 @@ import org.finos.legend.engine.postgres.e2e.ParityReport;
 import org.finos.legend.engine.postgres.e2e.ResultMatrix;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -135,7 +138,7 @@ public class FailureDetailReport
 
     private void writeFile(String path, String content)
     {
-        try (FileWriter fw = new FileWriter(path))
+        try (Writer fw = new OutputStreamWriter(new FileOutputStream(path), StandardCharsets.UTF_8))
         {
             fw.write(content);
         }

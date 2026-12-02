@@ -37,7 +37,7 @@ import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -117,7 +117,7 @@ public class TestExecutionWithoutMiddleTierConnections
     private SingleExecutionPlan loadPlanFromFile(String planResourceName) throws IOException, URISyntaxException
     {
         URL resource = TestExecutionWithoutMiddleTierConnections.class.getResource(planResourceName);
-        String planString = new String(Files.readAllBytes(Paths.get(resource.toURI())), Charset.defaultCharset());
+        String planString = new String(Files.readAllBytes(Paths.get(resource.toURI())), StandardCharsets.UTF_8);
         return ObjectMapperFactory.getNewStandardObjectMapperWithPureProtocolExtensionSupports().readValue(planString, SingleExecutionPlan.class);
     }
 

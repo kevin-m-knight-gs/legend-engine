@@ -39,6 +39,7 @@ import org.finos.legend.pure.runtime.java.compiled.execution.ConsoleCompiled;
 import org.finos.legend.pure.runtime.java.compiled.extension.CompiledExtensionLoader;
 
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.function.BiFunction;
 
 import static org.finos.legend.pure.generated.core_relational_relational_extensions_extension.Root_meta_relational_extension_relationalExtensions__Extension_MANY_;
@@ -233,7 +234,7 @@ public class TestMetaDataServer
                     String version = path.substring(1, end);
                     String _package = path.substring(end + 1);
                     String r = content.apply(_package, version);
-                    response.write(true, ByteBuffer.wrap(r.getBytes()), callback);
+                    response.write(true, ByteBuffer.wrap(r.getBytes(StandardCharsets.UTF_8)), callback);
                     return true;
                 }
                 return false;
@@ -252,7 +253,7 @@ public class TestMetaDataServer
             public boolean handle(Request request, Response response, Callback callback)
             {
                 String r = "1";
-                response.write(true, ByteBuffer.wrap(r.getBytes()), callback);
+                response.write(true, ByteBuffer.wrap(r.getBytes(StandardCharsets.UTF_8)), callback);
                 return true;
             }
         };
@@ -268,7 +269,7 @@ public class TestMetaDataServer
             @Override
             public boolean handle(Request request, Response response, Callback callback)
             {
-                response.write(true, ByteBuffer.wrap("{}".getBytes()), callback);
+                response.write(true, ByteBuffer.wrap("{}".getBytes(StandardCharsets.UTF_8)), callback);
                 return true;
             }
         };

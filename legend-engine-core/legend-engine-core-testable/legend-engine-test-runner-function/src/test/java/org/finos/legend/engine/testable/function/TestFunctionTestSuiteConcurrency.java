@@ -160,7 +160,7 @@ public class TestFunctionTestSuiteConcurrency
         {
             URL url = TestFunctionTestSuiteConcurrency.class.getClassLoader().getResource(path);
             Assert.assertNotNull("Resource not found: " + path, url);
-            java.util.Scanner scanner = new java.util.Scanner(url.openStream()).useDelimiter("\\A");
+            java.util.Scanner scanner = new java.util.Scanner(url.openStream(), "UTF-8").useDelimiter("\\A");
             return scanner.hasNext() ? scanner.next() : "";
         }
         catch (Exception e)

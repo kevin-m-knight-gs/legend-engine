@@ -21,8 +21,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -245,7 +248,7 @@ public class SummaryReport
         md.append("\n");
 
         String filePath = outputDir + "/summary.md";
-        try (FileWriter fw = new FileWriter(filePath))
+        try (Writer fw = new OutputStreamWriter(new FileOutputStream(filePath), StandardCharsets.UTF_8))
         {
             fw.write(md.toString());
         }

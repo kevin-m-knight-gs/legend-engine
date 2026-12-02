@@ -55,6 +55,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
@@ -251,7 +252,7 @@ public class TestServiceRunner
 
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         simpleM2MServiceRunner.run(serviceRunnerInput, outputStream);
-        String result = outputStream.toString();
+        String result = new String(outputStream.toByteArray(), StandardCharsets.UTF_8);
         Assert.assertEquals("{\"builder\":{\"_type\":\"json\"},\"values\":{\"firstName\":\"Peter\",\"lastName\":\"Smith\"}}", result);
     }
 
@@ -1282,7 +1283,7 @@ public class TestServiceRunner
     {
         try
         {
-            InputStreamReader inputStreamReader = new InputStreamReader(Objects.requireNonNull(TestServiceRunner.class.getResourceAsStream(modelCodeResource)));
+            InputStreamReader inputStreamReader = new InputStreamReader(Objects.requireNonNull(TestServiceRunner.class.getResourceAsStream(modelCodeResource)), StandardCharsets.UTF_8);
             BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
             PureModelContextData contextData = PureGrammarParser.newInstance().parseModel(bufferedReader.lines().collect(Collectors.joining("\n")));
             PureModel pureModel = Compiler.compile(contextData, null, Identity.getAnonymousIdentity().getName());

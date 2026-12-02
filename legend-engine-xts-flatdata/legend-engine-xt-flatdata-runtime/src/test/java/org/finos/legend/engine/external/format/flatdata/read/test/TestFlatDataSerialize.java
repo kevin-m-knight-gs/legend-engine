@@ -59,7 +59,7 @@ public class TestFlatDataSerialize
         serializer.writeData(stream);
 
         String expected = resourceAsString("queries/peopleWithExactHeadings.csv");
-        Assert.assertEquals(normalizeLineBreaks(expected), normalizeLineBreaks(stream.toString()));
+        Assert.assertEquals(normalizeLineBreaks(expected), normalizeLineBreaks(new String(stream.toByteArray(), StandardCharsets.UTF_8)));
     }
 
     @Test

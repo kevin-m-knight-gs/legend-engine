@@ -52,8 +52,9 @@ import org.junit.jupiter.api.Assertions;
 
 import java.io.BufferedReader;
 import java.io.FileInputStream;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -355,7 +356,7 @@ public class BigQueryEndToEndTest
     private static List<String[]> readCsvData(String path) throws IOException
     {
         List<String[]> lines = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(path)))
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(path), StandardCharsets.UTF_8)))
         {
             String line;
             while ((line = br.readLine()) != null)

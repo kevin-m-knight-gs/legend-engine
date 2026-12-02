@@ -81,7 +81,7 @@ public class SourceCodeHelper
 
     private static String loadSourceCodeContent(URL url)
     {
-        try (Reader reader = new InputStreamReader(url.openStream()))
+        try (Reader reader = new InputStreamReader(url.openStream(), StandardCharsets.UTF_8))
         {
             StringBuilder builder = new StringBuilder();
             char[] buffer = new char[8096];

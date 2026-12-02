@@ -319,7 +319,7 @@ public class TestTotalCountDirective
 
     private static String readModelContentFromResource(String resourcePath)
     {
-        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestTotalCountDirective.class.getResourceAsStream(resourcePath)))))
+        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestTotalCountDirective.class.getResourceAsStream(resourcePath)), StandardCharsets.UTF_8)))
         {
             return buffer.lines().collect(Collectors.joining("\n"));
         }

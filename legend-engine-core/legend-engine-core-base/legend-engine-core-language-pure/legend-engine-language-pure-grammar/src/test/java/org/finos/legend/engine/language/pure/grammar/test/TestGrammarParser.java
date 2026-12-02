@@ -261,7 +261,7 @@ public class TestGrammarParser
 
     public static String getJsonString(Class<?> _class, String path)
     {
-        return new java.util.Scanner(Objects.requireNonNull(_class.getClassLoader().getResourceAsStream(path), "Can't find resource '" + path + "'")).useDelimiter("\\A").next();
+        return new java.util.Scanner(Objects.requireNonNull(_class.getClassLoader().getResourceAsStream(path), "Can't find resource '" + path + "'"), "UTF-8").useDelimiter("\\A").next();
     }
 
     private static void test(String val)

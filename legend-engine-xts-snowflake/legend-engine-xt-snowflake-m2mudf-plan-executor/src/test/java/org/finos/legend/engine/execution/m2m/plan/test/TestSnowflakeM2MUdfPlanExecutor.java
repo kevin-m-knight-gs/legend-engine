@@ -39,6 +39,7 @@ import org.finos.legend.pure.generated.Root_meta_pure_extension_Extension;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.ServiceLoader;
 import java.util.stream.Collectors;
@@ -73,7 +74,7 @@ public class TestSnowflakeM2MUdfPlanExecutor
 
     private String readContentFromResource(String resourcePath)
     {
-        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestSnowflakeM2MUdfPlanExecutor.class.getResourceAsStream(resourcePath)))))
+        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestSnowflakeM2MUdfPlanExecutor.class.getResourceAsStream(resourcePath)), StandardCharsets.UTF_8)))
         {
             return buffer.lines().collect(Collectors.joining("\n"));
         }

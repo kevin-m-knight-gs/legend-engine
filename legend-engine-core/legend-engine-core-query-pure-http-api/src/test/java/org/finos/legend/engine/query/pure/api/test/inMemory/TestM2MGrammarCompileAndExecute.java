@@ -56,6 +56,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.stream.Collectors;
@@ -226,7 +227,7 @@ public class TestM2MGrammarCompileAndExecute
     public void testHandlesDerived() throws IOException
     {
         String derivedPure;
-        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(TestM2MGrammarCompileAndExecute.class.getResourceAsStream("derived.pure"))))
+        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(TestM2MGrammarCompileAndExecute.class.getResourceAsStream("derived.pure"), StandardCharsets.UTF_8)))
         {
             derivedPure = buffer.lines().collect(Collectors.joining("\n"));
         }

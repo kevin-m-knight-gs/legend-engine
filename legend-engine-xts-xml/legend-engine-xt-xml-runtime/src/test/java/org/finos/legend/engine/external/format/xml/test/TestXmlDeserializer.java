@@ -27,6 +27,7 @@ import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -301,7 +302,7 @@ public class TestXmlDeserializer
 
     private XmlReader reader(String... lines)
     {
-        InputStream stream = new ByteArrayInputStream(String.join("\n", lines).getBytes());
+        InputStream stream = new ByteArrayInputStream(String.join("\n", lines).getBytes(StandardCharsets.UTF_8));
         return XmlReader.newReader(stream, "executor:test");
     }
 }

@@ -175,7 +175,7 @@ public abstract class TestGraphQLApiAbstract
 
     protected static String readModelContentFromResource(String resourcePath)
     {
-        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestGraphQLAPI.class.getResourceAsStream(resourcePath)))))
+        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestGraphQLAPI.class.getResourceAsStream(resourcePath)), StandardCharsets.UTF_8)))
         {
             return buffer.lines().collect(Collectors.joining("\n"));
         }

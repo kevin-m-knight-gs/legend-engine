@@ -28,7 +28,7 @@ import jakarta.ws.rs.core.Response;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -74,7 +74,7 @@ public class TestExecutionWithMiddleTierConnections extends AbstractMiddleTierEx
     private SingleExecutionPlan loadPlanFromFile(String planResourceName, int portNumber) throws IOException, URISyntaxException
     {
         URL resource = TestExecutionWithMiddleTierConnections.class.getResource(planResourceName);
-        String planString = new String(Files.readAllBytes(Paths.get(resource.toURI())), Charset.defaultCharset());
+        String planString = new String(Files.readAllBytes(Paths.get(resource.toURI())), StandardCharsets.UTF_8);
         planString = planString.replaceAll("__PORT_NUMBER__", String.valueOf(portNumber));
         return ObjectMapperFactory.getNewStandardObjectMapperWithPureProtocolExtensionSupports().readValue(planString, SingleExecutionPlan.class);
     }

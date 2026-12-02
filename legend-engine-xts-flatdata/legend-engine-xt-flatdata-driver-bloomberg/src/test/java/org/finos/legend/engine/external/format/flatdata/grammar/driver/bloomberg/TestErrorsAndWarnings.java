@@ -21,6 +21,7 @@ import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class TestErrorsAndWarnings extends AbstractDriverTest
@@ -62,7 +63,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "START-OF-DATA\n" +
                         "END-OF-DATA\n" +
                         "END-OF-FILE"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         List<IChecked<Object>> records = new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -88,7 +89,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "testData\n" +
                         "END-OF-DATA\n" +
                         "END-OF-FILE"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         List<IChecked<Object>> records = new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -114,7 +115,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "testData\n" +
                         "END-OF-DATA\n" +
                         "END-OF-FILE"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         List<IChecked<Object>> records = new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -138,7 +139,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "START-OF-DATA\n" +
                         "END-OF-DATA\n" +
                         "END-OF-FILE"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -160,7 +161,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "START-OF-DATA\n" +
                         "END-OF-DATA\n" +
                         "END-OF-FILE"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -182,7 +183,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "START-OF-DATA\n" +
                         "END-OF-DATA\n" +
                         "END-OF-FILE"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -203,7 +204,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "Test\n" +
                         "END-OF-FIELDS\n" +
                         "END-OF-DATA\n" +
-                        "END-OF-FILE").getBytes());
+                        "END-OF-FILE").getBytes(StandardCharsets.UTF_8));
 
         new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -225,7 +226,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "END-OF-FIELDS\n" +
                         "START-OF-DATA\n" +
                         "END-OF-FILE"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)
@@ -247,7 +248,7 @@ public class TestErrorsAndWarnings extends AbstractDriverTest
                         "END-OF-FIELDS\n" +
                         "START-OF-DATA\n" +
                         "END-OF-DATA"
-        ).getBytes());
+        ).getBytes(StandardCharsets.UTF_8));
 
         new Deserializer<>(flatData, data)
                 .withSectionDetails("default", TestClass.class, true)

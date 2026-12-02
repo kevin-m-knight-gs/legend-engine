@@ -22,6 +22,7 @@ import org.junit.Test;
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
+import java.nio.charset.StandardCharsets;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -39,8 +40,8 @@ public class AESCipherUtilTest
 
         String plainText = "This is a secret!";
 
-        byte[] cipherMessage = AESCipherUtil.encrypt(keyString, plainText.getBytes());
+        byte[] cipherMessage = AESCipherUtil.encrypt(keyString, plainText.getBytes(StandardCharsets.UTF_8));
         byte[] decrypted = AESCipherUtil.decrypt(keyString, cipherMessage);
-        Assert.assertEquals(plainText, new String(decrypted));
+        Assert.assertEquals(plainText, new String(decrypted, StandardCharsets.UTF_8));
     }
 }

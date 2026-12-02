@@ -23,8 +23,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
@@ -364,7 +367,7 @@ public class OperatorCoverageReport
         // === 5. Error Details — always last, so errors surface at the bottom of the report ===
         CoverageReportSupport.appendErrorDetailsSection(md, allErrors);
 
-        try (FileWriter writer = new FileWriter(path))
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(path), StandardCharsets.UTF_8))
         {
             writer.write(md.toString());
         }

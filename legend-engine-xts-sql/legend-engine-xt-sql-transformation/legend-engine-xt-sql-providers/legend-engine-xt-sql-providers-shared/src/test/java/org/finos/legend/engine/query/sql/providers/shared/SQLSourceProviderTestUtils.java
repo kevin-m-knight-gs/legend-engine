@@ -25,6 +25,7 @@ import org.finos.legend.engine.protocol.pure.v1.model.context.PureModelContextDa
 import org.junit.Assert;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 
 public class SQLSourceProviderTestUtils
@@ -56,7 +57,7 @@ public class SQLSourceProviderTestUtils
     {
         try
         {
-            return IOUtils.toString(Objects.requireNonNull(clazz.getClassLoader().getResourceAsStream(resource)));
+            return IOUtils.toString(Objects.requireNonNull(clazz.getClassLoader().getResourceAsStream(resource)), StandardCharsets.UTF_8);
         }
         catch (IOException e)
         {

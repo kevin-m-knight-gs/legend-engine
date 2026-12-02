@@ -48,7 +48,7 @@ public class TestAvroGeneration
     {
         InputStream stream;
         stream = Objects.requireNonNull(TestAvroGeneration.class.getResourceAsStream(directoryInput));
-        String jsonInput = new java.util.Scanner(stream).useDelimiter("\\A").next();
+        String jsonInput = new java.util.Scanner(stream, "UTF-8").useDelimiter("\\A").next();
         AvroGenerationInput request = objectMapper.readValue(jsonInput, AvroGenerationInput.class);
         ModelManager modelManager = new ModelManager(DeploymentMode.TEST);
         AvroGenerationService executor = new AvroGenerationService(modelManager);

@@ -40,8 +40,10 @@ import org.finos.legend.engine.persistence.components.util.MetadataDataset;
 import org.junit.jupiter.api.Assertions;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.sql.DatabaseMetaData;
@@ -2189,7 +2191,7 @@ public class TestUtils
     private static List<String[]> readCsvData(String path) throws IOException
     {
         List<String[]> lines = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(path)))
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(path), StandardCharsets.UTF_8)))
         {
             String line;
             while ((line = br.readLine()) != null)
@@ -2207,7 +2209,7 @@ public class TestUtils
         try
         {
             byte[] bytes = Files.readAllBytes(Paths.get(dataPath));
-            fileContent = new String(bytes);
+            fileContent = new String(bytes, StandardCharsets.UTF_8);
         }
         catch (IOException e)
         {

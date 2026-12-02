@@ -18,6 +18,7 @@ import static org.finos.legend.engine.plan.execution.stores.relational.TestExecu
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.DriverManager;
@@ -228,7 +229,7 @@ public class TestSemiStructuredWrite
 
     private String readContent(String resourcePath)
     {
-        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestSemiStructuredWrite.class.getResourceAsStream(resourcePath)))))
+        try (BufferedReader buffer = new BufferedReader(new InputStreamReader(Objects.requireNonNull(TestSemiStructuredWrite.class.getResourceAsStream(resourcePath)), StandardCharsets.UTF_8)))
         {
             return buffer.lines().collect(Collectors.joining("\n"));
         }

@@ -17,6 +17,7 @@ package org.finos.legend.engine.plan.execution.result;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -72,7 +73,7 @@ public class TDSResultSerializationTest
         TDSResult tdsResult = getTdsResult();
         ByteArrayOutputStream targetStream = new ByteArrayOutputStream();
         tdsResult.getSerializer(format).stream(targetStream);
-        Assert.assertEquals(expected, targetStream.toString());
+        Assert.assertEquals(expected, new String(targetStream.toByteArray(), StandardCharsets.UTF_8));
     }
 
     private static TDSResult getTdsResult()

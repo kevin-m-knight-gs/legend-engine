@@ -20,6 +20,7 @@ import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 /**
  * Tests for XmlReader's dynamic buffer growth.
@@ -107,7 +108,7 @@ public class TestXmlReaderEventBuffer
      */
     private XmlReader createReader(String xml)
     {
-        InputStream stream = new ByteArrayInputStream(xml.getBytes());
+        InputStream stream = new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8));
         return XmlReader.newReader(stream, "test");
     }
 }

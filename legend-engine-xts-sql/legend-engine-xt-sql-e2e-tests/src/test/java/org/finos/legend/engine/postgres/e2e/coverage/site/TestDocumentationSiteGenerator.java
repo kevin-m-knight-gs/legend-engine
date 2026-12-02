@@ -21,7 +21,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -96,7 +99,7 @@ public class TestDocumentationSiteGenerator
 
         // --- Synthetic parity-report.json ---
         File reportFile = new File(tempDir, "parity-report.json");
-        try (FileWriter fw = new FileWriter(reportFile))
+        try (Writer fw = new OutputStreamWriter(new FileOutputStream(reportFile), StandardCharsets.UTF_8))
         {
             fw.write("{\n"
                     + "  \"results\": [\n"
@@ -206,7 +209,7 @@ public class TestDocumentationSiteGenerator
     private static String read(File f) throws Exception
     {
         assertTrue(f.isFile(), "expected generated file: " + f);
-        return new String(Files.readAllBytes(f.toPath()));
+        return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }
 }
 

@@ -22,6 +22,7 @@ import org.finos.legend.engine.language.pure.grammar.from.PureGrammarParser;
 import org.finos.legend.engine.protocol.pure.v1.model.context.PureModelContextData;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 
 public class GrammarParseTestUtils
@@ -54,7 +55,7 @@ public class GrammarParseTestUtils
     {
         try
         {
-            return IOUtils.toString(Objects.requireNonNull(clazz.getClassLoader().getResourceAsStream(resource)));
+            return IOUtils.toString(Objects.requireNonNull(clazz.getClassLoader().getResourceAsStream(resource)), StandardCharsets.UTF_8);
         }
         catch (IOException e)
         {

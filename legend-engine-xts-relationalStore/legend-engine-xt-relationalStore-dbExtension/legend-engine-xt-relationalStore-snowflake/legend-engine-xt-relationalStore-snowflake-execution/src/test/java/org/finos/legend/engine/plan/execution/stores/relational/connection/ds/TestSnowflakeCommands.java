@@ -28,6 +28,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -91,7 +92,7 @@ public class TestSnowflakeCommands
     {
         String table = "LEGEND_TEMP_DB.LEGEND_TEMP_SCHEMA.TMP_T";
         List<Column> columns = Arrays.asList(new Column("id", "INT"), new Column("flag", "BIT"));
-        InputStream csv = new ByteArrayInputStream("1,true\n".getBytes());
+        InputStream csv = new ByteArrayInputStream("1,true\n".getBytes(StandardCharsets.UTF_8));
 
         SnowflakeConnection snowflakeConnection = mock(SnowflakeConnection.class);
         Statement ddlStmt = mock(Statement.class);

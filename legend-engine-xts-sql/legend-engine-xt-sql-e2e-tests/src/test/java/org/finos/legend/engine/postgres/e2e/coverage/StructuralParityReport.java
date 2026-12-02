@@ -23,8 +23,11 @@ import org.finos.legend.engine.postgres.e2e.ParityPath;
 import org.finos.legend.engine.postgres.e2e.TestCaseLoader;
 
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -663,7 +666,7 @@ public class StructuralParityReport
             CoverageReportSupport.appendErrorDetailsSection(md, allErrors);
         }
 
-        try (FileWriter fw = new FileWriter(path))
+        try (Writer fw = new OutputStreamWriter(new FileOutputStream(path), StandardCharsets.UTF_8))
         {
             fw.write(md.toString());
         }

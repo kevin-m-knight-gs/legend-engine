@@ -39,6 +39,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -87,7 +88,7 @@ public class SchemaToModelGenerationTest
 
     public static ModelTexts modelTextsFromResource(String resourceName)
     {
-        return modelTextsFromReader(new InputStreamReader(SchemaToModelGenerationTest.class.getClassLoader().getResourceAsStream(resourceName)));
+        return modelTextsFromReader(new InputStreamReader(SchemaToModelGenerationTest.class.getClassLoader().getResourceAsStream(resourceName), StandardCharsets.UTF_8));
     }
 
     public static ModelTexts modelTextsFromString(String text)

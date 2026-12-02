@@ -100,7 +100,7 @@ public abstract class GenerateCastTestBase
         Path fileName = generatedSourcesDirectory.resolve(
                 "org/finos/legend/engine/generated/meta/pure/changetoken/cast_generation/" + baseClassName + ".java");
         Assert.assertTrue(Files.exists(fileName));
-        String fileContent = new String(Files.readAllBytes(fileName));
+        String fileContent = new String(Files.readAllBytes(fileName), StandardCharsets.UTF_8);
         LOGGER.debug("==== Generated Class ====\n" + fileContent);
         String fullClassName = "org.finos.legend.engine.generated.meta.pure.changetoken.cast_generation." + baseClassName;
 
