@@ -35,6 +35,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 
 public class GoRun implements SimpleFunction
@@ -105,11 +106,11 @@ public class GoRun implements SimpleFunction
         outputStream.write((",\"compiler\":\"" + JSONValue.escape("pureSession.getCompilerLogs()") + "\", \"cached\":" + pureRuntime.getCache().getCacheState().isCached() + "}").getBytes(StandardCharsets.UTF_8));
     }
 
-    private static class JSONPrintStream extends PrintStream
+    static class JSONPrintStream extends PrintStream
     {
-        JSONPrintStream(OutputStream out)
+        JSONPrintStream(OutputStream out) throws UnsupportedEncodingException
         {
-            super(out, true);
+            super(out, true, "UTF-8");
         }
 
         @Override
