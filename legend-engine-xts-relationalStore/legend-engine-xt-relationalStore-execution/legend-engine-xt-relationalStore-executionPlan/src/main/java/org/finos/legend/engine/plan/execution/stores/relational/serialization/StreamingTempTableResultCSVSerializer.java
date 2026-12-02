@@ -34,6 +34,7 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -73,7 +74,7 @@ public class StreamingTempTableResultCSVSerializer extends CsvSerializer
         final Stream<?> inputStream = this.tempTableStreamingResult.inputStream;
 
         try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-             Writer out = new BufferedWriter(new OutputStreamWriter(byteArrayOutputStream));
+             Writer out = new BufferedWriter(new OutputStreamWriter(byteArrayOutputStream, StandardCharsets.UTF_8));
              CSVPrinter csvPrinter = new CSVPrinter(out, this.csvFormat);)
         {
             String connectionTimeZone = this.tempTableStreamingResult.getRelationalDatabaseTimeZone();

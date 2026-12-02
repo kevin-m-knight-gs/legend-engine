@@ -21,7 +21,11 @@ import org.finos.legend.engine.plan.execution.stores.relational.connection.drive
 import org.finos.legend.engine.plan.execution.stores.relational.connection.driver.commands.RelationalDatabaseCommands;
 import org.finos.legend.engine.plan.execution.stores.relational.connection.driver.commands.RelationalDatabaseCommandsVisitor;
 import org.finos.legend.engine.plan.execution.stores.relational.result.RealizedRelationalResult;
+import org.finos.legend.engine.plan.execution.stores.relational.result.TempTableStreamingResult;
 import org.finos.legend.engine.plan.execution.stores.relational.serialization.RealizedRelationalResultCSVSerializer;
+import org.finos.legend.engine.plan.execution.stores.relational.serialization.StreamingTempTableResultCSVSerializer;
+import org.finos.legend.engine.protocol.pure.v1.model.executionPlan.nodes.CreateAndPopulateTempTableExecutionNode;
+import org.finos.legend.engine.protocol.pure.v1.model.executionPlan.nodes.TempTableColumnMetaData;
 import org.finos.legend.engine.protocol.pure.v1.model.packageableElement.store.relational.model.result.SQLResultColumn;
 import org.junit.Test;
 
@@ -32,6 +36,7 @@ import java.sql.Connection;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
@@ -40,6 +45,9 @@ import static org.mockito.Mockito.mock;
 
 public class TestStreamResultToTempTableVisitor
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     @Test
     public void buildSerializerAndColumns_realizedRelationalResult()
     {
@@ -84,6 +92,32 @@ public class TestStreamResultToTempTableVisitor
         assertEquals(Arrays.asList("id", "name"), cmds.capturedColumnNames());
         String csv = cmds.capturedCsv.toString("UTF-8").replace("\r\n", "\n").trim();
         assertEquals("1,alice\n2,bob", csv);
+    }
+
+    @Test
+    public void streamResultToTableViaStream_encodesCsvAsUtf8() throws Exception
+    {
+        RealizedRelationalResult rrr = mock(RealizedRelationalResult.class);
+        rrr.columns = Collections.singletonList(new SQLResultColumn("name", "VARCHAR"));
+        rrr.resultSetRows = Collections.singletonList(Collections.<Object>singletonList("a" + NON_ASCII));
+
+        CapturingCommands cmds = new CapturingCommands();
+        newVisitor(rrr).streamResultToTableViaStream(cmds);
+
+        assertEquals("a" + NON_ASCII, cmds.capturedCsv.toString("UTF-8").trim());
+    }
+
+    @Test
+    public void tempTableStreamingResult_encodesCsvAsUtf8() throws Exception
+    {
+        TempTableColumnMetaData columnMetaData = new TempTableColumnMetaData();
+        columnMetaData.column = new SQLResultColumn("name", "VARCHAR");
+        CreateAndPopulateTempTableExecutionNode node = mock(CreateAndPopulateTempTableExecutionNode.class);
+        node.tempTableColumnMetaData = Collections.singletonList(columnMetaData);
+
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        new StreamingTempTableResultCSVSerializer(new TempTableStreamingResult(Stream.of("a" + NON_ASCII), node), false).stream(stream);
+        assertEquals("a" + NON_ASCII, stream.toString("UTF-8").trim());
     }
 
     @Test

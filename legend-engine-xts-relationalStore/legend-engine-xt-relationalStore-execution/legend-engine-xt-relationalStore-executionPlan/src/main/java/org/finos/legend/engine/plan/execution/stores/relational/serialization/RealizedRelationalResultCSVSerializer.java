@@ -30,6 +30,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -72,7 +73,7 @@ public class RealizedRelationalResultCSVSerializer extends CsvSerializer
             List<List<Object>> rows = this.withTransform ? this.realizedRelationalResult.transformedRows : this.realizedRelationalResult.resultSetRows;
             try
             {
-                Writer out = new BufferedWriter(new OutputStreamWriter(byteArrayOutputStream));
+                Writer out = new BufferedWriter(new OutputStreamWriter(byteArrayOutputStream, StandardCharsets.UTF_8));
                 if (this.withHeader)
                 {
                     csvPrinter = new CSVPrinter(out, this.csvFormat.withFirstRecordAsHeader());

@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -54,7 +55,7 @@ public class StreamingObjectResultCSVSerializer extends CsvSerializer
     public void stream(OutputStream targetStream) throws IOException
     {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        Writer out = new BufferedWriter(new OutputStreamWriter(byteArrayOutputStream));
+        Writer out = new BufferedWriter(new OutputStreamWriter(byteArrayOutputStream, StandardCharsets.UTF_8));
         final CSVPrinter csvPrinter = new CSVPrinter(out, withHeader ? this.csvFormat.withFirstRecordAsHeader() : this.csvFormat);
         final ObjectMapper objectMapper = ExecutionResultObjectMapperFactory.getNewObjectMapper();
         try

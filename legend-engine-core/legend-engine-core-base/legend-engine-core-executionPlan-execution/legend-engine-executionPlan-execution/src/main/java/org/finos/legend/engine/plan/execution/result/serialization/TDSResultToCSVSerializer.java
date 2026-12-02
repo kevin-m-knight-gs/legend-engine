@@ -16,6 +16,7 @@ package org.finos.legend.engine.plan.execution.result.serialization;
 
 import java.io.*;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -52,7 +53,7 @@ public class TDSResultToCSVSerializer extends CsvSerializer
     public void stream(OutputStream targetStream)
     {
         try (Stream<Object[]> rows = tdsResult.rowsStream();
-             CSVPrinter csvPrinter = new CSVPrinter(new BufferedWriter(new OutputStreamWriter(targetStream)), this.csvFormat)
+             CSVPrinter csvPrinter = new CSVPrinter(new BufferedWriter(new OutputStreamWriter(targetStream, StandardCharsets.UTF_8)), this.csvFormat)
         )
         {
             this.printRecords(rows, csvPrinter);

@@ -50,6 +50,9 @@ import static org.junit.internal.matchers.ThrowableMessageMatcher.hasMessage;
 
 public class TestRelationalExecutor extends AlloyTestServer
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     @Override
     protected void insertTestData(Statement statement) throws SQLException
     {
@@ -345,5 +348,26 @@ public class TestRelationalExecutor extends AlloyTestServer
                 "2014-12-04T15:22:23.123000000+0000\r\n" +
                 "2013-12-04T17:22:23.000000000+0000\r\n" +
                 "2013-04-04T15:22:23.123000000+0000\r\n", result_csvFixed.flush(new RelationalResultToCSVSerializerWithTransformersApplied(result_csvFixed)));
+    }
+
+    @Test
+    public void testNonAsciiTextInCSVFormats() throws IOException
+    {
+        RelationalResult csvResult = executeNonAsciiPlan();
+        Assert.assertEquals(NON_ASCII, csvResult.flush(new RelationalResultToCSVSerializer(csvResult)).split(",")[3]);
+
+        RelationalResult transformedCsvResult = executeNonAsciiPlan();
+        Assert.assertEquals(NON_ASCII, transformedCsvResult.flush(new RelationalResultToCSVSerializerWithTransformersApplied(transformedCsvResult)).split(",")[3]);
+    }
+
+    private RelationalResult executeNonAsciiPlan() throws IOException
+    {
+        String plan = getTemplatePlanWithNoTz()
+                .replace("%timeZone%", ",\"timeZone\": \"GMT\"")
+                .replace("%templateFunctions%", "")
+                .replace("\\\"root\\\".synonym as \\\"synonym\\\"", "'" + NON_ASCII + "' as \\\"synonym\\\"")
+                .replace("%dateTimeParam%", "testDateTime = '2014-12-04 15:22:23.123456789'");
+        SingleExecutionPlan executionPlan = objectMapper.readValue(plan, SingleExecutionPlan.class);
+        return (RelationalResult) executionPlan.rootExecutionNode.accept(new ExecutionNodeExecutor(Identity.getAnonymousIdentity(), new ExecutionState(Maps.mutable.empty(), Lists.mutable.empty(), Lists.mutable.with(new RelationalStoreExecutionState(new RelationalStoreState(serverPort))))));
     }
 }

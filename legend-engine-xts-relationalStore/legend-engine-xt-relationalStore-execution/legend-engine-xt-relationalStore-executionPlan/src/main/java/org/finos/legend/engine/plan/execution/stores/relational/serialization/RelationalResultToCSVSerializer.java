@@ -26,6 +26,7 @@ import java.io.BufferedWriter;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -69,7 +70,7 @@ public class RelationalResultToCSVSerializer extends CsvSerializer
         CSVPrinter csvPrinter = null;
         try
         {
-            Writer out = new BufferedWriter(new OutputStreamWriter(targetStream));
+            Writer out = new BufferedWriter(new OutputStreamWriter(targetStream, StandardCharsets.UTF_8));
             csvPrinter = new CSVPrinter(out, this.csvFormat);
             csvPrinter.printRecords(relationalResult.resultSet);
             csvPrinter.close();
