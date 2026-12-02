@@ -30,6 +30,7 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class StreamingObjectResultCSVSerializer extends CsvSerializer
@@ -79,7 +80,7 @@ public class StreamingObjectResultCSVSerializer extends CsvSerializer
                         }
                         catch (NoSuchMethodException e)
                         {
-                            value = obj.getClass().getMethod("get" + key.substring(0, 1).toUpperCase() + key.substring(1)).invoke(obj);
+                            value = obj.getClass().getMethod("get" + key.substring(0, 1).toUpperCase(Locale.ROOT) + key.substring(1)).invoke(obj);
                         }
                         if (value == null)
                         {

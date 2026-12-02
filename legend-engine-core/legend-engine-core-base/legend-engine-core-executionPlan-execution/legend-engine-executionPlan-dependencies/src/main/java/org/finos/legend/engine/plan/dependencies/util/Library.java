@@ -1726,7 +1726,7 @@ public class Library
         }
         else
         {
-            return s.substring(0, 1).toUpperCase() + s.substring(1);
+            return s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1);
         }
     }
 
