@@ -137,7 +137,7 @@ public class LegendH2Extensions
 
     public static String legend_h2_extension_base64_decode(String string)
     {
-        return string == null ? null : new String(Base64.decodeBase64(string));
+        return string == null ? null : new String(Base64.decodeBase64(string), StandardCharsets.UTF_8);
     }
 
     public static String legend_h2_extension_lpad(String str, Integer i, String padStr)
