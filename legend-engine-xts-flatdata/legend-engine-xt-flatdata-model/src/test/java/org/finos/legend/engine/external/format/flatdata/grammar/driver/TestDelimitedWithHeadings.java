@@ -25,6 +25,9 @@ import java.util.List;
 
 public class TestDelimitedWithHeadings extends AbstractDriverTest
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     @Test
     public void canReadErrorFree()
     {
@@ -133,5 +136,27 @@ public class TestDelimitedWithHeadings extends AbstractDriverTest
         public Double WEIGHT;
         public LocalDate EMPLOYED_DATE;
         public String TITLE;
+    }
+
+    @Test
+    public void canReadNonAsciiText()
+    {
+        FlatData flatData = parseFlatData("section default: DelimitedWithHeadings\n" +
+                "{\n" +
+                "  scope.untilEof;\n" +
+                "  delimiter       : ',';\n" +
+                "\n" +
+                "  Record\n" +
+                "  {\n" +
+                "    NAME          : STRING;\n" +
+                "    FIRM          : STRING;\n" +
+                "  }\n" +
+                "}\n");
+
+        List<IChecked<Person>> records = deserialize(Person.class, flatData, data("\n", "NAME,FIRM", "Alex," + NON_ASCII));
+
+        records.forEach(this::assertNoDefects);
+        Assert.assertEquals(1, records.size());
+        Assert.assertEquals(NON_ASCII, records.get(0).getValue().FIRM);
     }
 }

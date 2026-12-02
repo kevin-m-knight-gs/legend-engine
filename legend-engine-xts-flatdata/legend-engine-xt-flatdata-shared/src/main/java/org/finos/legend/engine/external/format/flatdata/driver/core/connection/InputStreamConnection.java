@@ -19,6 +19,7 @@ import org.finos.legend.engine.external.format.flatdata.driver.spi.Connection;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 public class InputStreamConnection implements Connection
 {
@@ -38,7 +39,7 @@ public class InputStreamConnection implements Connection
     @Override
     public void open() throws IOException
     {
-        buffer = new BufferedReader(BLOCK_SIZE, BUFFER_SIZE, new InputStreamReader(inputStream));
+        buffer = new BufferedReader(BLOCK_SIZE, BUFFER_SIZE, new InputStreamReader(inputStream, StandardCharsets.UTF_8));
         cursor = buffer.openCursor();
     }
 

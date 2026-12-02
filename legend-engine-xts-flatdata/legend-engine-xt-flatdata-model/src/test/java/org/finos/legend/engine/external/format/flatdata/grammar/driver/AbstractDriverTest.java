@@ -32,6 +32,7 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -83,7 +84,7 @@ public class AbstractDriverTest
 
     protected <T> List<IChecked<T>> deserialize(Class<T> clazz, FlatData flatData, String data)
     {
-        return deserialize(clazz, flatData, new ByteArrayInputStream(data.getBytes()));
+        return deserialize(clazz, flatData, new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8)));
     }
 
     protected <T> List<IChecked<T>> deserialize(Class<T> clazz, FlatData flatData, InputStream data)

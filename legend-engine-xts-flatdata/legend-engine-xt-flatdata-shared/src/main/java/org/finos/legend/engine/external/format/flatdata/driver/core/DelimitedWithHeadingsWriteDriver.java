@@ -20,7 +20,9 @@ import org.finos.legend.engine.external.format.flatdata.metamodel.FlatDataRecord
 import org.finos.legend.engine.external.format.flatdata.metamodel.FlatDataSection;
 
 import java.io.OutputStream;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class DelimitedWithHeadingsWriteDriver<T> extends DelimitedWriteDriver<T>
@@ -39,7 +41,7 @@ public class DelimitedWithHeadingsWriteDriver<T> extends DelimitedWriteDriver<T>
     @Override
     public void write(OutputStream stream)
     {
-        PrintWriter writer = new PrintWriter(stream);
+        PrintWriter writer = new PrintWriter(new OutputStreamWriter(stream, StandardCharsets.UTF_8));
         writeHeadings(writer);
         writeDataLines(writer);
         writer.flush();

@@ -32,6 +32,9 @@ import java.util.stream.Stream;
 
 public class TestFlatDataSerialize
 {
+    // an accented letter, which UTF-8 and one-byte charsets encode differently, and a letter one-byte charsets cannot encode
+    private static final String NON_ASCII = new String(Character.toChars(0xE9)) + new String(Character.toChars(0x10000));
+
     @Test
     public void testSerializePeopleCsv()
     {
@@ -57,6 +60,24 @@ public class TestFlatDataSerialize
 
         String expected = resourceAsString("queries/peopleWithExactHeadings.csv");
         Assert.assertEquals(normalizeLineBreaks(expected), normalizeLineBreaks(stream.toString()));
+    }
+
+    @Test
+    public void testSerializeNonAsciiText() throws Exception
+    {
+        meta_external_format_shared_executionPlan_tests_model_firm_Person_Impl person = new meta_external_format_shared_executionPlan_tests_model_firm_Person_Impl();
+        person._firstNameAdd(NON_ASCII);
+        person._lastNameAdd("Schlichting");
+        person._dateOfBirthAdd(LocalDate.of(1968, 3, 5));
+        person._isAliveAdd(true);
+        person._heightInMetersAdd(1.82);
+
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        new FlatDataWriter<>(new WritePerson().createContext(), Stream.<Person>of(person)).writeData(stream);
+
+        String[] lines = stream.toString("UTF-8").split("\\R");
+        Assert.assertEquals(2, lines.length);
+        Assert.assertTrue(lines[1], lines[1].startsWith(NON_ASCII + ",Schlichting,"));
     }
 
     private String resourceAsString(String path)
